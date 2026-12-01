@@ -389,3 +389,38 @@ Module set is multi-part: `wifiturbo_kernel.skprx`, `wifiturbo.suprx`, `wifiturb
 
 The release page reports support across 3.60–3.74, with console testing on 3.60, 3.65 and 3.68; other versions are not hardware-tested. The plugin itself warns that changes to MAC, power profile or receive buffer can briefly disconnect Wi-Fi; redact SSID and AP MAC addresses from diagnostic logs.
 Sources: https://github.com/juanjsebgarcia/vita-turbo-wifi and https://store.brewology.com/vita/wi-fi-turbo-vita/
+
+
+## File-based customization audit — 2026-12-01
+
+The customization scope has been narrowed by user decision: only file-backed settings that AutoPlugin2 can validate and write belong in the Customize hub. Plugins whose controls exist only in the Vita system Settings app are excluded. Wi-Fi Turbo's Network Settings page is therefore not a Customize-hub entry, despite its available toggles.
+
+### psp2wpp / Wave — source-confirmed text configuration
+
+Upstream source: https://github.com/Princess-of-Sleeping/psp2wpp
+
+- Plugin module: `psp2wpp.suprx`, loaded under `*main`.
+- Text configuration: `ux0:data/waveparam.txt`; when present it takes precedence over `waveparam.bin`.
+- Alternative multi-wave workflow: `ux0:data/waveparams/0.txt` through `30.txt`.
+- Syntax uses `type` blocks and `set_value` directives. Upstream samples show RGBA float values, with color channels in 0.0–1.0, rotation in -1.0–1.0, and many other values in 0.0–1.0; some parameters can be larger.
+- The current AutoPlugin2 catalogue row already installs a starter `waveparam.txt` and `waveparams/0.txt`.
+- The Customize editor should target the active text file, preserve comments/unknown directives, and validate parameter-specific values. Do not treat all values as 0–1.
+- The upstream reload helper can reload the text file; after reload the user must visit a non-custom wave page to refresh the shader parameter cache. Reboot remains the conservative apply path until AutoPlugin2 implements and verifies reload.
+- The external PC remote configurator is not required for editing the text file; AutoPlugin2 should provide the editor directly.
+
+### EQVita — equalizer candidate
+
+Upstream source: https://github.com/shev0k/EQVita
+
+- Latest source inspected: ABI 1.14.0.
+- Kernel module: `eq_speaker.skprx`, under `*KERNEL`.
+- Companion VPK title ID: `EQSP00001`; upstream requires plugin and VPK from the same release.
+- Persistent files: `ur0:data/eqvita/preset0.eqvp` through `preset2.eqvp`, and `boot.eqbs`.
+- Control model: enabled, speaker-only, HPF, headroom Safe/Loud/Raw, preamp, and ten bands (31 Hz to 16 kHz). Preamp and band gains are clamped to ±12000 mdB.
+- Preset and boot-state files are binary structures with version/size/magic fields and FNV-1a checksums. They are not INI/TXT.
+- AutoPlugin2 can replace the companion for persistent settings only after implementing a tested binary parser/writer, preserving ABI and checksum rules, backing up both active preset and boot state, verifying writes, and handling rollback. Live tuning still belongs to the companion until a direct runtime API bridge is implemented.
+- Do not mark the VPK optional yet. This is a source-audited candidate, not an integrated or tested plugin.
+
+### Companion classification
+
+Companion VPKs used only to edit persistent file values should become optional after AutoPlugin2 offers equivalent editing. A VPK that supplies a runtime service or live control channel is not automatically optional. Keep these cases distinct in catalogue metadata.
