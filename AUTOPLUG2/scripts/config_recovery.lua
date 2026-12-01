@@ -58,7 +58,7 @@ function time_machine.snapshot(label,content)
   local expired=table.remove(index,1)
   files.delete(TM_SNAPSHOTS..expired)
  end
- tm_write(TM_SNAPSHOT_INDEX,table.concat(index,"\\n").."\\n")
+ tm_write(TM_SNAPSHOT_INDEX,table.concat(index,"\n").."\n")
  return true,name
 end
 function time_machine.save_profile(name)

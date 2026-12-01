@@ -391,15 +391,13 @@ end
 -- tai.sync() - Versión SafeGuards
 -- =============================================
 function tai.sync(path)
+    if not tai.raw or type(tai.raw) != "table" then return false end
 	local write_path = path or tai.path
 	local previous_content = files.read(write_path)
 	if previous_content and time_machine and time_machine.snapshot then
 		local snapshot_ok = time_machine.snapshot("before_config_write", previous_content)
 		if not snapshot_ok then return false end
 	end
-    if not tai.raw or type(tai.raw) != "table" then
-        return false  -- Safeguard
-    end
 
 	if not tai.hasHenkakuVariant() then
 		tai.put("main",       "ur0:tai/henkaku.suprx", 1)

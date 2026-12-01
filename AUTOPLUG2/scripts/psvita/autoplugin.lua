@@ -584,7 +584,6 @@ function autoplugin()
 
 		-- Search hint
 		screen.print(480, 460, LANGUAGE["SEARCH_PLUGIN_LABEL"], 1.0, color.white, color.blue, __ACENTER)
-		screen.print(480, 484, "L: Search   R: Clear search   LEFT/RIGHT: Categories", 1.0, color.yellow, color.blue, __ACENTER)
 
 		if buttonskey then buttonskey:blitsprite(10,495,scancel) end
 		screen.print(45,498,LANGUAGE["STRING_BACK"],1,color.white,color.black, __ALEFT)
