@@ -25,10 +25,11 @@
 -- Write a file.
 function files.write(path, data, mode)
 	local fp = io.open(path, mode or "w+")
-	if fp == nil then return end
-	fp:write(data)
+	if fp == nil then return false end
+	local ok = fp:write(data)
 	fp:flush()
 	fp:close()
+	return ok ~= nil
 end
 
 -- Read a file.
@@ -101,12 +102,15 @@ function tai.load(path, mix_path)
 			end
 			tai.parse(ux_raw, true)
 			tai.debug()
-			files.delete(other_txt[i]) -- Delete 4 ever :D
+			merged_sources = merged_sources or {}
+			merged_sources[#merged_sources+1] = other_txt[i]
 			ismix = true
 		end
 	end
-	if ismix then -- for test disable!!!
-		tai.sync()
+	if ismix then
+		if tai.sync() then
+			for i=1,#(merged_sources or {}) do files.delete(merged_sources[i]) end
+		end
 	end
 end
 
@@ -387,6 +391,12 @@ end
 -- tai.sync() - Versión SafeGuards
 -- =============================================
 function tai.sync(path)
+	local write_path = path or tai.path
+	local previous_content = files.read(write_path)
+	if previous_content and time_machine and time_machine.snapshot then
+		local snapshot_ok = time_machine.snapshot("before_config_write", previous_content)
+		if not snapshot_ok then return false end
+	end
     if not tai.raw or type(tai.raw) != "table" then
         return false  -- Safeguard
     end
@@ -434,29 +444,16 @@ function tai.sync(path)
         end
     end
 
-    local write_path = path or tai.path
     local content = table.concat(tai.raw, '\n')
-    local bak = write_path .. ".bak"
     local tmp = write_path .. ".tmp"
-
-    -- Backup once per session
-    if not files.exists(bak) then
-        local orig = files.read(write_path)
-        if orig then files.write(bak, orig) end
-    end
-
-    -- Write to temp first
-    files.write(tmp, content)
-
-    -- Verify temp
-    local check = files.read(tmp)
-    if not check or check != content then
+    if not files.write(tmp, content) then return false end
+    local staged = files.read(tmp)
+    if not staged or staged != content then files.delete(tmp); return false end
+    if not files.write(write_path, content) or files.read(write_path) != content then
+        if previous_content then files.write(write_path, previous_content) end
         files.delete(tmp)
         return false
     end
-
-    -- Write directly (files.copy does not overwrite existing)
-    files.write(write_path, content)
     files.delete(tmp)
     return true
 end

@@ -211,8 +211,32 @@ function plugin_info(obj)
 			end
 		end
 
+        -- Explicit requirement/status metadata. Unknown companion requirements are not guessed.
+		local badge_y = 140
+		local version_text = string.lower(tostring(obj.v or ""))
+		if obj.experimental or version_text:find("beta",1,true) or version_text:find("experimental",1,true) or version_text:find("alpha",1,true) then
+			screen.print(15,badge_y,"EXPERIMENTAL - test build; compatibility may change",0.82,color.orange,0x0,__ALEFT)
+			badge_y += 19
+		end
+		if obj.status == "legacy" or obj.legacy == true then
+			screen.print(15,badge_y,"LEGACY - "..tostring(obj.legacy_warning or "Obsolete or unmaintained; use only if needed."),0.82,color.orange,0x0,__ALEFT)
+			badge_y += 19
+		end
+		if obj.companion_vpk or obj.vpk or obj.down then
+			local requirement = obj.companion_required == true and "REQUIRED" or (obj.companion_required == false and "OPTIONAL" or "STATUS NOT VERIFIED")
+			screen.print(15,badge_y,"Companion VPK: "..requirement,0.82,color.yellow,0x0,__ALEFT)
+			badge_y += 19
+		end
+		if obj.dependencies and #obj.dependencies > 0 then
+			screen.print(15,badge_y,"Dependencies: "..table.concat(obj.dependencies,", "),0.82,color.yellow,0x0,__ALEFT)
+			badge_y += 19
+		end
+		if obj.conflicts and #obj.conflicts > 0 then
+			screen.print(15,badge_y,"Conflicts: "..table.concat(obj.conflicts,", "),0.82,color.orange,0x0,__ALEFT)
+			badge_y += 19
+		end
 		--Addons
-		local y = 140
+		local y = math.max(140,badge_y)
 		if addons and #addons > 0 then
 			screen.print(15, y, LANGUAGE["MENU_INFO_ADDONS"],1,color.white,color.blue,__ALEFT)
 			y+=20

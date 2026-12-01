@@ -112,6 +112,8 @@ if __UPDATE == 1 then
 end
 write_config()
 
+dofile("scripts/config_recovery.lua")
+time_machine.init()
 dofile("scripts/tai.lua")
 tai.load()
 

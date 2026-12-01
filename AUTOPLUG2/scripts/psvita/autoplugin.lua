@@ -18,6 +18,53 @@ screenshots = "ux0:data/AUTOPLUGIN2/screenshots/"
 files.mkdir(screenshots)
 
 function plugins_installation(obj)
+	if not catalogue_preflight(obj) then return end
+
+-- Exact duplicate and mutually-exclusive family guard.
+local PLUGIN_EXCLUSIVE_GROUPS = {
+ {"nonpdrm.skprx","nonpdrm_un.skprx"},
+ {"ref00d.skprx","0syscall6.skprx"},
+ {"psvshell.skprx","psvshell_mod.skprx"},
+ {"shellbat.suprx","shellsecbat.suprx"},
+ {"vitacheat.skprx","vitacheat360.skprx"},
+ {"udcd_uvc.skprx","udcd_uvc_oled_off.skprx","udcd_uvc_lcd_off.skprx"}
+}
+local function plugin_basename(path)
+ if not path then return "" end
+ return files.nopath(tostring(path):lower())
+end
+local function catalogue_preflight(obj)
+ local wanted={obj.path,obj.path2,obj.path3}; local wanted_names={}
+ for i=1,#wanted do if wanted[i] then wanted_names[plugin_basename(wanted[i])]=true end end
+ for section,data in pairs(tai.gameid or {}) do
+  for i=1,#(data.prx or {}) do
+   local installed=plugin_basename(data.prx[i].path)
+   if wanted_names[installed] and section~=obj.section then
+    os.message("Duplicate plugin blocked: "..installed.." is already loaded in ["..section.."].")
+    return false
+   end
+  end
+ end
+ for i=1,#PLUGIN_EXCLUSIVE_GROUPS do
+  local group=PLUGIN_EXCLUSIVE_GROUPS[i]; local selected
+  for j=1,#group do if wanted_names[group[j]] then selected=group[j] end end
+  if selected then
+   for section,data in pairs(tai.gameid or {}) do
+    for j=1,#(data.prx or {}) do
+     local installed=plugin_basename(data.prx[j].path)
+     for k=1,#group do
+      if installed==group[k] and installed~=selected then
+       os.message("Conflicting plugin blocked. "..selected.." cannot be installed while "..installed.." is active in ["..section.."]. Remove the existing variant first.")
+       return false
+      end
+     end
+    end
+   end
+  end
+ end
+ return true
+end
+
 
 	if obj.path:find(string.lower("udcd_uvc"),1,true) and hw.model() == "PlayStation TV" then os.message(LANGUAGE["INSTALLP_WARNING_UDCD"])
 	elseif obj.path == "custom_warning.suprx" and ( __VERSION == "3.67" or __VERSION == "3.68" or __VERSION == "3.73") then os.message(LANGUAGE["INSTALLP_CWARNING_360_365"])

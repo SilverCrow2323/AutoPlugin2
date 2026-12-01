@@ -41,6 +41,10 @@ local onlineplugins_callback = function ()
 	dofile("menu.lua")
 end
 
+local recovery_callback = function ()
+	config_recovery_menu()
+end
+
 local miscellaneous_callback = function ()
 	Misc_Plugins()
 end
@@ -57,6 +61,7 @@ function menu_ps()
 		{ text = LANGUAGE["MENU_PSVITA_UNINSTALL_PLUGINS"],	desc = LANGUAGE["MENU_PSVITA_UNINSTALL_PLUGINS_DESC"],	funct = uinstallp_callback },
 		{ text = LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA"],	desc = LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA_DESC"],	funct = sd2vita_callback },
 		{ text = LANGUAGE["MENU_PSVITA_MISCELLANEOUS"],     desc = LANGUAGE["MENU_PSVITA_MISCELLANEOUS_DESC"],      funct = miscellaneous_callback },
+		{ text = "Config Time Machine / Recovery", desc = "Browse snapshots and restore saved taiHEN configurations.", funct = recovery_callback },
 		{ text = LANGUAGE["MENU_PSVITA_CUSTOMIZE"],         desc = LANGUAGE["MENU_PSVITA_CUSTOMIZE_DESC"],	        funct = menu_personalize },
 	}
 
