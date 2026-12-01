@@ -222,6 +222,14 @@ function plugin_info(obj)
 			screen.print(15,badge_y,"LEGACY - "..tostring(obj.legacy_warning or "Obsolete or unmaintained; use only if needed."),0.82,color.orange,0x0,__ALEFT)
 			badge_y += 19
 		end
+		if obj.upstream_version then
+			screen.print(15,badge_y,"UPSTREAM UPDATE: "..tostring(obj.upstream_version),0.82,color.orange,0x0,__ALEFT)
+			badge_y += 19
+			if obj.upstream_update_note then
+				screen.print(15,badge_y,tostring(obj.upstream_update_note),0.72,color.yellow,0x0,__ALEFT)
+				badge_y += 19
+			end
+		end
 		if obj.companion_vpk or obj.vpk or obj.down then
 			local requirement = obj.companion_required == true and "REQUIRED" or (obj.companion_required == false and "OPTIONAL" or "STATUS NOT VERIFIED")
 			local companion_name = obj.companion_label or "Companion application"
