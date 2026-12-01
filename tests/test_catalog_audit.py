@@ -17,6 +17,8 @@ plugins = {
   { name = "Second variant", id = "second.png", path = "shared.suprx",
     section = "main", desc = LANGUAGE["SECOND"], KEY = "SECOND", version = "0002",
     config = "second.suprx" },
+  { name = "Removal record", path = "old-plugin.suprx",
+    desc = LANGUAGE["REMOVE"], KEY = "REMOVE", version = "0001", REMOVE = true },
 }
 '''
 
@@ -29,7 +31,7 @@ class CatalogAuditTests(unittest.TestCase):
         self.assertNotIn("block", clean)
 
     def test_only_active_table_entries_are_extracted(self):
-        self.assertEqual(len(extract_plugin_entries(VALID)), 3)
+        self.assertEqual(len(extract_plugin_entries(VALID)), 4)
 
     def test_shared_payload_is_warning_not_duplicate_failure(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -38,7 +40,8 @@ class CatalogAuditTests(unittest.TestCase):
             (root / "shared.suprx").write_bytes(b"fixture")
             report = audit_catalog(VALID, root)
         self.assertEqual(report["errors"], [])
-        self.assertEqual(report["entry_count"], 3)
+        self.assertEqual(report["entry_count"], 4)
+        self.assertEqual(report["remove_only_count"], 1)
         self.assertIn("shared.suprx", report["shared_payloads"])
 
     def test_missing_local_payload_is_reported_as_warning(self):
@@ -53,7 +56,13 @@ class CatalogAuditTests(unittest.TestCase):
             report = audit_catalog(unsafe, Path(temp))
         self.assertTrue(any("unsafe path" in item for item in report["errors"]))
 
-    def test_missing_metadata_is_rejected(self):
+    def test_windows_drive_paths_are_rejected(self):
+        unsafe = VALID.replace("first.skprx", "C:/first.skprx")
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(unsafe, Path(temp))
+        self.assertTrue(any("unsafe path" in item for item in report["errors"]))
+
+    def test_missing_metadata_is_rejected_for_installable_entries(self):
         malformed = VALID.replace('KEY = "FIRST", version = "0001"', 'version = "0001"')
         with tempfile.TemporaryDirectory() as temp:
             report = audit_catalog(malformed, Path(temp))
