@@ -85,5 +85,38 @@ class CatalogAuditTests(unittest.TestCase):
             report = audit_catalog(unsafe, Path(temp))
         self.assertTrue(any("case-colliding payload path" in item for item in report["errors"]))
 
+
+    def test_symlinked_payload_is_an_error_not_a_bundled_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            outside = root.parent / (root.name + "-outside.skprx")
+            outside.write_bytes(b"external payload")
+            try:
+                (root / "first.skprx").symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlink creation is not supported on this runner")
+            report = audit_catalog(VALID, root)
+        self.assertTrue(any("payload traverses a symbolic link" in item for item in report["errors"]))
+
+    def test_symlinked_payload_root_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            target = base / "target"
+            target.mkdir()
+            (target / "first.skprx").write_bytes(b"external payload")
+            root = base / "payload-root"
+            try:
+                root.symlink_to(target, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlink creation is not supported on this runner")
+            report = audit_catalog(VALID, root)
+        self.assertTrue(any("payload traverses a symbolic link" in item for item in report["errors"]))
+
+    def test_non_nfc_payload_path_is_rejected(self):
+        unsafe = VALID.replace("first.skprx", "e\u0301.skprx")
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(unsafe, Path(temp))
+        self.assertTrue(any("unsafe path" in item for item in report["errors"]))
+
 if __name__ == "__main__":
     unittest.main()
