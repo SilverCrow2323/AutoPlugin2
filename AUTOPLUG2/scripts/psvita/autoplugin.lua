@@ -477,7 +477,7 @@ local CATALOG_CATEGORIES = {
  "System & Compatibility","Storage & Filesystem","Performance & CPU",
  "Graphics & Display","Audio","Bluetooth & Controllers","Input & Accessibility",
  "Network & Wi-Fi","USB & Streaming","LiveArea & Shell","Quick Menu & Overlays",
- "Cheats & Game Mods","Screenshots & Monitoring","PSP & Adrenaline","Tools & Utilities"
+ "Cheats & Game Mods","Game-specific Patches","Screenshots & Monitoring","PSP & Adrenaline","Tools & Utilities"
 }
 local function catalogue_category(obj)
  if obj.category then return obj.category end
