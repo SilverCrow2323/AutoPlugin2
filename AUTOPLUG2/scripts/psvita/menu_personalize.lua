@@ -95,6 +95,11 @@ function menu_personalize()
 		table.insert(menu, { text = "Trimpose",	    desc = LANGUAGE["MENU_EXTRAS_TRANSP_IMPOSE"],	funct = customTransImpose_callback })
 	end
 
+	if tai.find("KERNEL","storagemgr.skprx") then
+		table.insert(menu, { text = "StorageMgr — Storage Layout", desc = "Configure mount points used by the active StorageMgr driver.", funct = function() configure() end,
+			guide = "StorageMgr assigns physical storage devices to Vita mount points. GCD is the game-card adapter (commonly SD2Vita); MCD is the Sony memory card; INT is internal storage; UMA is the secondary storage mount. Keep exactly one device assigned to ux0:. Do not copy a YAMT configuration into StorageMgr. Save only after checking every assignment; duplicate mount targets are rejected. YAMT and StorageMgr are alternatives and must never be enabled together." })
+	end
+
 	local scroll = newScroll(menu,#menu)
 
 	local xscroll = 10
