@@ -64,7 +64,7 @@ function time_machine.snapshot(label,content)
  return true,name
 end
 function time_machine.save_profile(name)
- time_machine.init(); local content=tm_read(TM_CONFIG)
+ time_machine.init(); local content=(tai and tai.raw and table.concat(tai.raw,"\n")) or tm_read(TM_CONFIG)
  local ok,reason=time_machine.validate(content); if not ok then return false,reason end
  local filename=tm_safe_name(name)..".txt"; local target=TM_PROFILES..filename
  if files.exists(target) then return false,"A recovery profile with this name already exists." end
@@ -81,7 +81,7 @@ function time_machine.restore(kind,filename)
  local source=kind=="profile" and TM_PROFILES..filename or (kind=="snapshot" and TM_SNAPSHOTS..filename or nil)
  if not source then return false,"Unknown recovery source." end
  local content=tm_read(source); local ok,reason=time_machine.validate(content); if not ok then return false,reason end
- local current=tm_read(TM_CONFIG)
+ local current=(tai and tai.raw and table.concat(tai.raw,"\n")) or tm_read(TM_CONFIG)
  if current then local saved,why=time_machine.snapshot("before_restore",current); if not saved then return false,"Restore cancelled: "..tostring(why) end end
  local temp=TM_CONFIG..".recovery.tmp"
  if not tm_write(temp,content) or tm_read(temp)~=content then files.delete(temp); return false,"Staging verification failed." end
