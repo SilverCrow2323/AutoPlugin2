@@ -229,3 +229,17 @@ Installer VPK (`FTPForVita.vpk`, title ID `FTPV00001`) installs `FTPForVita.supr
 Brewology's current index reports 1.11 (paired `vitacompanion.suprx` + `vitacompanion_kernel.skprx`). Install/update both from the same release; kernel module under `*KERNEL`, user module under `*main`. Provides FTP on port 1337 and command listener on port 1338. This is a plugin distribution, not an installer VPK. Existing AutoPlugin2 bundled metadata/payload is v1.06, so do not mark it current until both v1.11 binaries are fetched, hash-verified and tested together.
 
 Sources: [NestFolder](https://store.brewology.com/vita/nestfolder/), [Caffeine for Vita](https://store.brewology.com/vita/caffeine-for-vita/), [FTP for Vita](https://store.brewology.com/vita/ftp-for-vita/), [Vitacompanion](https://store.brewology.com/vita/vitacompanion/).
+
+
+## EQVita 1.14.0 — system-wide equalizer
+
+- Developer: shev0k; source: https://github.com/shev0k/EQVita
+- Type: kernel plugin plus companion VPK; the VPK is the current live control and preset editor.
+- Plugin module: `eq_speaker.skprx`, destination `ur0:tai/eq_speaker.skprx`, taiHEN section `*KERNEL`.
+- Companion VPK: `EQVita.vpk`, title ID `EQSP00001`. The plugin and VPK must come from the same release/ABI.
+- Data: `ur0:data/eqvita/`; three preset slots (`preset0.eqvp`–`preset2.eqvp`) and startup state (`boot.eqbs`).
+- Features: system-wide 10-band equalizer for Vita speakers, wired headphones and Bluetooth; simple and advanced tuning, presets, HPF and headroom modes.
+- AutoPlugin2 status: discovery only. The binary preset and boot-state structures have been source-audited, including magic/version/size fields and FNV-1a checksums, but no AutoPlugin2 parser/writer or payload integration exists yet.
+- Companion policy: keep the VPK as the supported editor until AutoPlugin2 can safely read/write presets and boot state with validation, backups, rollback and read-back checks. The VPK is not optional yet; live tuning remains its responsibility.
+
+Sources: [upstream README](https://github.com/shev0k/EQVita), [Brewology listing](https://store.brewology.com/vita/eqvita/), [shared format definitions](https://github.com/shev0k/EQVita/blob/main/common/eq_shared.h).
