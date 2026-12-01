@@ -104,6 +104,33 @@ function menu_personalize()
 			guide = "Adjust the transparency level used by the Trimpose plugin. AutoPlugin2 stores the numeric value in ur0:data/trimpose.txt. Change it gradually and compare the display after each restart. If the overlay becomes difficult to read, restore the previous value or your backup." })
 	end
 
+
+	-- Graphics/display companion workflows are listed alongside native editors.
+	-- The companion remains responsible for live controls until a native editor is audited.
+	if tai.find("ALL","VitaGrafix.suprx") then
+		table.insert(menu, { text = "VitaGrafix — Game Profiles", desc = "Configure per-game resolution and FPS profiles with the VitaGrafix companion.", funct = function()
+			os.dialog("Open the VitaGrafix Configurator bubble from LiveArea (Title ID VGCF00001). Its shared profile file is ux0:data/VitaGrafix/config.txt. MAIN contains global defaults; per-game TITLE ID sections override them. Use only options supported by each game's patchlist entry.", "VitaGrafix — Game Profiles")
+		end, guide = "VitaGrafix uses ux0:data/VitaGrafix/config.txt. MAIN contains global defaults; a game TITLE ID section overrides them. Resolution, FPS and other options vary by game and patch support. Use VitaGrafix Configurator for guided editing. AutoPlugin2 does not guess per-game ranges or rewrite unsupported options." })
+	end
+
+	if tai.find("KERNEL","sharpscale.skprx") then
+		table.insert(menu, { text = "Sharpscale — Display Settings", desc = "Configure scaling, filtering and PS1 aspect ratio with the Sharpscale companion.", funct = function()
+			os.dialog("Open the Sharpscale Configurator bubble from LiveArea (Title ID AKRK00005). Its controls apply live. If the configurator crashes, check that Sharpscale is loaded and review the app's per-title plugin exclusion guidance.", "Sharpscale — Display Settings")
+		end, guide = "Sharpscale controls display scaling, bilinear filtering, PS1 aspect ratio and large framebuffer support. Use the matching Sharpscale Configurator VPK for the installed plugin release. Its normal settings apply live; AutoPlugin2 currently provides status and guidance rather than direct runtime controls." })
+	end
+
+	if tai.find("KERNEL","vitabright.skprx") then
+		table.insert(menu, { text = "VitaBright — LUT Editor", desc = "Open the companion LUT editor to adjust the supported brightness curve.", funct = function()
+			os.dialog("Open the VitaBright LUT Editor bubble from LiveArea. Back up the current LUT before editing. The legacy plugin's text LUT is separate from the newer VitaBrightEX panel-specific data.", "VitaBright — LUT Editor")
+		end, guide = "The original VitaBright plugin supports a custom OLED gamma LUT. Use its matching LUT Editor and keep the original file backed up. Do not apply an OLED LUT to LCD hardware. AutoPlugin2 does not yet implement a validated LUT editor." })
+	end
+
+	if files.exists("ur0:tai/vitabrightex.cfg") then
+		table.insert(menu, { text = "VitaBrightEX — Display Filters", desc = "Open the panel-aware VitaBrightEX companion editor from LiveArea.", funct = function()
+			os.dialog("Open VitaBrightEX LUT Editor from LiveArea (Title ID VBRIGHTTL). Confirm the detected Vita model and panel recommendation before applying filters. This is separate from the legacy VitaBright editor.", "VitaBrightEX — Display Filters")
+		end, guide = "VitaBrightEX is a separate enhanced fork with panel-aware OLED/LCD controls. Its companion editor owns live tuning, saving and factory reset. Do not mix its plugin/configuration files with the older VitaBright release. AutoPlugin2 does not write the panel-specific LUT formats directly." })
+	end
+
 	if tai.find("KERNEL","storagemgr.skprx") then
 		table.insert(menu, { text = "StorageMgr — Storage Layout", desc = "Configure mount points used by the active StorageMgr driver.", funct = function() configure() end,
 			guide = "StorageMgr assigns physical storage devices to Vita mount points. GCD is the game-card adapter (commonly SD2Vita); MCD is the Sony memory card; INT is internal storage; UMA is the secondary storage mount. Keep exactly one device assigned to ux0:. Do not copy a YAMT configuration into StorageMgr. Save only after checking every assignment; duplicate mount targets are rejected. YAMT and StorageMgr are alternatives and must never be enabled together." })
