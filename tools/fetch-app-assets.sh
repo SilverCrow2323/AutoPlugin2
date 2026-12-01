@@ -75,7 +75,11 @@ fetch_one() {
 
     rm -f -- "$temporary"
     printf 'Downloading %s...\n' "$id"
-    curl --fail --location --show-error --retry 3 --output "$temporary" "$url"
+    if ! curl --fail --location --show-error --retry 3 --output "$temporary" "$url"; then
+        rm -f -- "$temporary"
+        printf 'Download failed for %s\n' "$id" >&2
+        return 1
+    fi
     actual="$(sha256sum "$temporary" | awk '{print $1}')"
     if [[ "$actual" != "$expected" ]]; then
         rm -f -- "$temporary"
