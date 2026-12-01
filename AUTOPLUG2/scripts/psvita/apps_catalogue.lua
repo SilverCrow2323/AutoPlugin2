@@ -137,7 +137,7 @@ function homebrew_apps_menu()
         if selected then
             local installed = app_is_installed(selected)
             local status = selected.status or "discovery_only"
-            screen.print(20,408,tostring(selected.category or selected.type or "Application"),0.62,color.yellow,0x0,__ALEFT)
+            screen.print(20,408,tostring(app_category(selected)),0.62,color.yellow,0x0,__ALEFT)
             screen.print(940,408,"UPDATED: "..tostring(selected.updated or "Date not verified"),0.62,color.white,0x0,__ARIGHT)
             screen.print(20,432,"AUTHOR: "..tostring(selected.author or "Not listed"),0.62,color.white,0x0,__ALEFT)
             local firmware = selected.firmware and ("  |  "..selected.firmware) or ""
@@ -178,7 +178,7 @@ function homebrew_apps_menu()
             guide = guide.."\n\nAuthor: "..tostring(selected.author or "Not listed")
             guide = guide.."\nVersion: "..tostring(selected.version or "Not listed")
             guide = guide.."\nLast update: "..tostring(selected.updated or "Not verified")
-            guide = guide.."\nCategory: "..tostring(selected.category or selected.type or "Application")
+            guide = guide.."\nCategory: "..tostring(app_category(selected))
             guide = guide.."\nSource: "..tostring(selected.source or "Not listed")
             guide = guide.."\nRelease: "..tostring(selected.release or "Not listed")
             if selected.companion_for then guide = guide.."\nCompanion for: "..selected.companion_for end
