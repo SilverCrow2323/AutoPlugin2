@@ -515,9 +515,9 @@ function autoplugin()
 
 			tb_cop[i].len = screen.print(40,y, tb_cop[i].name, 1.0,color.white,color.blue:a(175),__ALEFT)
 			if tb_cop[i].catalogue_experimental then
-				screen.print(50 + tb_cop[i].len,y,"[EXPERIMENTAL]",0.78,color.orange,color.blue,__ALEFT)
+				screen.print(900,y,"[EXPERIMENTAL]",0.72,color.orange,color.blue,__ARIGHT)
 			elseif tb_cop[i].legacy == true then
-				screen.print(50 + tb_cop[i].len,y,"[LEGACY]",0.78,color.orange,color.blue,__ALEFT)
+				screen.print(900,y,"[LEGACY]",0.72,color.orange,color.blue,__ARIGHT)
 			end
 
 			idx = tai.find(tb_cop[i].section,tb_cop[i].path)
