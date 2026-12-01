@@ -20,8 +20,8 @@ The former SD2Vita driver entry is now the **HENkaku Control Center**. It is the
 
 ## Exploit guide routing
 
-- Firmware 3.60 opens the official HENkaku website.
-- Firmware 3.65 / 3.68 / 3.74 opens the h-encore guide.
+- Firmware 3.60 opens the official HENkaku website directly through ONElua `os.uri()`.
+- Firmware 3.65 / 3.68 / 3.74 opens the h-encore guide directly through the Vita browser.
 - Other firmware opens the main Vita Hacks Guide.
 - The HENkaku Offline Installer VPK is offered only on 3.60.
 - The registered Ensō VPK is the 3.65 installer and is offered only on 3.65.
@@ -41,7 +41,7 @@ YAMT remains installed through its official VPK installer because it modifies th
 
 ### Mount configuration
 
-- With StorageMgr active, the existing mount editor is reused. It exposes GCD (SD2Vita), MCD (Sony Memory Card), INT (internal storage) and UMA (USB / PSVSD) assignments.
+- With StorageMgr active, a new mount-point-first editor presents ux0:, uma0:, imc0:, xmc0: and grw0: as rows, with source choices GCD (SD2Vita), MCD (Sony Memory Card), INT (internal storage), UMA (USB / PSVSD) or Not assigned. It enforces one source per mount and requires ux0: to have a source.
 - With YAMT active, the dashboard directs the user to Settings > Devices > Storage Devices.
 - With no supported driver, the dashboard offers StorageMgr installation or the YAMT installer where requirements are met.
 - A mount edit must retain exactly one ux0: assignment; the existing StorageMgr editor validates duplicate mount targets.
@@ -58,3 +58,6 @@ All installers are fetched from their upstream GitHub release assets. Package-si
 ## Validation status
 
 The dashboard and registry have been committed to `feature/definitive-plugin-hub`. They still require an on-device test for ONElua rendering, `os.uri()` browser handoff, download redirects, filesystem rollback and actual storage-driver behavior. No Ensō/YAMT installation or storage formatting is automated by this dashboard.
+
+
+The dashboard now has a dedicated mount-point-first editor for StorageMgr. It writes the existing `storage_config.txt` format with a temporary file, readback verification, backup and recovery snapshot before asking for a reboot.
