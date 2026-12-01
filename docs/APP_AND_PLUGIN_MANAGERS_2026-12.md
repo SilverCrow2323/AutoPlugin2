@@ -274,3 +274,8 @@ The Vita-side **Homebrew Apps & Managers** screen now uses compact app cards wit
 - EQVita remains discovery-only until its exact VPK/plugin pair and binary editor workflow are validated.
 
 The plugin detail page displays the installed companion icon when the Title ID is known, or the bundled companion VPK icon when available. It also labels plugin category, VPK companion presence, extra configuration/data files and detected upstream updates. The plugin list shows compact VPK / DATA / UPDATE markers plus the catalogue category.
+
+
+## HENkaku Control Center installers
+
+The app catalogue now includes official HENkaku Offline Installer 1.0 (3.60 only), HENkaku Ensō Installer 1.1 (3.65 only), and YAMT Installer 4.0 (Ensō + 3.60/3.65 only). Each has a verified upstream VPK URL and expected package size. The HENkaku Control Center separately installs StorageMgr v3.2 from its official kernel-module release asset; StorageMgr is not a VPK app. Firmware and Ensō preconditions are checked before downloads.
