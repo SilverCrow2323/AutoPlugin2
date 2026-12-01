@@ -127,6 +127,15 @@ function plugins_installation(obj)
   os.message(tostring(obj.name).." supports only firmware "..tostring(obj.firmware_only)..". Your firmware is "..tostring(__VERSION)..".")
   return
  end
+ local current_firmware=tonumber(__VERSION)
+ if obj.firmware_min and (not current_firmware or current_firmware<tonumber(obj.firmware_min)) then
+  os.message(tostring(obj.name).." requires firmware "..tostring(obj.firmware_min).." or newer.")
+  return
+ end
+ if obj.firmware_max and (not current_firmware or current_firmware>tonumber(obj.firmware_max)) then
+  os.message(tostring(obj.name).." supports firmware up to "..tostring(obj.firmware_max)..".")
+  return
+ end
  local staged_payloads=stage_remote_plugin_payloads(obj)
  if staged_payloads==nil then return end
  local function plugin_source(path)
