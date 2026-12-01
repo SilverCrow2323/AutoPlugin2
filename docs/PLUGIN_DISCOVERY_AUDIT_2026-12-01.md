@@ -205,3 +205,10 @@ Added `juanjsebgarcia/vita-turbo-wifi` after reviewing its upstream README and t
 Supported firmware is 3.60–3.74; upstream console testing is reported on 3.60, 3.65 and 3.68 only. The optional fourth module `wifiturbo_qm.suprx` (12,177 bytes; SHA-256 `63a4c272cf3ba52f436d5921280cf76d3e6e8b98b2f5b6dd3494656dbf0ee871`) is intentionally not part of the automatic install: it belongs in the QuickMenuReborn folder, not taiHEN config, and requires the QuickMenuReborn library. The plugin description records this manual optional workflow.
 
 Safety notes recorded in the catalog: Keep Wi-Fi on defaults to enabled and can keep the Vita awake behind a dark screen; MAC customization is experimental and tested only on 3.60; receive-buffer tuning is experimental, particularly on 3.67–3.74; changing MAC/profile/buffer briefly disconnects Wi-Fi; Bluetooth and Wi-Fi share the 2.4 GHz radio. No coexistence conflict is asserted, but simultaneous radio use can reduce Wi-Fi performance.
+
+
+## Additional verified discovery - uac-pstv v1.4 - 2026-12-01
+
+Added `SJK132/uac-pstv-host` as a PlayStation TV-only kernel plugin. Release asset `uac_pstv.skprx` is 11,982 bytes with SHA-256 `69ef40e2d7ed86b1bbf89537fd0da3e59a950114575af00309b89f0f63d9c9a9`. It routes system audio to compatible USB Audio Class 1 output devices at 48 kHz stereo 16-bit; microphone/headset input is not supported. The driver requires a compatible isochronous OUT endpoint; UAC2-only DACs are not supported.
+
+Firmware profiles verified by upstream: 3.60, 3.61, 3.63, 3.65, 3.67, 3.68, 3.69, 3.70, 3.71, 3.72 and 3.73. Firmware 3.74 is rejected. The plugin checks/unloads on handheld Vita; AutoPlugin2 also applies a PlayStation TV model gate. **StorageMgr ordering is enforced:** if `storagemgr.skprx` is present under `*KERNEL`, AutoPlugin2 inserts `uac_pstv.skprx` before it, as required by upstream. Bluetooth audio handoff is not implemented; unplug the USB audio device before starting a new Bluetooth audio session.
