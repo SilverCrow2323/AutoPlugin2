@@ -9,13 +9,19 @@ This roadmap separates catalogue integrity from installation safety and physical
 - [ ] Produce a reproducible baseline build from the current source tree.
 
 ## M1 — Catalogue integrity gate
-- [ ] Parse active Vita catalogue entries while ignoring Lua comments and quoted strings.
-- [ ] Validate required metadata and reject unsafe relative payload paths.
-- [ ] Detect exact duplicate entries without rejecting intentional shared-payload variants.
-- [ ] Report bundled payload coverage separately from remotely supplied payloads.
-- [ ] Run unit tests and the audit in GitHub Actions.
+- [x] Parse active Vita catalogue entries while ignoring Lua comments and quoted strings.
+- [x] Validate required metadata and reject unsafe relative payload paths.
+- [x] Detect exact duplicate entries without rejecting intentional shared-payload variants.
+- [x] Report bundled payload coverage separately from remotely supplied payloads.
+- [x] Run unit tests and the audit in GitHub Actions.
 
 Acceptance: the audit completes deterministically on a clean checkout, reports all active entries, fails on malformed metadata, path traversal and exact duplicates, and does not misclassify intentionally shared payloads as duplicate installations.
+
+## M1 verification
+
+- GitHub Actions run [#46673003370](https://github.com/SilverCrow2323/AutoPlugin2/actions/runs/46673003370) passed both the Python regression suite and the live catalogue audit.
+- The parser scanned 147 active Vita table entries. Six records are removal-only entries and are validated with their own required-field set.
+- Missing local payloads and shared payload groups remain warnings for manual source/bundle review; they are not treated as automatic proof of a broken plugin.
 
 ## M2 — Evidence-backed component registry
 - [ ] Keep taiHEN/Adrenaline plugins separate from standalone VPK applications and plugin managers.
