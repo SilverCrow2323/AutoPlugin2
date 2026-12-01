@@ -20,6 +20,15 @@ jobs:
       - name: Checkout branch
         uses: actions/checkout@v4
 
+      - name: Install Lua 5.1 syntax checker
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.1
+
+      - name: Validate Lua source files
+        run: |
+          find AUTOPLUG2 -type f -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
+
       - name: Build with VitaSDK
         run: |
           docker run --rm \
