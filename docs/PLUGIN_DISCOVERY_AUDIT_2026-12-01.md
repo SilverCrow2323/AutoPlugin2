@@ -1,0 +1,126 @@
+# AutoPlugin2 Plugin Discovery Audit — 2026-12-01
+
+Branch reviewed: `feature/definitive-plugin-hub`
+Compared against: `AUTOPLUG2/plugins/plugins.lua` (167 named rows including variants; several rows represent alternate builds of the same plugin).
+
+## Sources reviewed
+
+- Brewology Vita Plugins catalogue: https://store.brewology.com/vita/plugins/ (213 listings; nine pages reviewed)
+- PSX-Place taiHEN/HENkaku resource category: https://www.psx-place.com/resources/categories/plugins-taihen-henkaku.41/ (47 resources reported)
+- PSVita Plugins Archive: https://github.com/psv-plugins-archive (175 repositories reported)
+- Individual upstream repositories and release notes are linked in the entries below.
+
+This is a discovery and comparison audit, not a claim that every candidate is ready for one-click installation. A candidate is not installable until its upstream release asset, checksum, firmware scope, taiHEN section, dependencies, conflicts, and package type have been verified.
+
+## Newly discovered, high-priority candidates
+
+| Plugin | Latest listing/release seen | Function | Package / install notes | Assessment |
+|---|---:|---|---|---|
+| Bluetooth Turbo | 0.2.0, 2026-11-23 | Bluetooth audio fixes, headset battery, latency, codecs, EQ, reconnect and controller response | Multi-module: kernel, Settings and Home-screen modules; optional AAC, aptX and LDAC modules. Firmware 3.60–3.74; upstream tested on Vita 1000 3.60. | **High priority.** Not in current plugin rows. Must model optional codec modules separately and preserve exact section order. Upstream: https://github.com/juanjsebgarcia/vita-turbo-bluetooth |
+| UnityTweaks | 1.0, 2026-11-29 | Unity runner performance and memory patches | `UnityTweaks.suprx`; scope depends on the Unity runner/title. | **High priority, developer-oriented.** Upstream: https://github.com/Rinnegatamante/UnityTweaks |
+| Project Diva F2nd 60FPS | 1.0.0, 2026-11-24 | 60 FPS menus and gameplay patch for Project DIVA F2nd | `f2nd60fps.suprx`; title-specific, 30 FPS Diva room remains. | **High priority, title-specific.** Confirm supported title IDs from upstream before adding. https://github.com/Pucas01/Project-Diva-F2nd-60FPS-patcher |
+| DMR | 1.00, 2026-11-05 | Lets a homebrew request a larger MAIN memory budget, up to 381 MiB | `DMR.skprx`, `*KERNEL`; documented/tested only on 3.65. | **High priority, developer-oriented; firmware caution.** https://github.com/GrapheneCt/DMR |
+| RePad | 1.0, 2026-10-30 | Bluetooth controller kernel plugin for DS4, DualSense and Switch Pro on Vita/PSTV | `repad.skprx`, `*KERNEL`. | **High priority.** Distinct from existing ds3vita/ds4vita/ds34vita; review coexistence and controller conflicts. https://github.com/Reyanon/RePad |
+| Start Screen Music | 1.1.4, 2026-11-16 | Adds music controls to the lock/start screen | `startscreenmusic.suprx`, Home-screen scope. | **High priority.** https://github.com/rodingley/startscreenmusic_vita |
+| PadUnlock | 1.0.1, 2026-11-20 | Unlocks the lockscreen without touching the display | `padunlock.skprx`, `*KERNEL`. | **High priority.** https://github.com/irxd/pad-unlock |
+| LiveArea No Confirmation | 1.1.0, 2026-11-09 | Skips the close-running-app confirmation when launching another app from LiveArea | `livearea_no_confirmation.suprx`, Home-screen scope. | **High priority.** https://github.com/devnoname120/livearea-no-confirmation |
+| Screenshot NoShard | 1.2.0, 2026-10-08 | Saves screenshots without random two-letter folders and avoids Photos database promotion | `screenshot_noshard.suprx`, Home-screen scope. | **High priority.** https://github.com/devnoname120/screenshot-noshard |
+| Quick Menu Minus | 1.0.0, 2026-10-27 | Quick Menu Plus fork without PS Plus logos; adds PS-button hold time, standby-as-restart and background styles | `quickmenuminus.suprx`, Home-screen scope. | **High priority, mutually exclusive alternative** to Quick Menu Plus / overlapping Quick Menu replacements; never auto-install alongside them. https://github.com/arcomipiaceilseno/QuickMenuMinus |
+| ComboPeel | 1.1, 2026-11-16 | Opens lockscreen with left-stick-down + Cross and plays the peel animation | VPK companion `ComboPeel.vpk` (title ID CPEL00001) plus `combo_peel.skprx`. | **High priority, dual-package audit required.** Determine whether the VPK is an installer/companion and whether direct module install is safe. https://github.com/Retroaria/combo-peel-vita |
+| VitaCam (Divi-0) | 0.1.0, 2026-11-04 | USB 60 FPS webcam/streaming with sound, plus Wi-Fi stream; can work in games and Adrenaline | `vitacam.skprx` + `vitacam_settings.suprx`. | **High priority.** Separate project from VitaUSBStream/UDCD-UVC; audit USB/UVC conflicts before install. https://github.com/divi-0/VitaCam |
+| VitaDock++ | 1.5.2, 2026-10-31 | Docking support for Raspberry Pi 5; plugin keeps Vita screen off while docked | `vitadock_psfix.skprx`, `*KERNEL`. | **Medium priority, niche hardware workflow.** https://github.com/Streety-1/VitaDockPlusPlus |
+| VITA5 | 1.0.0, 2026-10-08 | Vita-side input receiver for PS5/DualSense-over-USB setup | `input_receiver.skprx`. | **Medium priority.** Shares the exact module filename and checksum with VITA4; treat VITA4/VITA5 as mutually exclusive profiles, not separate simultaneous modules. https://github.com/StonedModder/VITA5 |
+| VITA4 | 1.0.0, 2026-10-12 | Vita-side input receiver for PS4/DS4-over-USB setup | `input_receiver.skprx`. | **Medium priority.** Same `input_receiver.skprx` payload identity as VITA5; expose as one shared payload with alternative host profiles only if upstream confirms compatibility. https://github.com/Fraudware/VITA4 |
+| Accessory Mount Plugin | 0.1.6, 2026-11-13 | Settings page and storage driver for PSVSD in the Vita 1000 accessory port; can mount as ux0/uma0/grw0/imc0 | Installer VPK `Accessory_Mount_Plugin_0.1.6.vpk`, title ID RTPSV0002. | **High priority for Vita 1000 only, but not a generic SD2Vita driver.** Keep separate from YAMT/StorageMgr and audit boot/config interaction. https://store.brewology.com/vita/accessory-mount-plugin/ |
+| Vita2TV USB Fix | 0.1.0, 2026-09-26 | Experimental in-memory USB-driver fix for a streaming freeze | `vita2tv_usb_fix.skprx`; author says exact tested target is one Vita 2000 on 3.65 and requires loading before USB-stream plugins. | **Experimental / do not enable by default.** Hardware and firmware whitelist required. https://github.com/agourdon/vita2tv-usb-fix |
+| uac-pstv | 1.4, 2026-08-25 | USB sound-card/DAC audio output on PSTV | `uac_pstv.skprx`, `*KERNEL`; PSTV-only. | **Medium priority, PSTV-only.** https://store.brewology.com/vita/uac-pstv/ |
+| psvita-usb-audio-midi | 0.2, 2026-08-10 | Experimental USB MIDI and bidirectional USB audio device | `psvita_usb_audio_midi.skprx`. | **Experimental.** Require manual-install warning and explicit hardware/host limitations. https://github.com/intermynd-instruments/psvita-usb-audio-midi |
+| randomize-mac | 0.1, 2026-09-27 | Randomizes actual Vita MAC address at every boot | `randomize_mac.skprx`; author only tested PCH-1000 on 3.65. | **Experimental / privacy-network trade-off.** Not recommended as a default; document router/device identity consequences. https://store.brewology.com/vita/randomize-mac/ |
+| coldboot | 1.0.0, 2026-11-20 | Performs one automatic restart after cold power-on for consoles unstable after cold start | `coldboot_reset.skprx`, `*KERNEL`. | **Low priority / troubleshooting only.** Must prevent reboot loops and validate exact trigger behavior before install. https://store.brewology.com/vita/coldboot/ |
+| ds4vita Japanese Layout Edition | 1.0, 2026-09-01 | ds4vita fork swaps Cross/Circle for Japanese layout | Same `ds4vita.skprx` filename; distinct payload. | **Alternative build only.** Must conflict with standard ds4vita and ds34vita if they claim the same controller. https://store.brewology.com/vita/ds4vita-japanese-layout-edition/ |
+| reVita Extended | 1.1, 2026-07-22 | Extended fork of reVita input remapping | skprx/suprx package. | **Alternative build / audit upstream diff.** Do not list as an independently installable co-resident plugin until compatibility is checked. https://store.brewology.com/vita/revita-extended/ |
+| PasteUnlockFix | 1.0-hencore1, 2026-07-29 | PasteUnlock compatibility fix for h-encore environment | `.suprx`. | **Compatibility variant.** Compare against existing PasteUnlock; separate only if the patch is not already covered. https://store.brewology.com/vita/pasteunlockfix/ |
+| Adrenaline Disc Swap | 0.2.0, 2026-06-23 | Disc swapping helper for Adrenaline multi-disc titles | PSP PRX package. | **PSP/Adrenaline category; audit exact install path and supported format.** https://store.brewology.com/vita/adrenaline-disc-swap/ |
+| UMD Driver Probe | 0.1.0, 2026-06-22 | UMD driver diagnostic/probe plugin for Adrenaline | PSP PRX package. | **Diagnostic/experimental.** https://store.brewology.com/vita/umd-driver-probe/ |
+| PluginRPC | 2026-06, pre-release | Plugin remote-procedure-call/diagnostic tooling | `.suprx`, pre-release. | **Developer/experimental; exclude from stable one-click catalogue pending release and documentation.** https://store.brewology.com/vita/pluginrpc/ |
+| ps-vita-mqtt | 0.1.3, 2026-05-22 | MQTT connectivity/integration plugin | `.suprx`. | **Developer/IoT niche; inspect permissions/network behavior before listing.** https://store.brewology.com/vita/ps-vita-mqtt/ |
+| pngshot-ssu | 1.0.0, 2026-04-28 | pngshot fork | `.suprx`. | **Alternative build.** Compare with existing pngshot and preserve mutual-exclusion metadata. https://store.brewology.com/vita/pngshot-ssu/ |
+| Vita MP4 Recorder | 0.5, 2026-04-25 | In-game video recording | Kernel + user modules. | **High-interest feature; inspect capture overhead, output path, and compatibility with VitaUSBStream/UDCD-UVC.** https://store.brewology.com/vita/vita-mp4-recorder/ |
+| novsync | 1.0, 2026-03-31 | Game-specific VSync-related plugin | `.suprx`. | **Game-specific; identify supported titles and performance implications before adding.** https://store.brewology.com/vita/novsync/ |
+| VitaScrob | Listed 2026-03-24 | Scrobbling play/music activity | `.suprx`. | **Niche/network plugin; verify upstream and credentials/data handling.** https://store.brewology.com/vita/vitascrob/ |
+
+## Older Brewology entries not matched by current plugin display names
+
+These were found in older catalogue pages and are candidates for a second-pass upstream check. Several may be obsolete, superseded, title-specific, PSP-only, or functionally covered by a newer item. They should not be bulk-added without that check.
+
+- FakeCamera
+- VitaBilinear
+- Vitc
+- MK9HookVita
+- VITABatteryPlus
+- Walk
+- Vita Recorder (legacy recorder; compare with Vita MP4 Recorder)
+- DS4Ambi
+- hbRedirect
+- Moonshine (VPK package; verify whether this is a plugin or installer/app)
+- Virtual mass storage / vmass
+- Trigger Remap
+- RemasteredControls
+- MakePsmGreatAgain
+- MusicNonStop
+- gamecard-microsd (legacy Gamecard-to-MicroSD driver; do not confuse with YAMT/StorageMgr)
+- NoPsmWhitelist
+- ShipLog
+- psvgamesd
+- VitaStorage
+- DynClockVita
+- noPsLock
+- SoundPlayDisable
+- imc0-mount
+- HENkaku Settings Mod
+- Vita-FPS
+- ReNpDrm
+- Vita2PC
+- SavedataPlus
+- AdrBubbleBooter
+- unmount
+- TouchRemap
+- Screenie
+- Freescreenshots
+- ArkRightAnalog
+- Watermark Disabler
+- History Wipe
+- hidmouse
+- c0ck bl0cker
+- ButtonSwap
+- Better Amphetamin
+- Amphetamin
+
+## Cross-source duplicates and variants
+
+- VitaBtFix, noled, ViXEn, Quick Menu Plus, ds4vita, VitaUSBStream, HomeBrewUpdate, GR544P, and many legacy plugins already have corresponding rows or equivalents in the current catalogue. Do not duplicate them merely because Brewology/PSX-Place list another release.
+- ViXEn's abduct PSTV preview is a fork/pre-release with PSTV controller-port allocation and 8BitDo Ultimate 2 support; it is a replacement build for existing ViXEn, not a second plugin. Upstream preview: https://store.brewology.com/vita/vixen-abduct/
+- VitaUSBStream 1.10 (PSX-Place) is an update to an existing app/plugin package and should be handled as an app/plugin version refresh, not a new plugin row.
+- HomeBrewUpdate 1.4 on PSX-Place is a newer release than the 1.6 app row noted in the existing app catalogue only if upstream version numbering confirms it; verify source before changing version metadata.
+- GR544P on PSX-Place is already represented by the Gravity Rush 544p row.
+- VITA4 and VITA5 both expose a same-named `input_receiver.skprx` with the same Brewology hash; one payload, two host-side workflows.
+- Standard ds4vita and Japanese Layout Edition share `ds4vita.skprx`; treat as mutually exclusive.
+- Quick Menu Minus is a fork of Quick Menu Plus; don't allow both at once.
+- reVita Extended is a fork/extension of reVita; compare code and config compatibility before treating as independent.
+
+## Recommended integration order
+
+1. **First wave:** Bluetooth Turbo, UnityTweaks, DMR, PadUnlock, Start Screen Music, LiveArea No Confirmation, Screenshot NoShard, Project Diva F2nd 60FPS, RePad, VitaCam.
+2. **Second wave:** ComboPeel (VPK + module audit), Accessory Mount Plugin (Vita 1000 PSVSD-only installer audit), Quick Menu Minus (mutual exclusion), Vita MP4 Recorder, uac-pstv (PSTV-only).
+3. **Explicit opt-in / experimental:** Vita2TV USB Fix, psvita-usb-audio-midi, randomize-mac, coldboot, PluginRPC.
+4. **Variant review:** ds4vita Japanese Layout Edition, reVita Extended, PasteUnlockFix, pngshot-ssu, ViXEn abduct preview, VITA4/VITA5.
+5. **Historical second pass:** older list above; add only maintained/useful items and clearly mark legacy or experimental.
+
+## Safety and completeness rules
+
+- No plugin should be installed from a store listing alone. Resolve the upstream repository and exact release asset.
+- Record module filename(s), SHA-256, taiHEN section(s), firmware/model support, title IDs, dependencies, conflicts, config files, companion VPKs and reboot requirements.
+- Never overwrite an installed config or user data file without a backup and explicit merge semantics.
+- Do not silently switch storage drivers. Accessory Mount Plugin (PSVSD accessory-port storage), YAMT, StorageMgr and other storage drivers need separate hardware/path/conflict analysis.
+- Do not treat a VPK companion, installer, test app, or desktop tool as a taiHEN plugin.
+- Preserve exact distinctions between Vita plugins and PSP/Adrenaline PRX modules.
