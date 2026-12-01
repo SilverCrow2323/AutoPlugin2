@@ -82,3 +82,15 @@ This document records upstream source research and implementation requirements. 
 - Help text must be authored from verified source behavior. If a parameter's meaning or safe range is not established, do not expose it as a friendly slider yet; show it as advanced/undocumented or leave it out.
 - Wave guide examples: “Surface Colour”, “Surface Shine”, “Fog Colour”, “Fog Depth”, “Sky Colour”, “Light Direction”, “Wave Shape” and “Camera Movement”. These labels are presentation names; the editor still maps each control to its verified upstream key. Never apply a generic 0–1 range to all Wave values.
 
+
+
+## Graphics and display companion entries
+
+Customize now surfaces installed VitaGrafix, Sharpscale and VitaBright companion workflows:
+
+- VitaGrafix — Game Profiles: routes the user to the VitaGrafix Configurator and documents ux0:data/VitaGrafix/config.txt, MAIN defaults and per-game overrides.
+- Sharpscale — Display Settings: routes the user to the Sharpscale Configurator (Title ID AKRK00005) and explains its live scaling controls.
+- VitaBright — LUT Editor: routes the user to the legacy VitaBright LUT editor and warns against applying OLED LUT data to LCD hardware.
+- VitaBrightEX — Display Filters: shown only when the VitaBrightEX configuration marker is detected; it remains separate from legacy VitaBright.
+
+These Customize entries are companion launch guides, not claims that AutoPlugin2 has implemented the companion's runtime controls or a direct file editor. A future native editor must validate the exact file format, preserve unknown values, back up before writes and provide read-back/rollback before replacing the companion app.
