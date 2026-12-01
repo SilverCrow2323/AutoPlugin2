@@ -68,6 +68,10 @@ local customTransImpose_callback = function ()
 	end
 end
 
+local function personalize_guide(title, body)
+	os.dialog(body, "GUIDE & ABOUT — "..title)
+end
+
 function menu_personalize()
 
 	local menu = {
