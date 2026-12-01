@@ -177,10 +177,10 @@ plugins = {
 
 
 --2 prxs + Settings page (path2 also loaded in section3)
---{ name = "vita-turbo-storage by juanjsebgarcia", id = "TURBOSTORAGE.png", path = "storageturbo_kernel.skprx", section = "KERNEL", path2 = "storageturbo.suprx", section2 = "main", section3 = "NPXS10015", desc = LANGUAGE["INSTALLP_DESC_TURBOSTORAGE"], KEY = "INSTALLP_DESC_TURBOSTORAGE",
---  crc = 0x669b6f9d, v = "v0.3.0", crc2 = 0x31b23a9b, version = "0001", link = "https://raw.githubusercontent.com/juanjsebgarcia/vita-turbo-storage/main/README.md", },
-{ name = "vita-turbo-wifi by juanjsebgarcia", id = "WIFITURBO.png", path = "wifiturbo_kernel.skprx", section = "KERNEL", path2 = "wifiturbo.suprx", section2 = "main", path3 = "wifiturbo_settings.suprx", section3 = "NPXS10015", desc = LANGUAGE["INSTALLP_DESC_WIFITURBO"], KEY = "INSTALLP_DESC_WIFITURBO",
-  crc = 0xebdbe1b1, v = "v0.7.0", crc2 = 0xffdab0b4, crc3 = 0xe131f018, version = "0001", link = "https://raw.githubusercontent.com/juanjsebgarcia/vita-turbo-wifi/main/README.md", },
+{ name = "Turbo Storage by juanjsebgarcia", id = "TURBOSTORAGE.png", path = "storageturbo_kernel.skprx", section = "KERNEL", path2 = "storageturbo.suprx", section2 = "main", section3 = "NPXS10015", desc = "Speeds up SD2Vita and official memory-card reads and writes using the system storage driver.", KEY = "INSTALLP_DESC_TURBOSTORAGE", category = "Storage & Filesystem", upstream_version = "v0.4.0", upstream_update_note = "The upstream v0.4.0 package adds separate Quick Menu and Settings modules; this bundled AutoPlugin2 payload is v0.3.0 and does not include those newer modules.",
+  crc = 0x669b6f9d, v = "v0.3.0 (bundled)", crc2 = 0x31b23a9b, version = "0001", link = "https://raw.githubusercontent.com/juanjsebgarcia/vita-turbo-storage/main/README.md", }
+{ name = "Wi-Fi Turbo by juanjsebgarcia", id = "WIFITURBO.png", path = "wifiturbo_kernel.skprx", section = "KERNEL", path2 = "wifiturbo.suprx", section2 = "main", path3 = "wifiturbo_settings.suprx", section3 = "NPXS10015", desc = "Improves Wi-Fi responsiveness, channel width and automatic reconnection.", KEY = "INSTALLP_DESC_WIFITURBO", category = "Network & Wi-Fi", upstream_version = "v0.7.2", upstream_update_note = "The bundled payload is v0.7.0. Upstream v0.7.2 includes a separate Quick Menu module and fixes idle battery drain when Wi-Fi is off; update packaging is pending.",
+  crc = 0xebdbe1b1, v = "v0.7.0 (bundled)", crc2 = 0xffdab0b4, crc3 = 0xe131f018, version = "0001", link = "https://raw.githubusercontent.com/juanjsebgarcia/vita-turbo-wifi/main/README.md", }
 
 --Main [SECTION]
 { name = "LiveArea NoLimits by devnoname120", id = "LIVEAREANOLIMITS.png", path = "livearea_nolimits.suprx", section = "main", desc = LANGUAGE["INSTALLP_DESC_LIVEAREANOLIMITS"], KEY = "INSTALLP_DESC_LIVEAREANOLIMITS",
