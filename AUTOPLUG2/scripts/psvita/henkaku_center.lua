@@ -390,9 +390,9 @@ function henkaku_control_center()
         draw.fillrect(485,65,460,150,color.black:a(75))
         draw.rect(485,65,460,150,color.white:a(75))
         screen.print(500,75,"HENKAKU & ENSO STATUS",0.78,color.yellow,0x0,__ALEFT)
-        hcc_checkbox(500,102,"Firmware "..firmware,true,"INSTALLED")
-        hcc_checkbox(500,126,"HENkaku environment",true,"ACTIVE SESSION")
-        hcc_checkbox(500,150,"Ensō boot configuration",enso,enso and "DETECTED" or "NOT DETECTED")
+        hcc_checkbox(500,102,"Firmware installed",true,firmware)
+        hcc_checkbox(500,126,"HENkaku enabled",true,"ACTIVE SESSION")
+        hcc_checkbox(500,150,"Ensō installed",enso,enso and "BOOT CONFIG FOUND" or "NOT DETECTED")
         screen.print(500,178,"Environment",0.64,color.white,0x0,__ALEFT)
         local environment = enso and ("CFW "..firmware) or ("HENkaku session "..firmware)
         screen.print(925,178,environment,0.68,enso and color.green or color.yellow,0x0,__ARIGHT)
@@ -423,15 +423,12 @@ function henkaku_control_center()
             screen.print(30,y,actions[i].text,0.67,color.white,color.blue,__ALEFT)
             y += 27
         end
-        screen.print(480,520,"UP/DOWN: SELECT   X: OPEN   SQUARE: REFRESH   O: BACK",0.58,color.white,color.blue,__ACENTER)
+        screen.print(480,520,"UP/DOWN: SELECT   X: OPEN   O: BACK",0.58,color.white,color.blue,__ACENTER)
         screen.flip()
 
         if buttons.up or buttons.analogly < -60 then scroll:up() end
         if buttons.down or buttons.analogly > 60 then scroll:down() end
         if buttons.cancel then break end
-        if buttons.square then
-            -- State is re-read on the next frame; no persistent state is cached.
-        end
         if buttons.accept then hcc_action(scroll.sel) end
         vol_mp3()
     end
