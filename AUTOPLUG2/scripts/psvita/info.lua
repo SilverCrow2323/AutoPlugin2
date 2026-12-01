@@ -373,7 +373,7 @@ function plugin_info(obj)
 		screen.print(915,518,LANGUAGE["STRING_CLOSE"],1,color.white,color.blue, __ARIGHT)
 
 		-- Triangle: show README
-		screen.print(915,493,LANGUAGE["MENU_INFO_README"] or "Show README",1,color.white,color.blue,__ARIGHT)
+		screen.print(915,493,obj.guide_about and "GUIDE & ABOUT" or (LANGUAGE["MENU_INFO_README"] or "Show README"),1,color.white,color.blue,__ARIGHT)
 		if buttonskey then buttonskey:blitsprite(930,490,__TRIANGLE) end
 
 		screen.flip()
@@ -418,6 +418,8 @@ function plugin_info(obj)
 		if buttons.triangle then
 			if obj.catalogue_only then
 				os.dialog(obj.catalogue_note or "Use the upstream installer. AutoPlugin2 does not yet provide a verified direct installation path for this entry.", "GUIDE & ABOUT — "..obj.name)
+			elseif obj.guide_about then
+				os.dialog(obj.guide_about, "GUIDE & ABOUT — "..obj.name)
 			else
 				os.dialog(clean_markdown(obj.readme or LANGUAGE["PLUGINS_NO_README_ONLINE"]), obj.name.."\n")
 			end
