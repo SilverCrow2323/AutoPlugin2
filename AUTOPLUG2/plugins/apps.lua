@@ -234,6 +234,25 @@ homebrew_apps = {
         description = "Installer VPK for a Quick Menu FTP toggle. Both FTP Everywhere and FTP for Vita use TCP port 1337; direct mode requires the exact plugin and icon payloads."
     },
     {
+        name = "EQVita",
+        author = "shev0k",
+        version = "1.14.0",
+        type = "equalizer_companion_app",
+        title_id = "EQSP00001",
+        vpk = "EQVita.vpk",
+        plugin = "eq_speaker.skprx",
+        plugin_path = "ur0:tai/eq_speaker.skprx",
+        section = "KERNEL",
+        data_path = "ur0:data/eqvita/",
+        preset_files = {"preset0.eqvp", "preset1.eqvp", "preset2.eqvp"},
+        boot_state = "boot.eqbs",
+        release = "https://github.com/shev0k/EQVita/releases",
+        source = "https://github.com/shev0k/EQVita",
+        status = "discovery_only",
+        companion_optional_after_editor = true,
+        description = "System-wide 10-band equalizer for speakers, wired headphones and Bluetooth. Requires matching EQVita VPK and eq_speaker.skprx releases. AutoPlugin2 binary preset/boot-state editing is planned but not implemented; keep the VPK as the supported live editor until equivalent controls and checksum-safe file writing are complete."
+    },
+    {
         name = "Apollo Save Tool",
         version = "2.4.0",
         type = "standalone_save_manager",
