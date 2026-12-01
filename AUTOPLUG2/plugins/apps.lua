@@ -181,59 +181,7 @@ homebrew_apps = {
         experimental = true,
         description = "All-in-one VPK for USB UVC video and UAC audio streaming, with camera/microphone modes and automatic installation/update of its kernel plugin. Beta; remove old UDCD-UVC/audio-bridge config lines before installing. Passive startup improves coexistence, but never load a legacy replacement alongside it."
     },
-    {
-        name = "OpenNow Vita",
-        version = "0.3.0",
-        type = "standalone_streaming_app",
-        source = "https://www.psx-place.com/resources/?prefix_id=6",
-        status = "discovery_only",
-        description = "Native GeForce NOW client for PS Vita."
-    },
-    {
-        name = "GreenVita",
-        version = "0.1.8",
-        type = "standalone_streaming_app",
-        source = "https://www.psx-place.com/resources/?prefix_id=6",
-        status = "discovery_only",
-        description = "Xbox Cloud Gaming client for PS Vita."
-    },
-    {
-        name = "VivoTube",
-        version = "1.3.3",
-        type = "standalone_media_app",
-        source = "https://www.psx-place.com/resources/",
-        status = "discovery_only",
-        description = "Unofficial YouTube client for PS Vita."
-    },
-    {
-        name = "ViTube Music",
-        version = "1.3",
-        type = "standalone_media_app",
-        source = "https://www.psx-place.com/resources/",
-        status = "discovery_only",
-        description = "YouTube Music client for PS Vita."
-    },
-    {
-        name = "RetroFlow Launcher",
-        type = "standalone_launcher",
-        source = "https://www.psx-place.com/resources/categories/utilities-apps.35/",
-        status = "discovery_only",
-        description = "Launcher and frontend for retro games and homebrew."
-    },
-    {
-        name = "SwitchView UI",
-        type = "standalone_shell_customization",
-        source = "https://www.psx-place.com/resources/categories/utilities-apps.35/",
-        status = "discovery_only",
-        description = "Shell/launcher customization application."
-    },
-    {
-        name = "Custom Themes Manager",
-        type = "standalone_theme_manager",
-        source = "https://www.psx-place.com/resources/categories/utilities-apps.35/",
-        status = "discovery_only",
-        description = "Browse and install custom LiveArea themes."
-    },
+
     {
         name = "Apollo Save Tool",
         version = "2.4.0",
