@@ -62,6 +62,10 @@ local function draw_app_icon(app, icon, x, y)
 end
 
 local function app_install(app, reinstall)
+    if app.manual_install_only then
+        os.dialog(tostring(app.manual_install_note or "This package requires manual installation. Follow the upstream guide and verify firmware, model and hardware requirements."), app.name)
+        return
+    end
     if app.required_firmware then
         local firmware = tostring(os.swversion() or "")
         local allowed = false
@@ -237,7 +241,9 @@ function homebrew_apps_menu()
 
             local action
             local action_color = color.yellow
-            if installed and app.download_url then
+            if app.manual_install_only then
+                action = "MANUAL INSTALL ONLY   |   X VIEW GUIDE"
+            elseif installed and app.download_url then
                 action = "INSTALLED   |   X REINSTALL   |   SQUARE "..(app_requires_plugin_cleanup(app) and "CLEANUP GUIDE" or "UNINSTALL")
                 action_color = color.green
             elseif installed then
@@ -272,7 +278,9 @@ function homebrew_apps_menu()
             os.dialog(guide,"APP GUIDE & ABOUT — "..selected.name)
         end
         if selected and buttons.accept then
-            if app_is_installed(selected) then
+            if selected.manual_install_only then
+                os.dialog(tostring(selected.manual_install_note or selected.description or "Manual installation is required."), selected.name)
+            elseif app_is_installed(selected) then
                 if selected.download_url then
                     if os.message("Reinstall "..selected.name.." using the registered release package?",1) == 1 then
                         app_install(selected,true)
