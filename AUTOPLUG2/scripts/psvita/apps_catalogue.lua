@@ -66,6 +66,10 @@ local function app_install(app, reinstall)
         os.dialog(tostring(app.manual_install_note or "This package requires manual installation. Follow the upstream guide and verify firmware, model and hardware requirements."), app.name)
         return
     end
+    if app.hardware_family == "PCH-1000" and (hw.model() == "Vita Slim" or hw.model() == "PlayStation TV") then
+        os.dialog("This installer is for the PS Vita 1000 (PCH-1000) accessory port. The detected model is "..tostring(hw.model())..". No package was downloaded or installed.",app.name)
+        return
+    end
     if app.required_firmware then
         local firmware = tostring(os.swversion() or "")
         local allowed = false
