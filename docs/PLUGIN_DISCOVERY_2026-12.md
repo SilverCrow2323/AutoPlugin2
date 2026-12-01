@@ -352,3 +352,40 @@ The table is a discovery ledger, not an instruction to install every item. Exist
 - Page 9: https://store.brewology.com/vita/plugins/?page=9
 
 The listing currently reports 213 plugin packages. The page scan identifies candidate gaps; it does not claim that all 213 are safe, unique, or appropriate for automatic installation.
+
+
+## Additional current-release reconciliation
+
+### Vitacompanion 1.11
+Current Brewology listing reports paired files:
+- `vitacompanion_kernel.skprx` under `*KERNEL`
+- `vitacompanion.suprx` under `*main`
+- FTP service TCP 1337 and command listener TCP 1338.
+Both files must be updated as a pair. Existing AutoPlugin2 row references older v1.06 CRCs; the current release must not be declared bundled until both v1.11 payloads are fetched and verified.
+Source: https://store.brewology.com/vita/vitacompanion/
+
+### CPU Tweaks 2.0.1
+- Payload: `cpu_tweaks.skprx` and `cpu_tweaks.ini`, both in `ur0:tai/`.
+- taiHEN: `*KERNEL` → `ur0:tai/cpu_tweaks.skprx`.
+- Firmware support stated: 3.60–3.74; release 2.0.1 fixes loading on 3.63–3.74.
+- Config is user-preserved across plugin updates. Do not overwrite an existing INI when updating the module.
+- SHA-256 module: `823edff677b9d32c9337af20151ceb4d3a808e627ae9211407917ef2ccc443fb`.
+- AutoPlugin2 customization integration must expose actual INI keys only after the current sample/config schema has been parsed; never infer CPU clock ranges or option names from the plugin title.
+Source: https://store.brewology.com/vita/cpu-tweaks/
+
+### Wi-Fi Turbo 0.7.2 — first settings schema for the Personalization hub
+Native page: Settings → Network → Wi-Fi Turbo. The plugin's own Settings page is the authoritative control surface; AutoPlugin2 should link/document it and may later edit its persistent config only after the config format is validated.
+
+Documented controls:
+- Keep Wi-Fi on (default On)
+- Wi-Fi HUD overlay (default Off)
+- Auto-reconnect on drop (default On)
+- Smart Mesh Roaming (default Off)
+- 40 MHz (default Off; access point must support 2.4 GHz 40 MHz)
+- Power profile: Max performance / Balanced / Battery saver (default Balanced)
+- Developer mode / remote control port 1339 (default Off)
+
+Module set is multi-part: `wifiturbo_kernel.skprx`, `wifiturbo.suprx`, `wifiturbo_settings.suprx`, plus optional `wifiturbo_qm.suprx` when using QuickMenuReborn toggles. The settings module loads in Settings under `*NPXS10015`; kernel module under `*KERNEL`; user module under `*main`. Optional Quick Menu component belongs in the QuickMenuReborn asset folder, not taiHEN config. Settings persist across updates; replace the complete required module set together.
+
+The release page reports support across 3.60–3.74, with console testing on 3.60, 3.65 and 3.68; other versions are not hardware-tested. The plugin itself warns that changes to MAC, power profile or receive buffer can briefly disconnect Wi-Fi; redact SSID and AP MAC addresses from diagnostic logs.
+Sources: https://github.com/juanjsebgarcia/vita-turbo-wifi and https://store.brewology.com/vita/wi-fi-turbo-vita/
