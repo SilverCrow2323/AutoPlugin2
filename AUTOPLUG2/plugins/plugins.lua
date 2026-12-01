@@ -139,21 +139,21 @@ plugins = {
 
 --with vpk
 { name = "VitaPad by carlelieser", id = "VITAPAD.png", path = "vitapad.skprx", section = "KERNEL", version = "0001", desc = LANGUAGE["INSTALLP_DESC_VITAPAD"], KEY = "INSTALLP_DESC_VITAPAD",
-  crc = 0x30448876, v = "v2.0.0", link = "https://raw.githubusercontent.com/carlelieser/vitapad/main/README.md", down = "https://github.com/carlelieser/vitapad/releases/latest/", name_vpk = "vitapad.vpk" },
+  crc = 0x30448876, v = "v2.0.0", link = "https://raw.githubusercontent.com/carlelieser/vitapad/main/README.md", down = "https://github.com/carlelieser/vitapad/releases/latest/", name_vpk = "vitapad.vpk", companion_required = true, companion_label = "VitaPad LiveArea controller app" },
 { name = "VitaKeyboard by MarkOfTheLand", id = "VITAKEYBOARD.png", path = "hidkeyboard.skprx", section = "KERNEL", version = "0001", desc = LANGUAGE["INSTALLP_DESC_VITAKEYBOARD"], KEY = "INSTALLP_DESC_VITAKEYBOARD",
-  crc = 0x6e8eee25, v = "v1.1", link = "https://raw.githubusercontent.com/mswlandi/vitakeyboard/master/README.md", down = "https://github.com/mswlandi/vitakeyboard/releases/latest/", name_vpk = "vitakeyboard.vpk", },
+  crc = 0x6e8eee25, v = "v1.1", link = "https://raw.githubusercontent.com/mswlandi/vitakeyboard/master/README.md", down = "https://github.com/mswlandi/vitakeyboard/releases/latest/", name_vpk = "vitakeyboard.vpk", companion_required = true, companion_label = "VitaKeyboard layout and keyboard app" },
 { name = "Sharpscale by cuevavirus", id = "SHARPSCALE.png", path = "sharpscale.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_SHARPSCALE"], KEY = "INSTALLP_DESC_SHARPSCALE",
-  crc  = 0x7bec02d1, v = "v1.5.0", version = "0005", link = "https://raw.githubusercontent.com/psv-plugins-archive/sharpscale/refs/heads/master/README.md", vpk = string.format("https://github.com/%s/%s/raw/master/vpks/%s", APP_REPO, APP_PROJECT, "sharpscale_config.vpk"), },
+  crc  = 0x7bec02d1, v = "v1.5.0", version = "0005", link = "https://raw.githubusercontent.com/psv-plugins-archive/sharpscale/refs/heads/master/README.md", vpk = string.format("https://github.com/%s/%s/raw/master/vpks/%s", APP_REPO, APP_PROJECT, "sharpscale_config.vpk"), companion_required = false, companion_label = "Sharpscale configuration app" },
 { name = "BetterTrackPlug by fmudanyali", id = "BETTERTRACKPLUG.png", path = "BetterTrackPlug.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_TRACKPLUGMOD"], KEY = "INSTALLP_DESC_TRACKPLUGMOD",
-  crc = 0xd0b0c7ca, v = "1.1",  version = "0005",  link = "https://raw.githubusercontent.com/fmudanyali/BetterTrackPlug/master/README.md", vpk = string.format("https://github.com/%s/%s/raw/master/vpks/%s", APP_REPO, APP_PROJECT, "BetterTrackPlug.vpk"), }, 
+  crc = 0xd0b0c7ca, v = "1.1",  version = "0005",  link = "https://raw.githubusercontent.com/fmudanyali/BetterTrackPlug/master/README.md", vpk = string.format("https://github.com/%s/%s/raw/master/vpks/%s", APP_REPO, APP_PROJECT, "BetterTrackPlug.vpk"), companion_required = true, companion_label = "Playtime viewer and manager" }, 
 
 --with config
 { name = "reF00D by FAPS Team", id = "REFOOD_SYSCALL.png", path = "reF00D.skprx", section = "KERNEL", config = "keys.bin", desc = LANGUAGE["INSTALLP_DESC_REFOOD"], KEY = "INSTALLP_DESC_REFOOD",
-  crc = 0x031b1a1d, v = "v1.1", version = "0002", link = "https://raw.githubusercontent.com/dots-tb/reF00D/master/README.md", },
+  crc = 0x031b1a1d, v = "v1.1", version = "0002", link = "https://raw.githubusercontent.com/dots-tb/reF00D/master/README.md", status = "legacy", legacy_warning = "Superseded by 0syscall6. Do not install alongside 0syscall6.", },
 { name = "Vitabright by devnoname120",	id = "VITABRIGHT.png", path = "vitabright.skprx", section = "KERNEL", config = "vitabright_lut.txt", desc = LANGUAGE["INSTALLP_DESC_VITABRIGHT"], KEY = "INSTALLP_DESC_VITABRIGHT",
-  crc = 0x022a964a, v = "v2.0", version = "0003", link = "https://raw.githubusercontent.com/devnoname120/vitabright/master/README.md", },
+  crc = 0x022a964a, v = "v2.0", version = "0003", link = "https://raw.githubusercontent.com/devnoname120/vitabright/master/README.md", settings_file = "vitabright_lut.txt", settings_role = "Brightness calibration LUT", settings_required = false, },
 { name = "AnalogsEnhancer by Rinnegatamante/Yoti", id = "ANALOGSENHANCER.png", path = "AnalogsEnhancer.skprx", section = "KERNEL", config = "AnaEnCfg.txt", desc = LANGUAGE["INSTALLP_DESC_ANALOGSENHANCER"], KEY = "INSTALLP_DESC_ANALOGSENHANCER",
-  crc = 0xf4df04d1, v = "v1.1-ur0", version = "0002", link = "https://raw.githubusercontent.com/Yoti/AnalogsEnhancer/master/README.md", },
+  crc = 0xf4df04d1, v = "v1.1-ur0", version = "0002", link = "https://raw.githubusercontent.com/Yoti/AnalogsEnhancer/master/README.md", settings_file = "AnaEnCfg.txt", settings_role = "Analog stick tuning", settings_required = false, },
 
 --with config&configpath
 { name = "reAuth - Use PlayStation Store and sign-in by cuevavirus", id = "REAUTH.png", path = "reAuth.skprx", section = "KERNEL", config = "reAuth.zip", configpath = "ur0:data/", desc = LANGUAGE["INSTALLP_DESC_REAUTH"], KEY = "INSTALLP_DESC_REAUTH",
@@ -168,7 +168,7 @@ plugins = {
   crc = 0xe869fae2, v = "v1.2", crc2 = 0xa398acb7, version = "0001", link = "https://raw.githubusercontent.com/OperationNT414C/DSMotion/master/README.md", },
 { name = "MiniVitaTV by TheOfficialFloW", id = "MINIVITATV.png", path = "minivitatv.skprx", section = "KERNEL", path2 = "ds3.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_MINIVITATV"], KEY = "INSTALLP_DESC_MINIVITATV",
   crc = 0xa7cca609, v = "beta 0.5", crc2 = 0x981077fd, version = "0002", link = "https://raw.githubusercontent.com/TheOfficialFloW/MiniVitaTV/master/README.md", },
-{ name = "reVita by MERLev", id = "REVITA.png", path = "reVita.skprx", section = "KERNEL", path2 = "ioplus.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_REVITA"], KEY = "INSTALLP_DESC_REVITA",
+{ name = "reVita by MERLev", id = "REVITA.png", path = "reVita.skprx", section = "KERNEL", path2 = "ioplus.skprx", section2 = "KERNEL", dependencies = {"ioplus.skprx"}, desc = LANGUAGE["INSTALLP_DESC_REVITA"], KEY = "INSTALLP_DESC_REVITA",
   crc = 0xc359f44b, v = "v1.0.8", crc2 = 0x6e690008, version = "0003", dl = "reVitaMotion.suprx", link = "https://raw.githubusercontent.com/MERLev/reVita/master/README.md", },
 
 --with config&configpath&2 prxs
@@ -300,17 +300,17 @@ plugins = {
   crc = 0x6cdc96b1, v = "v1.06", crc2 = 0x58d0e4ca, version = "0002", link = "https://raw.githubusercontent.com/devnoname120/vitacompanion/master/README.md", },
 { name = "restorepsmdev by Li", id = "MAKEPSM.png", path = "restorepsmdev.suprx", section = "PCSI00007", path2 = "restorepsmdev.suprx", section2 = "PCSI00009", desc = LANGUAGE["INSTALLP_DESC_MAKEPSM"], KEY = "INSTALLP_DESC_MAKEPSM",
   crc = 0xf8e5d2f9, v = "v1.06", version = "0006", link = "https://silica.codes/Li/restorepsmdev/raw/branch/main/README.md", },
-{ name = "PSV-VSH MENU by joel16", id = "VSHMENU.png", path = "vsh.suprx", section = "ALL", path2 = "kuio.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_VSHMENU"], KEY = "INSTALLP_DESC_VSHMENU",
+{ name = "PSV-VSH MENU by joel16", id = "VSHMENU.png", path = "vsh.suprx", section = "ALL", path2 = "kuio.skprx", section2 = "KERNEL", dependencies = {"kuio.skprx"}, desc = LANGUAGE["INSTALLP_DESC_VSHMENU"], KEY = "INSTALLP_DESC_VSHMENU",
   crc = 0x20db832d, v = "v3.4", crc2 = 0xd26b25f8, version = "0002", link = "https://raw.githubusercontent.com/joel16/PSV-VSH-Menu/master/README.md", },-- Need kuio.skprx
-{ name = "VitaGrafix by Electry", id = "VITAGRAFIX.png", path = "VitaGrafix.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_VITAGRAFIX"], KEY = "INSTALLP_DESC_VITAGRAFIX",
+{ name = "VitaGrafix by Electry", id = "VITAGRAFIX.png", path = "VitaGrafix.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", dependencies = {"ioplus.skprx"}, desc = LANGUAGE["INSTALLP_DESC_VITAGRAFIX"], KEY = "INSTALLP_DESC_VITAGRAFIX",
   crc = 0x87bdc6f8, v = "v5.0.2", crc2 = 0x6e690008, version = "0001", link = "https://raw.githubusercontent.com/Electry/VitaGrafix/master/README.md", },
-{ name = "TurboPad Mod by Yoti", id = "TURBOPAD.png", path = "TurboPad.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_TURBOPAD"], KEY = "INSTALLP_DESC_TURBOPAD",
+{ name = "TurboPad Mod by Yoti", id = "TURBOPAD.png", path = "TurboPad.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", dependencies = {"ioplus.skprx"}, desc = LANGUAGE["INSTALLP_DESC_TURBOPAD"], KEY = "INSTALLP_DESC_TURBOPAD",
   crc = 0x26bf7c11, v = "v0.3", crc2 = 0x6e690008, version = "0002", },
-{ name = "reRescaler by Rinnegatamante", id = "RERESCALER.png", path = "reRescaler.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_RESCALER"], KEY = "INSTALLP_DESC_RESCALER",
+{ name = "reRescaler by Rinnegatamante", id = "RERESCALER.png", path = "reRescaler.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", dependencies = {"ioplus.skprx"}, desc = LANGUAGE["INSTALLP_DESC_RESCALER"], KEY = "INSTALLP_DESC_RESCALER",
   crc = 0xbb465f67, v = "v1.0", crc2 = 0x6e690008, version = "0001", },
-{ name = "remaPSV by Rinnegatamante", id = "REMAPPSV1.png", path = "remaPSV.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_REMAPSV"], KEY = "INSTALLP_DESC_REMAPSV",
+{ name = "remaPSV by Rinnegatamante", id = "REMAPPSV1.png", path = "remaPSV.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", dependencies = {"ioplus.skprx"}, desc = LANGUAGE["INSTALLP_DESC_REMAPSV"], KEY = "INSTALLP_DESC_REMAPSV",
   crc = 0xb7496a2c, v = "v1.1", crc2 = 0x6e690008, version = "0001", },
-{ name = "remaPSV by MERLev", id = "REMAPPSV2.png", path = "remaPSV2.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_REMAPSV2"], KEY = "INSTALLP_DESC_REMAPSV2",
+{ name = "remaPSV by MERLev", id = "REMAPPSV2.png", path = "remaPSV2.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", dependencies = {"ioplus.skprx"}, desc = LANGUAGE["INSTALLP_DESC_REMAPSV2"], KEY = "INSTALLP_DESC_REMAPSV2",
   crc = 0xf4f5893b, v = "v2.0.2", crc2 = 0x6e690008, version = "0002", link = "https://raw.githubusercontent.com/MERLev/remaPSV2/master/README.md", },
 
 --{ name = "forcelang by xdanieldzd v0.2U", id = "FORCELANG.png", path = "forcelang.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", version = "0001", desc = LANGUAGE["INSTALLP_DESC_FORCELANG"], KEY = "INSTALLP_DESC_FORCELANG", link = "https://raw.githubusercontent.com/xdanieldzd/forcelang/master/README.md", },

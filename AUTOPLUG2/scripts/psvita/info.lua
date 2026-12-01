@@ -224,8 +224,19 @@ function plugin_info(obj)
 		end
 		if obj.companion_vpk or obj.vpk or obj.down then
 			local requirement = obj.companion_required == true and "REQUIRED" or (obj.companion_required == false and "OPTIONAL" or "STATUS NOT VERIFIED")
-			screen.print(15,badge_y,"Companion VPK: "..requirement,0.82,color.yellow,0x0,__ALEFT)
+			local companion_name = obj.companion_label or "Companion application"
+			screen.print(15,badge_y,"Companion VPK: "..requirement.." - "..companion_name,0.82,color.yellow,0x0,__ALEFT)
 			badge_y += 19
+		end
+		if obj.settings_file then
+			local settings_path = (obj.settings_path or obj.configpath or path_tai or "ur0:tai/")..obj.settings_file
+			local required = obj.settings_required == true and "REQUIRED" or "OPTIONAL"
+			screen.print(15,badge_y,"Settings: "..required.." - "..settings_path,0.82,color.yellow,0x0,__ALEFT)
+			badge_y += 19
+			if obj.settings_role then
+				screen.print(15,badge_y,obj.settings_role,0.78,color.white,0x0,__ALEFT)
+				badge_y += 18
+			end
 		end
 		if obj.dependencies and #obj.dependencies > 0 then
 			screen.print(15,badge_y,"Dependencies: "..table.concat(obj.dependencies,", "),0.82,color.yellow,0x0,__ALEFT)
