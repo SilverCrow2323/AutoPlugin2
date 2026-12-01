@@ -297,7 +297,7 @@ plugins = {
 
 --2 prxs
 { name = "Vitacompanion by devnoname120", id = "VITACOMPANION.png", path = "vitacompanion.suprx", section = "main", path2 = "vitacompanion_kernel.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_VITACOMPA"], KEY = "INSTALLP_DESC_VITACOMPA",
-  crc = 0x6cdc96b1, v = "v1.06", crc2 = 0x58d0e4ca, version = "0002", link = "https://raw.githubusercontent.com/devnoname120/vitacompanion/master/README.md", },
+  crc = 0x6cdc96b1, v = "v1.06", crc2 = 0x58d0e4ca, version = "0002", upstream_version = "1.11", upstream_update_note = "Brewology release 1.11 includes paired user/kernel modules; update both together and preserve *KERNEL before *main.", link = "https://raw.githubusercontent.com/devnoname120/vitacompanion/master/README.md", },
 { name = "restorepsmdev by Li", id = "MAKEPSM.png", path = "restorepsmdev.suprx", section = "PCSI00007", path2 = "restorepsmdev.suprx", section2 = "PCSI00009", desc = LANGUAGE["INSTALLP_DESC_MAKEPSM"], KEY = "INSTALLP_DESC_MAKEPSM",
   crc = 0xf8e5d2f9, v = "v1.06", version = "0006", link = "https://silica.codes/Li/restorepsmdev/raw/branch/main/README.md", },
 { name = "PSV-VSH MENU by joel16", id = "VSHMENU.png", path = "vsh.suprx", section = "ALL", path2 = "kuio.skprx", section2 = "KERNEL", dependencies = {"kuio.skprx"}, desc = LANGUAGE["INSTALLP_DESC_VSHMENU"], KEY = "INSTALLP_DESC_VSHMENU",
