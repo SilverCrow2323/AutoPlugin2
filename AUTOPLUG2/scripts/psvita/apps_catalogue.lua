@@ -2,6 +2,29 @@
 -- VPK applications are kept separate from taiHEN plugin payloads.
 -- Only entries with an audited direct release asset expose Install/Reinstall.
 
+local function app_category(app)
+    if app.category then return app.category end
+    local kinds = {
+        plugin_installer = "Plugin Installer",
+        standalone_config_manager = "Configuration Manager",
+        homebrew_store = "Homebrew Store",
+        legacy_boot_manager = "Boot Tools",
+        boot_animation_installer = "Boot Tools",
+        legacy_per_title_plugin_manager = "Legacy Plugin Manager",
+        homebrew_store_and_plugin_manager = "Homebrew Store & Plugin Manager",
+        standalone_toolbox_with_plugin_manager = "Utility Toolbox",
+        taihen_user_plugin = "System Plugin",
+        standalone_usb_streaming_app_with_plugin = "USB Streaming",
+        standalone_livearea_utility = "LiveArea Utility",
+        vpk_plugin_installer = "Plugin Installer",
+        equalizer_companion_app = "Plugin Companion",
+        standalone_save_manager = "Save Manager",
+        system_toolbox = "System Tools",
+        plugin_companion = "Plugin Companion"
+    }
+    return kinds[app.type] or "Homebrew Application"
+end
+
 local function app_is_installed(app)
     return app.title_id ~= nil and game.exists(app.title_id)
 end
