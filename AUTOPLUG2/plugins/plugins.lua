@@ -12,7 +12,7 @@ plugins = {
 { name = "LiveArea No Confirmation by devnoname120", id = "LIVEAREANOCONFIRM.png", path = "livearea_no_confirmation.suprx", section = "main", category = "LiveArea & Shell", v = "v1.1.0", version = "0001", upstream_version = "v1.1.0", remote_url = "https://github.com/devnoname120/livearea-no-confirmation/releases/download/v1.1.0/livearea_no_confirmation.suprx", remote_size = 5607, remote_sha256 = "604f26462f8b82366beedbf4ea710f71f309f7fd3b332870e855b1043ef832aa", desc = "Suppresses the SceShell confirmation shown when launching another app closes the currently running app. Does not keep both apps resident and does not suppress unrelated dialogs. Upstream uses fail-closed signature validation and restores hooks on unload.", link = "https://github.com/devnoname120/livearea-no-confirmation", },
 { name = "Screenshot NoShard by devnoname120", id = "SCREENSHOTNOSHARD.png", path = "screenshot_noshard.suprx", section = "main", category = "Screenshots & Monitoring", v = "v1.2.0", version = "0001", upstream_version = "v1.2.0", remote_url = "https://github.com/devnoname120/screenshot-noshard/releases/download/v1.2.0/screenshot_noshard.suprx", remote_size = 5992, remote_sha256 = "5c8ebb49a70f5983eef6a8d549eb718b3e42b2a9d2e58584b7f441a385c66b73", firmware_min = "3.60", firmware_max = "3.74", desc = "Stores screenshots directly in ux0:picture/SCREENSHOT/ without random two-character shard folders and skips Sony's photo-promotion job. Upstream documents retail firmware 3.60–3.74 plus supported testkit/devkit builds.", link = "https://github.com/devnoname120/screenshot-noshard", },
 { name = "VitaCam by Divi-0", id = "VITACAM.png", path = "vitacam.skprx", section = "KERNEL", path2 = "vitacam_settings.suprx", section2 = "NPXS10015", category = "USB & Streaming", v = "v0.1.0", version = "0001", upstream_version = "v0.1.0", remote_url = "https://github.com/Divi-0/VitaCam/releases/download/v0.1.0/vitacam.skprx", remote_size = 264511, remote_sha256 = "426c37bed8a1a36b89881fecd6bbbde3e9c7bbde2c75f3980cad6dd3669c2406", remote_url2 = "https://github.com/Divi-0/VitaCam/releases/download/v0.1.0/vitacam_settings.suprx", remote_size2 = 184359, remote_sha256_2 = "80426ce40bebbc86f0feb1f204638e70c9f83e95774fad3c47c51dfc3a375054", firmware_min = "3.60", firmware_max = "3.74", conflicts = {"udcd_uvc.skprx","udcd_uvc_oled_off.skprx","udcd_uvc_lcd_off.skprx"}, desc = "USB UVC webcam/streaming with audio, plus experimental Wi-Fi streaming and a Settings page. Supports Vita and PS TV on firmware 3.60–3.74. Do not use together with UDCD-UVC or other plugins that take over USB. Reboot required.", link = "https://github.com/Divi-0/VitaCam", },
-{ name = "Project DIVA F2nd 60FPS by Pucas01", id = "DIVA60FPS.png", path = "f2nd60fps.suprx", section = "PCSB00554", path2 = "f2nd60fps.suprx", section2 = "PCSE00434", path3 = "f2nd60fps.suprx", section3 = "PCSG00205", category = "Graphics & Display", v = "v1.0.0", version = "0001", upstream_version = "1.0.0", remote_url = "https://github.com/Pucas01/Project-Diva-F2nd-60FPS-patcher/releases/download/1.0.0/f2nd60fps.suprx", remote_size = 5931, remote_sha256 = "ba5b074bbbe692dcd31028e12bfd54b99ad089953dc9d86a4d290d2dfa8e405a", desc = "Title-specific 60 FPS patch for Hatsune Miku: Project DIVA F2nd: EU PCSB00554, US PCSE00434 and JP PCSG00205. Also provides an L+R+SELECT toggle between 60 and 30 FPS. Stable 60 FPS may require overclocking.", link = "https://github.com/Pucas01/Project-Diva-F2nd-60FPS-patcher", },
+{ name = "Project DIVA F2nd 60FPS by Pucas01", id = "DIVA60FPS.png", path = "f2nd60fps.suprx", section = "PCSB00554", path2 = "f2nd60fps.suprx", section2 = "PCSE00434", path3 = "f2nd60fps.suprx", section3 = "PCSG00205", category = "Game-specific Patches", v = "v1.0.0", version = "0001", upstream_version = "1.0.0", remote_url = "https://github.com/Pucas01/Project-Diva-F2nd-60FPS-patcher/releases/download/1.0.0/f2nd60fps.suprx", remote_size = 5931, remote_sha256 = "ba5b074bbbe692dcd31028e12bfd54b99ad089953dc9d86a4d290d2dfa8e405a", desc = "Title-specific 60 FPS patch for Hatsune Miku: Project DIVA F2nd: EU PCSB00554, US PCSE00434 and JP PCSG00205. Also provides an L+R+SELECT toggle between 60 and 30 FPS. Stable 60 FPS may require overclocking.", link = "https://github.com/Pucas01/Project-Diva-F2nd-60FPS-patcher", },
 
 --Kernel [SECTION]
 { name = "Adrenaline by TheOfficialFloW (Fix double touch)", id = "ADRENALINE.png", path = "adrenaline_kernel.skprx", section = "KERNEL", version = "0001", desc = LANGUAGE["INSTALLP_DESC_ADRENALINE"], KEY = "INSTALLP_DESC_ADRENALINE", link = "https://raw.githubusercontent.com/TheOfficialFloW/Adrenaline/master/readme.md", },
@@ -313,7 +313,7 @@ plugins = {
 --2 prxs
 { name = "Vitacompanion by devnoname120", id = "VITACOMPANION.png", path = "vitacompanion.suprx", section = "main", path2 = "vitacompanion_kernel.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_VITACOMPA"], KEY = "INSTALLP_DESC_VITACOMPA",
   crc = 0x6cdc96b1, v = "v1.06", crc2 = 0x58d0e4ca, version = "0002", upstream_version = "1.11", upstream_update_note = "Brewology release 1.11 includes paired user/kernel modules; update both together and preserve *KERNEL before *main.", link = "https://raw.githubusercontent.com/devnoname120/vitacompanion/master/README.md", },
-{ name = "restorepsmdev by Li", id = "MAKEPSM.png", path = "restorepsmdev.suprx", section = "PCSI00007", path2 = "restorepsmdev.suprx", section2 = "PCSI00009", desc = LANGUAGE["INSTALLP_DESC_MAKEPSM"], KEY = "INSTALLP_DESC_MAKEPSM",
+{ name = "restorepsmdev by Li", id = "MAKEPSM.png", path = "restorepsmdev.suprx", section = "PCSI00007", path2 = "restorepsmdev.suprx", section2 = "PCSI00009", category = "Game-specific Patches", desc = LANGUAGE["INSTALLP_DESC_MAKEPSM"], KEY = "INSTALLP_DESC_MAKEPSM",
   crc = 0xf8e5d2f9, v = "v1.06", version = "0006", link = "https://silica.codes/Li/restorepsmdev/raw/branch/main/README.md", },
 { name = "PSV-VSH MENU by joel16", id = "VSHMENU.png", path = "vsh.suprx", section = "ALL", path2 = "kuio.skprx", section2 = "KERNEL", dependencies = {"kuio.skprx"}, desc = LANGUAGE["INSTALLP_DESC_VSHMENU"], KEY = "INSTALLP_DESC_VSHMENU",
   crc = 0x20db832d, v = "v3.4", crc2 = 0xd26b25f8, version = "0002", link = "https://raw.githubusercontent.com/joel16/PSV-VSH-Menu/master/README.md", },-- Need kuio.skprx
@@ -331,9 +331,9 @@ plugins = {
 --{ name = "forcelang by xdanieldzd v0.2U", id = "FORCELANG.png", path = "forcelang.suprx", section = "ALL", path2 = "ioplus.skprx", section2 = "KERNEL", version = "0001", desc = LANGUAGE["INSTALLP_DESC_FORCELANG"], KEY = "INSTALLP_DESC_FORCELANG", link = "https://raw.githubusercontent.com/xdanieldzd/forcelang/master/README.md", },
 
 --*NPUZ01234 *SCPS10084
-{ name = "ARK-4's ef2uma plugin", id = "EF2UMA.png", path = "ef2uma.suprx", section = "NPUZ01234", path2 = "ef2uma.suprx", section2 = "SCPS10084", desc = LANGUAGE["INSTALLP_DESC_EF2UMA"], KEY = "INSTALLP_DESC_EF2UMAF",
+{ name = "ARK-4's ef2uma plugin", id = "EF2UMA.png", path = "ef2uma.suprx", section = "NPUZ01234", path2 = "ef2uma.suprx", section2 = "SCPS10084", category = "Game-specific Patches", desc = LANGUAGE["INSTALLP_DESC_EF2UMA"], KEY = "INSTALLP_DESC_EF2UMAF",
   crc = 0xA3497F13, v = "v1.0", version = "0001", },
-{ name = "ARK-4's ef2xmc plugin", id = "EF2XMC.png", path = "ef2xmc.suprx", section = "NPUZ01234", path2 = "ef2xmc.suprx", section2 = "SCPS10084", desc = LANGUAGE["INSTALLP_DESC_EF2XMC"], KEY = "INSTALLP_DESC_EF2XMC",
+{ name = "ARK-4's ef2xmc plugin", id = "EF2XMC.png", path = "ef2xmc.suprx", section = "NPUZ01234", path2 = "ef2xmc.suprx", section2 = "SCPS10084", category = "Game-specific Patches", desc = LANGUAGE["INSTALLP_DESC_EF2XMC"], KEY = "INSTALLP_DESC_EF2XMC",
   crc = 0x58616A19, v = "v1.0", version = "0001", },
 
 { name = "Gravity Rush 544p by junminlee2004", id = "GR544P.png", path = "GR544P.suprx", section = "PCSA00011", desc = LANGUAGE["INSTALLP_DESC_GR544P"], KEY = "INSTALLP_DESC_GR544P", REMOVE = true,
@@ -342,7 +342,7 @@ plugins = {
 { name = "Alien Shooter DLC unlocker by isage", id = "ALIENDLC.png", path = "alienhook.suprx", section = "PCSE00445", desc = LANGUAGE["INSTALLP_DESC_ALIENDLC"], KEY = "INSTALLP_DESC_ALIENDLC", REMOVE = true,
   crc = 0x8F62F5B8, v = "v2.0", version = "0002", link = "https://raw.githubusercontent.com/isage/alienhook/master/README.md", },
 --*PCSC80012
-{ name = "HonRipper by GrapheneCt", id = "HONRIPPER.png", path = "HonRipper.suprx", section = "PCSC80012", desc = LANGUAGE["INSTALLP_DESC_HONRIPPER"], KEY = "INSTALLP_DESC_HONRIPPER",
+{ name = "HonRipper by GrapheneCt", id = "HONRIPPER.png", path = "HonRipper.suprx", section = "PCSC80012", category = "Game-specific Patches", desc = LANGUAGE["INSTALLP_DESC_HONRIPPER"], KEY = "INSTALLP_DESC_HONRIPPER",
   crc = 0xbef04e02, v = "v1.0", version = "0001", link = "https://raw.githubusercontent.com/GrapheneCt/HonRipper/master/README.md", },
 --*NPXS10013
 { name = "vita-ps4linkcontrols by nowrep", id = "PS4LINK.png", path = "ps4linkcontrols.suprx", section = "NPXS10013", desc = LANGUAGE["INSTALLP_DESC_PS4LINK"], KEY = "INSTALLP_DESC_PS4LINK",
@@ -358,7 +358,7 @@ plugins = {
 --NPXS10010
 --{ name = "DePlayEnabler by alpakeno v1.0", id = "DEPLAYENABLER.png",  path = "deplayenabler.suprx", section = "NPXS10010", config = "deplayenabler.txt", version = "0001", desc = LANGUAGE["INSTALLP_DESC_DEPLAYENABLER"], KEY = "INSTALLP_DESC_DEPLAYENABLER", link = "https://raw.githubusercontent.com/alpakeno/DePlayEnabler/master/README.md", },
 --PCSA00045
-{ name = "LiveSky by Li", id = "LIVESKY.png", path = "LiveSky.suprx", section = "PCSA00045", desc = LANGUAGE["INSTALLP_DESC_LIVESKY"], KEY = "INSTALLP_DESC_LIVESKY",
+{ name = "LiveSky by Li", id = "LIVESKY.png", path = "LiveSky.suprx", section = "PCSA00045", category = "Game-specific Patches", desc = LANGUAGE["INSTALLP_DESC_LIVESKY"], KEY = "INSTALLP_DESC_LIVESKY",
   crc = 0xAD60494D, v = "v0.2", version = "0001", link = "https://silica.codes/Li/LiveSky/raw/branch/main/README.md", },
 
 { name = "Allefresher plugin by Beyley", id = "LBP.png", path = "Allefresher_vita.suprx", desc = LANGUAGE["LBP_ALLEFRESHER_DESC"], KEY = "LBP_ALLEFRESHER_DESC", REMOVE = true,
@@ -381,7 +381,7 @@ plugins = {
 { name = "StorageMgr by CelesteBlue & Yoti (SD2VITA)", path = "storagemgr.skprx", section = "KERNEL", desc = LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA_DESC"], KEY = "MENU_PSVITA_INSTALL_SD2VITA_DESC", REMOVE = true,
   crc = 0x8e496388, v = "v3.4",version = "0001",link = "https://raw.githubusercontent.com/RealYoti/StorageMgr/master/README.md", },
 
-{ name = "ReHomeArcade by technicaljicama", id = "REHOMEARCADE.png", path = "ReHomeArcade.suprx", section = "PCSF00228", desc = LANGUAGE["INSTALLP_DESC_REHOMEARCADE"], KEY = "INSTALLP_DESC_REHOMEARCADE",
+{ name = "ReHomeArcade by technicaljicama", id = "REHOMEARCADE.png", path = "ReHomeArcade.suprx", section = "PCSF00228", category = "Game-specific Patches", desc = LANGUAGE["INSTALLP_DESC_REHOMEARCADE"], KEY = "INSTALLP_DESC_REHOMEARCADE",
   crc = 0x7EB3109C, v = "v1.0", version = "0001", link = "https://raw.githubusercontent.com/technicaljicama/ReHomeArcade/refs/heads/main/README.md", },
 
 }
