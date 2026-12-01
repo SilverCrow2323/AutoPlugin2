@@ -126,12 +126,19 @@ def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
     warnings: list[str] = []
     seen_identity: set[tuple[str, ...]] = set()
     payload_users: dict[str, list[str]] = {}
-    required = ("name", "id", "path", "section", "desc", "KEY", "version")
+    remove_only_count = 0
 
     for index, fields in enumerate(entries, start=1):
+        remove_only = fields.get("REMOVE", "").strip().lower() == "true"
+        if remove_only:
+            remove_only_count += 1
+            required = ("name", "path", "desc", "KEY", "version")
+        else:
+            required = ("name", "id", "path", "section", "desc", "KEY", "version")
         missing = [key for key in required if not fields.get(key)]
         if missing:
             errors.append(f"entry {index}: missing required fields: {', '.join(missing)}")
+
         identity = (
             fields.get("name", ""),
             fields.get("path", ""),
@@ -150,7 +157,12 @@ def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
                 continue
             normalized = value.replace("\\", "/")
             parts = Path(normalized).parts
-            if normalized.startswith("/") or ".." in parts:
+            if (
+                normalized.startswith("/")
+                or ":" in normalized
+                or "\x00" in normalized
+                or ".." in parts
+            ):
                 errors.append(f"entry {index}: unsafe {key} path {value!r}")
                 continue
             payload_users.setdefault(value, []).append(fields.get("name", f"entry {index}"))
@@ -169,6 +181,7 @@ def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
 
     return {
         "entry_count": len(entries),
+        "remove_only_count": remove_only_count,
         "errors": errors,
         "warnings": warnings,
         "shared_payloads": shared,
@@ -192,6 +205,7 @@ def main() -> int:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         print(f"Active Vita catalogue entries: {report['entry_count']}")
+        print(f"Remove-only entries: {report['remove_only_count']}")
         print(f"Payload references: {report['bundled_payload_references']}")
         for warning in report["warnings"]:
             print(f"WARNING: {warning}")
