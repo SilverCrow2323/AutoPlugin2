@@ -58,7 +58,7 @@ end
 function menu_ps()
 
 	local has_storagemgr = tai.find("KERNEL", "storagemgr.skprx") ~= nil
-	local has_yamt = tai.find("KERNEL", "ur0:tai/yamt.skprx") ~= nil or tai.find("KERNEL", "yamt.skprx") ~= nil or files.exists("ur0:tai/yamt.skprx") or files.exists("ur0:tai/yamt_helper.skprx")
+	local has_yamt = tai.find("KERNEL", "ur0:tai/yamt.skprx") ~= nil or tai.find("KERNEL", "yamt.skprx") ~= nil or files.exists("ur0:tai/yamt.skprx") or files.exists("ur0:tai/yamt_helper.skprx") or files.exists("ur0:tai/yamt.cfg")
 	if has_storagemgr or has_yamt then
 		LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA"] = "SD2Vita Storage Driver"
 		LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA_DESC"] = "Check the active YAMT or StorageMgr driver. Configure StorageMgr here; manage YAMT in System Settings. Use only one driver."
