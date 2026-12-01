@@ -18,6 +18,7 @@ if #plugins > 0 then table.sort(plugins, function (a,b) return string.lower(a.na
 dofile("scripts/psvita/sd2vita.lua")
 dofile("scripts/psvita/pmanager.lua")
 dofile("scripts/psvita/autoplugin.lua")
+dofile("scripts/psvita/apps_catalogue.lua")
 dofile("scripts/psvita/plugins_online.lua")
 dofile("scripts/extras/nearest.lua")
 dofile("scripts/psvita/hdpatch.lua")
