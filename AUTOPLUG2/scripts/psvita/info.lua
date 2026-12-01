@@ -43,6 +43,7 @@ function plugin_info(obj)
 	onNetGetFile = nil
 
 	local companion_icon = nil
+	local companion_installed = obj.companion_title_id ~= nil and game.exists(obj.companion_title_id)
 	if obj.companion_title_id then
 		local companion_icon_path = "ux0:app/"..obj.companion_title_id.."/sce_sys/icon0.png"
 		if files.exists(companion_icon_path) then companion_icon = image.load(companion_icon_path) end
@@ -359,7 +360,7 @@ function plugin_info(obj)
 				screen.print(423,354,"APP",0.72,color.white,0x0,__ACENTER)
 			end
 			screen.print(470,345,tostring(obj.companion_label or "Companion app"),0.72,color.white,color.black,__ALEFT)
-			screen.print(470,365,"OPEN FROM LIVEAREA",0.62,color.yellow,color.black,__ALEFT)
+			screen.print(470,365,companion_installed and "INSTALLED — OPEN FROM LIVEAREA" or "AVAILABLE IN APP CATALOGUE",0.62,color.yellow,color.black,__ALEFT)
 		end
 
 		draw.fillrect(0,403,960,35,color.shine:a(55))
