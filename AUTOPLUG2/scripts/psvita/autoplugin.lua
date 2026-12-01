@@ -563,6 +563,7 @@ function autoplugin()
 
 			else
 				if tb_cop[i].catalogue_only and files.exists((path_tai or "ur0:tai/")..(tb_cop[i].path or "")) then
+					tb_cop[i].path_prx = (path_tai or "ur0:tai/")..tb_cop[i].path
 					if dotg then dotg:blit(924,y-1) else draw.fillrect(924,y-2,21,21,color.green:a(205)) end
 				end
 				if tb_cop[i].v then
