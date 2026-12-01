@@ -16,6 +16,7 @@ if #plugins > 0 then table.sort(plugins, function (a,b) return string.lower(a.na
 
 --Funciones PSVITA
 dofile("scripts/psvita/sd2vita.lua")
+dofile("scripts/psvita/henkaku_center.lua")
 dofile("scripts/psvita/pmanager.lua")
 dofile("scripts/psvita/autoplugin.lua")
 dofile("scripts/psvita/apps_catalogue.lua")
@@ -25,8 +26,8 @@ dofile("scripts/psvita/hdpatch.lua")
 dofile("scripts/psvita/info.lua")
 dofile("scripts/psvita/menu_personalize.lua")
 
-local sd2vita_callback = function ()
-	sd2vita()
+local henkaku_center_callback = function ()
+	henkaku_control_center()
 end
 
 local installp_callback = function ()
@@ -60,14 +61,14 @@ function menu_ps()
 	local has_storagemgr = tai.find("KERNEL", "storagemgr.skprx") ~= nil
 	local has_yamt = tai.find("KERNEL", "ur0:tai/yamt.skprx") ~= nil or tai.find("KERNEL", "yamt.skprx") ~= nil or files.exists("ur0:tai/yamt.skprx") or files.exists("ur0:tai/yamt_helper.skprx") or files.exists("ur0:tai/yamt.suprx") or files.exists("ur0:tai/yamt.cfg")
 	if has_storagemgr or has_yamt then
-		LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA"] = "SD2Vita Storage Driver"
-		LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA_DESC"] = "Check the active YAMT or StorageMgr driver. Configure StorageMgr here; manage YAMT in System Settings. Use only one driver."
+		LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA"] = "HENkaku Control Center"
+	LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA_DESC"] = "System identity, firmware, HENkaku and Ensō status, SD2Vita drivers, storage mounts and installer tools."
 	end
 
 	local menu = {
 		{ text = LANGUAGE["MENU_PSVITA_INSTALL_PLUGINS"],	desc = LANGUAGE["MENU_PSVITA_INSTALL_PLUGINS_DESC"],	funct = installp_callback },
 		{ text = LANGUAGE["MENU_PSVITA_UNINSTALL_PLUGINS"],	desc = LANGUAGE["MENU_PSVITA_UNINSTALL_PLUGINS_DESC"],	funct = uinstallp_callback },
-		{ text = LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA"],	desc = LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA_DESC"],	funct = sd2vita_callback },
+		{ text = "HENkaku Control Center", desc = "System identity, firmware, HENkaku and Ensō status, SD2Vita drivers, storage mounts and installer tools.", funct = henkaku_center_callback },
 		{ text = LANGUAGE["MENU_PSVITA_MISCELLANEOUS"],     desc = LANGUAGE["MENU_PSVITA_MISCELLANEOUS_DESC"],      funct = miscellaneous_callback },
 		{ text = "Homebrew Apps & Managers", desc = "Browse standalone Vita apps, plugin managers, boot tools and discovery clients.", funct = apps_callback },
 		{ text = "Config Time Machine / Recovery", desc = "Browse snapshots and restore saved taiHEN configurations.", funct = recovery_callback },
