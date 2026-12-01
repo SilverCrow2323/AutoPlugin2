@@ -1,0 +1,153 @@
+# PS Vita Applications, Plugin Managers & System Tools — December 2026
+
+This catalogue is separate from the taiHEN plugin registry. A VPK application is not automatically a plugin, and an installer VPK must not be confused with the module it installs.
+
+## Plugin management and Settings integration
+
+### Tweaks/Plugins Installer 1.1 — badmanwazzy37
+
+- Type: installer VPK + taiHEN user plugin.
+- Installer title ID: `TWKS00001`.
+- Installer package: `tweaks_installer.vpk` (Brewology reports 437 KB).
+- Plugin module: `tweaks.suprx`.
+- Destination: `ur0:tai/tweaks.suprx`.
+- taiHEN section: `*NPXS10015` (Settings app).
+- Load order: first line under `*NPXS10015`, before HENkaku and other Settings plugins.
+- Installer functions: install/update/remove the plugin; checks GitHub for updates.
+- Settings integration: consolidates plugin Settings pages under a Tweaks/Plugins menu; can leave selected pages in their original menus.
+- Config: `ur0:data/tweaks/config.txt` supports `enabled=`, `move=`, `keep=`, and `name=`.
+- Log: `ur0:data/tweaks/log.txt`.
+- Safety: crash guard disables its menu modifications after repeated Settings launch failures. It does not replace config.txt recovery.
+- Version: 1.1, released 2026-11-20.
+
+Important installer distinction: the VPK is the installer app; `tweaks.suprx` is the actual Settings plugin. Do not list the VPK as a taiHEN module. The current AutoPlugin2 payload tree does not yet contain a verified copy of either asset, so this is a discovered integration candidate, not an installable AutoPlugin2 entry.
+
+Sources: [Brewology listing](https://store.brewology.com/vita/tweaks-plugins-installer/), [source repository](https://github.com/chazzarchibald-ops/vita-tweaks-plugins).
+
+### COCKPIT 1.04 — ghostmeson
+
+- Type: standalone VPK application; **no taiHEN plugin of its own**.
+- VPK: `cockpit-v01.04-b172.vpk`.
+- Title ID: `COCKPIT01`.
+- Size: 143 KB (Brewology listing); developer's published artifact: 146,932 bytes.
+- SHA-256: `6f4937e3f7881c308c297949f68aca52c7cd8a0fa85614cd8f9417fdd4721fec`.
+- Function: reads the active taiHEN config (ux0 first, ur0 fallback), shows current load state and next-boot state, stages enable/disable changes, previews diffs, and supports original/session/undo restore points.
+- VITALS: reports CPU cores, memory, battery, storage and system details; unsupported values are shown as N/A rather than invented.
+- It edits only existing config lines. It does not add a COCKPIT entry, and never edits `boot_config.txt`.
+- Locks critical entries including taihen, henkaku and YAMT.
+- Reboot guard refuses reboot below 20% while discharging and when power state is invalid or recovery is active.
+- Compatibility declared by developer: PS Vita 3.65 with permanent Ensō; PSTV unsupported. Default build requires Unsafe Homebrew for `uma0:` capacity readout; restricted safe build is available.
+- Version 1.04 is primarily a launcher icon/artwork update over the v1.01 code base; do not imply that v1.04 contains new editor behavior beyond the documented 1.01–1.03 features.
+
+The app overlaps AutoPlugin2's config/recovery domain but is not a plugin installer and should remain a separate utility entry. Its editor writes the active config; AutoPlugin2's Time Machine and COCKPIT restore points are distinct systems.
+
+Sources: [Brewology listing and release notes](https://store.brewology.com/vita/cockpit/), [developer repository](https://github.com/ghostmeson/vitacockpit).
+
+### Other plugin managers found on PSX-Place
+
+#### VITAPluginsManager 0.6 — STLcardsWS
+
+- Legacy manager for Vitamin/Mai dumps, not the modern taiHEN global plugin system.
+- Works with `ux0:/plugins` and `ux0:/plugins_disabled`.
+- Enable/disable modifies per-title `game.txt` entries and moves SUPRX files between those folders.
+- Includes a beta scan for dangerous paths in plugin binaries.
+- Requires HENkaku and VitaShell/MolecularShell.
+- Last update: 2016-10-23.
+- Catalogue as Legacy / per-title Vitamin-Mai plugin manager, not as a replacement for AutoPlugin2.
+
+Source: [PSX-Place resource](https://www.psx-place.com/resources/vita-plugins-manager.406/).
+
+## Boot splash and animation tools
+
+### Custom Boot Splash Manager / CBS-Manager 3.1 — SKGleba
+
+- Type: legacy VPK manager plus boot-time plugin integration.
+- Version 3.1, last updated 2019-10-15.
+- Installs CBSM into Ensō boot configuration and taiHEN config; adds a Boot Screen page in Settings.
+- Supports static RGBA splash, animation and console-info animation.
+- Data paths: `ur0:tai/boot_splash.img`, `ur0:tai/boot_animation.img`, `ur0:tai/lboot_animation.img`.
+- The PS boot logo is not hidden by default; separate no-logo component is required.
+- The GameBrew entry explicitly marks CBS-Manager obsolete and points users to vita-bootanim. The upstream SKGleba repository is archived and says the same.
+- Do not offer CBS-Manager as the preferred current boot animation solution. Retain it in Legacy with a migration note.
+
+Sources: [GameBrew CBS-Manager](https://www.gamebrew.org/Custom_Boot_Splash_Manager_Vita), [archived source repository](https://github.com/SKGleba/CBS-Manager).
+
+### vita-bootanim 1.1 — SKGleba
+
+- Type: VPK installer/manager for an Ensō boot animation plugin.
+- VPK: `vbanim.vpk`, title ID `SKGVBANIM`.
+- Plugin data: `boot.rcf` in `ur0:tai/`.
+- Animation files are generated with the PC-side `mkanim` tool from GIF using ImageMagick and gzip.
+- Maximum animation size documented: 108 MiB.
+- Faulty animations can be skipped by holding L during boot.
+- Settings page: Settings → Theme & Background.
+- Compatibility stated by GameBrew: tested on 3.65; expected Ensō 3.60–3.73.
+- This is the preferred successor to CBS-Manager in the boot animation category, but its VPK and plugin assets still need to be obtained and verified before AutoPlugin2 can offer automated installation.
+
+Sources: [Brewology](https://store.brewology.com/vita/vita-bootanim/), [GameBrew](https://www.gamebrew.org/wiki/Vita-bootanim), [VitaTools source](https://github.com/SKGleba/VitaTools/tree/main/vita-bootanim/source).
+
+## Homebrew discovery and download clients
+
+### Better Homebrew Browser 1.46 — Ibrahim778
+
+- Type: standalone VPK homebrew store client.
+- VPK: `BetterHomebrewBrowser.vpk`, title ID `BHBB00001`, listed size 1.1 MB.
+- Browses both CBPS-DB and VitaDB.
+- Supports background downloads and multitasking using Sony PAF.
+- Release 1.46 (2026-11-02) adds boot-time checks for iTLS-Enso and vita_tls_fixer.
+- Explicit warning from the release listing: open beta; the 1.46 build is marked completely untested. Do not state that it requires those TLS plugins in every case; the build checks for them before exiting.
+- AutoPlugin2 should list it as a companion discovery/store app, not as a plugin or plugin dependency.
+
+Source: [Brewology v1.46](https://store.brewology.com/vita/better-homebrew-browser/).
+
+### Vita Homebrew Browser (VHBB)
+
+- Native VitaDB browser/downloader, separate from Better Homebrew Browser.
+- Requires Unsafe Homebrew access for installing downloaded homebrew.
+- Include both clients as distinct apps; do not merge their identities or release histories.
+
+Source: [VHBB official site](https://vhbb.download/).
+
+### VitaDB Downloader
+
+- Official Vita client for VitaDB, also listed as a top PSX-Place utility.
+- Separate entry from VHBB and Better Homebrew Browser.
+
+Source: [PSX-Place Utilities/Apps](https://www.psx-place.com/resources/categories/utilities-apps.35/).
+
+## Further PSX-Place discovery candidates
+
+These entries surfaced in PSX-Place's current Vita resource categories and need individual source/package audits before automated installation:
+
+- HomebrewUpdate 1.4 — taiHEN user plugin that adds update support to compatible homebrew applications.
+- VitaUSBStream 1.10 — USB audio/video streaming plugin; compare carefully against vitastream and UDCD UVC before adding, since these overlap in purpose and may conflict.
+- VitaTweakBox 3.0 — all-in-one Vita toolbox VPK; app category, not plugin.
+- OpenNow Vita 0.3.0 — GeForce NOW client VPK.
+- GreenVita 0.1.8 — Xbox Cloud Gaming client VPK.
+- VivoTube 1.3.3 — YouTube client VPK.
+- ViTube Music 1.3 — YouTube Music client VPK.
+- RetroFlow Launcher — retro-game launcher VPK.
+- SwitchView UI — shell/launcher customization VPK.
+- Custom Themes Manager — theme browser/installer VPK.
+- Apollo Save Tool 2.4.0 — save-management VPK.
+- Vita Plugins Manager / VITAPluginsManager — older per-title manager; keep separate from taiHEN plugin installation.
+
+Source discovery: [PSX-Place resources](https://www.psx-place.com/resources/), [Utilities/Apps category](https://www.psx-place.com/resources/categories/utilities-apps.35/), [Vita prefix results](https://www.psx-place.com/resources/?prefix_id=6).
+
+## Ergon — unresolved identity
+
+The name "Ergon" did not resolve to a verifiable PS Vita application or repository in the current searches of Brewology, GameBrew, PSX-Place and GitHub. Do not create a speculative entry. Keep it as an unresolved search term until a link, developer name or screenshot identifies the intended project.
+
+## AutoPlugin2 integration policy
+
+The application registry must be a separate dataset from `plugins.lua`. Each app entry should record:
+
+- Display name, author, app version, VPK filename, title ID, source/release URL and verified package hash.
+- Type: standalone VPK, VPK installer for plugin, plugin companion/configurator, boot manager, browser/store, or legacy manager.
+- Whether it installs taiHEN modules, and if so their exact filenames, destinations, sections and order.
+- Required firmware, Ensō, PSTV/model restrictions, Unsafe Homebrew requirement and external dependencies.
+- Whether it writes `config.txt`, `boot_config.txt`, storage databases or other system files.
+- Backup/recovery behavior and known boot risks.
+- Relationship to other catalogued apps/plugins (successor, alternative, companion, conflict, overlap).
+
+Never classify an app VPK as a taiHEN plugin. Never mark an app installable from AutoPlugin2 until the exact release asset has been fetched, package hash verified and install/uninstall behavior tested. In particular, do not add COCKPIT or CBS Manager's VPK as if they were `.skprx`/ `.suprx` files.
