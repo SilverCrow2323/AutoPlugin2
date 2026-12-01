@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -126,6 +127,7 @@ def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
     warnings: list[str] = []
     seen_identity: set[tuple[str, ...]] = set()
     payload_users: dict[str, list[str]] = {}
+    payload_spellings: dict[str, str] = {}
     remove_only_count = 0
 
     for index, fields in enumerate(entries, start=1):
@@ -156,15 +158,27 @@ def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
             if not value or not value.lower().endswith(PLUGIN_SUFFIXES):
                 continue
             normalized = value.replace("\\", "/")
-            parts = Path(normalized).parts
+            raw_parts = normalized.split("/")
             if (
                 normalized.startswith("/")
                 or ":" in normalized
-                or "\x00" in normalized
-                or ".." in parts
+                or any(part in {"", ".", ".."} for part in raw_parts)
+                or any(
+                    unicodedata.category(character) in {"Cc", "Cf", "Cs"}
+                    for character in normalized
+                )
             ):
                 errors.append(f"entry {index}: unsafe {key} path {value!r}")
                 continue
+            folded_path = normalized.casefold()
+            previous_spelling = payload_spellings.get(folded_path)
+            if previous_spelling is not None and previous_spelling != normalized:
+                errors.append(
+                    f"entry {index}: case-colliding payload path {value!r} "
+                    f"conflicts with {previous_spelling!r}"
+                )
+                continue
+            payload_spellings[folded_path] = normalized
             payload_users.setdefault(value, []).append(fields.get("name", f"entry {index}"))
             if not (payload_root / normalized).is_file():
                 warnings.append(
