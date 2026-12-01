@@ -54,13 +54,12 @@ function time_machine.snapshot(label,content)
  end
  local index=tm_index(TM_SNAPSHOT_INDEX)
  index[#index+1]=name
- while #index>50 do
-  local expired=table.remove(index,1)
-  files.delete(TM_SNAPSHOTS..expired)
- end
+ local expired={}
+ while #index>50 do expired[#expired+1]=table.remove(index,1) end
  if not tm_write(TM_SNAPSHOT_INDEX,table.concat(index,"\n").."\n") then
   files.delete(TM_SNAPSHOTS..name); return false,"Could not update snapshot index."
  end
+ for i=1,#expired do files.delete(TM_SNAPSHOTS..expired[i]) end
  return true,name
 end
 function time_machine.save_profile(name)
