@@ -1,0 +1,64 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.validate_catalog import audit_catalog, extract_plugin_entries, strip_lua_comments
+
+
+VALID = '''
+plugins = {
+  -- commented-out entries must not be audited:
+  -- { name = "Disabled", id = "x.png", path = "disabled.skprx", section = "KERNEL", desc = "x", KEY = "X", version = "1" },
+  { name = "First -- still text", id = "first.png", path = "first.skprx",
+    section = "KERNEL", desc = LANGUAGE["FIRST"], KEY = "FIRST", version = "0001" },
+  { name = "Variant", id = "variant.png", path = "shared.suprx",
+    section = "main", desc = LANGUAGE["VARIANT"], KEY = "VARIANT", version = "0001",
+    config = "variant.suprx" },
+  { name = "Second variant", id = "second.png", path = "shared.suprx",
+    section = "main", desc = LANGUAGE["SECOND"], KEY = "SECOND", version = "0002",
+    config = "second.suprx" },
+}
+'''
+
+
+class CatalogAuditTests(unittest.TestCase):
+    def test_comments_are_removed_without_changing_string_content(self):
+        clean = strip_lua_comments('name = "keep -- this"; -- remove this\n--[[ block ]] value = 1')
+        self.assertIn('"keep -- this"', clean)
+        self.assertNotIn("remove this", clean)
+        self.assertNotIn("block", clean)
+
+    def test_only_active_table_entries_are_extracted(self):
+        self.assertEqual(len(extract_plugin_entries(VALID)), 3)
+
+    def test_shared_payload_is_warning_not_duplicate_failure(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "first.skprx").write_bytes(b"fixture")
+            (root / "shared.suprx").write_bytes(b"fixture")
+            report = audit_catalog(VALID, root)
+        self.assertEqual(report["errors"], [])
+        self.assertEqual(report["entry_count"], 3)
+        self.assertIn("shared.suprx", report["shared_payloads"])
+
+    def test_missing_local_payload_is_reported_as_warning(self):
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(VALID, Path(temp))
+        self.assertTrue(any("not bundled locally" in item for item in report["warnings"]))
+        self.assertEqual(report["errors"], [])
+
+    def test_path_traversal_is_rejected(self):
+        unsafe = VALID.replace("first.skprx", "../first.skprx")
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(unsafe, Path(temp))
+        self.assertTrue(any("unsafe path" in item for item in report["errors"]))
+
+    def test_missing_metadata_is_rejected(self):
+        malformed = VALID.replace('KEY = "FIRST", version = "0001"', 'version = "0001"')
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(malformed, Path(temp))
+        self.assertTrue(any("missing required fields" in item for item in report["errors"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

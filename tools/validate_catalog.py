@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Audit active Vita plugin catalogue entries without executing Lua."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+FIELD_RE = re.compile(
+    r"""([A-Za-z_][A-Za-z0-9_]*)\s*=\s*("""
+    r'"(?:\\.|[^"\\])*"|'
+    r"'(?:\\.|[^'\\])*'|"
+    r"[^,\n}]+)"
+)
+PLUGIN_SUFFIXES = (".skprx", ".suprx", ".prx", ".vpk")
+
+
+def strip_lua_comments(source: str) -> str:
+    """Replace Lua line/block comments with spaces, preserving quoted strings."""
+    out: list[str] = []
+    i = 0
+    state = "normal"
+    quote = ""
+    while i < len(source):
+        char = source[i]
+        nxt = source[i + 1] if i + 1 < len(source) else ""
+        if state == "normal":
+            if char in ("'", '"'):
+                quote = char
+                state = "string"
+                out.append(char)
+                i += 1
+            elif char == "-" and nxt == "-" and source[i + 2:i + 4] == "[[":
+                state = "block"
+                out.extend("    ")
+                i += 4
+            elif char == "-" and nxt == "-":
+                state = "line"
+                out.extend("  ")
+                i += 2
+            else:
+                out.append(char)
+                i += 1
+        elif state == "string":
+            out.append(char)
+            i += 1
+            if char == "\\" and i < len(source):
+                out.append(source[i])
+                i += 1
+            elif char == quote:
+                state = "normal"
+        elif state == "line":
+            if char == "\n":
+                out.append("\n")
+                state = "normal"
+            else:
+                out.append(" ")
+            i += 1
+        else:
+            if char == "]" and nxt == "]":
+                out.extend("  ")
+                i += 2
+                state = "normal"
+            else:
+                out.append("\n" if char == "\n" else " ")
+                i += 1
+    return "".join(out)
+
+
+def extract_plugin_entries(source: str) -> list[str]:
+    clean = strip_lua_comments(source)
+    match = re.search(r"\bplugins\s*=\s*\{", clean)
+    if not match:
+        raise ValueError("could not find the active 'plugins = {' table")
+    opening = clean.find("{", match.start())
+    depth = 0
+    quote = ""
+    escaped = False
+    entry_start: int | None = None
+    entries: list[str] = []
+    for index in range(opening, len(clean)):
+        char = clean[index]
+        if quote:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = ""
+            continue
+        if char in ("'", '"'):
+            quote = char
+        elif char == "{":
+            if depth == 1:
+                entry_start = index
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 1 and entry_start is not None:
+                entries.append(clean[entry_start:index + 1])
+                entry_start = None
+            elif depth == 0:
+                return entries
+    raise ValueError("unterminated active 'plugins' table")
+
+
+def parse_fields(entry: str) -> dict[str, str]:
+    fields: dict[str, str] = {}
+    for match in FIELD_RE.finditer(entry):
+        key, raw = match.group(1), match.group(2).strip()
+        if raw.startswith(('"', "'")) and raw[-1:] == raw[:1]:
+            value = raw[1:-1]
+        else:
+            value = raw
+        fields[key] = value
+    return fields
+
+
+def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
+    entries = [parse_fields(raw) for raw in extract_plugin_entries(source)]
+    errors: list[str] = []
+    warnings: list[str] = []
+    seen_identity: set[tuple[str, ...]] = set()
+    payload_users: dict[str, list[str]] = {}
+    required = ("name", "id", "path", "section", "desc", "KEY", "version")
+
+    for index, fields in enumerate(entries, start=1):
+        missing = [key for key in required if not fields.get(key)]
+        if missing:
+            errors.append(f"entry {index}: missing required fields: {', '.join(missing)}")
+        identity = (
+            fields.get("name", ""),
+            fields.get("path", ""),
+            fields.get("section", ""),
+            fields.get("config", ""),
+            fields.get("path2", ""),
+            fields.get("section2", ""),
+        )
+        if identity in seen_identity:
+            errors.append(f"entry {index}: exact duplicate entry identity {identity!r}")
+        seen_identity.add(identity)
+
+        for key in ("path", "path2", "path3"):
+            value = fields.get(key, "")
+            if not value or not value.lower().endswith(PLUGIN_SUFFIXES):
+                continue
+            normalized = value.replace("\\", "/")
+            parts = Path(normalized).parts
+            if normalized.startswith("/") or ".." in parts:
+                errors.append(f"entry {index}: unsafe {key} path {value!r}")
+                continue
+            payload_users.setdefault(value, []).append(fields.get("name", f"entry {index}"))
+            if not (payload_root / normalized).is_file():
+                warnings.append(
+                    f"entry {index}: {key} payload is not bundled locally: {value}"
+                )
+
+    shared = {
+        path: names for path, names in payload_users.items() if len(names) > 1
+    }
+    for path, names in sorted(shared.items()):
+        warnings.append(
+            f"shared payload {path}: {', '.join(names)}; review as a variant/bundle group"
+        )
+
+    return {
+        "entry_count": len(entries),
+        "errors": errors,
+        "warnings": warnings,
+        "shared_payloads": shared,
+        "bundled_payload_references": len(payload_users),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--json", action="store_true", help="print machine-readable JSON")
+    args = parser.parse_args()
+    catalogue = args.root / "AUTOPLUG2" / "plugins" / "plugins.lua"
+    payload_root = args.root / "AUTOPLUG2" / "resources" / "plugins"
+    try:
+        report = audit_catalog(catalogue.read_text(encoding="utf-8"), payload_root)
+    except (OSError, ValueError) as exc:
+        print(f"catalogue audit failed: {exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        print(f"Active Vita catalogue entries: {report['entry_count']}")
+        print(f"Payload references: {report['bundled_payload_references']}")
+        for warning in report["warnings"]:
+            print(f"WARNING: {warning}")
+        for error in report["errors"]:
+            print(f"ERROR: {error}")
+    return 1 if report["errors"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
