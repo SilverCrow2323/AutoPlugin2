@@ -69,5 +69,21 @@ class CatalogAuditTests(unittest.TestCase):
         self.assertTrue(any("missing required fields" in item for item in report["errors"]))
 
 
+
+    def test_dot_empty_and_control_path_components_are_rejected(self):
+        for path in ("plugins/./first.skprx", "plugins//first.skprx",
+                     "plugins/first.skprx/", "first\\n.skprx"):
+            with self.subTest(path=path):
+                unsafe = VALID.replace("first.skprx", path)
+                with tempfile.TemporaryDirectory() as temp:
+                    report = audit_catalog(unsafe, Path(temp))
+                self.assertTrue(any("unsafe path" in item for item in report["errors"]))
+
+    def test_case_only_payload_path_variants_are_rejected(self):
+        unsafe = VALID.replace("shared.suprx", "FIRST.SKPRX")
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(unsafe, Path(temp))
+        self.assertTrue(any("case-colliding payload path" in item for item in report["errors"]))
+
 if __name__ == "__main__":
     unittest.main()
