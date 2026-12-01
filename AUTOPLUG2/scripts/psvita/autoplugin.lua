@@ -562,11 +562,12 @@ function autoplugin()
 				end
 
 			else
-
+				if tb_cop[i].catalogue_only and files.exists((path_tai or "ur0:tai/")..(tb_cop[i].path or "")) then
+					if dotg then dotg:blit(924,y-1) else draw.fillrect(924,y-2,21,21,color.green:a(205)) end
+				end
 				if tb_cop[i].v then
 					screen.print(50 + tb_cop[i].len,y, tb_cop[i].v, 1.0,color.white,color.blue:a(175),__ALEFT)
 				end
-
 			end
 
 			if tb_cop[i].path2 == "kuio.skprx" or tb_cop[i].path2 == "ioplus.skprx" then
