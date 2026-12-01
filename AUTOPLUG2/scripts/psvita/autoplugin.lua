@@ -21,9 +21,11 @@ files.mkdir(screenshots)
 local PLUGIN_EXCLUSIVE_GROUPS = {
  {"nonpdrm.skprx","nonpdrm_un.skprx"},
  {"ref00d.skprx","0syscall6.skprx"},
- {"psvshell.skprx","psvshell_mod.skprx"},
+ {"psvshellplus_kernel.skprx","psvshell.skprx","psvshell_mod.skprx"},
  {"shellbat.suprx","shellsecbat.suprx"},
  {"vitacheat.skprx","vitacheat360.skprx"},
+ {"nopspe mudrm_kern.skprx","nopspe mudrm_kern_mod.skprx"},
+ {"nopspe mudrm_user.suprx","nopspe mudrm_user_mod.suprx"},
  {"udcd_uvc.skprx","udcd_uvc_oled_off.skprx","udcd_uvc_lcd_off.skprx"}
 }
 local function plugin_basename(path)
@@ -62,6 +64,18 @@ local function catalogue_preflight(obj)
        return false
       end
      end
+    end
+   end
+  end
+ end
+ -- Per-entry conflict metadata is also enforced, not merely displayed.
+ for i=1,#(obj.conflicts or {}) do
+  local conflict=plugin_basename(obj.conflicts[i])
+  for section,data in pairs(tai.gameid or {}) do
+   for j=1,#(data.prx or {}) do
+    if plugin_basename(data.prx[j].path)==conflict then
+     os.message("Conflicting plugin blocked: "..conflict.." is active in ["..section.."]. Remove it before installing "..tostring(obj.name)..".")
+     return false
     end
    end
   end
