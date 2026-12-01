@@ -89,7 +89,7 @@ class CatalogAuditTests(unittest.TestCase):
     def test_symlinked_payload_is_an_error_not_a_bundled_file(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            outside = root.parent / (root.name + "-outside.skprx")
+            outside = root / "outside.skprx"
             outside.write_bytes(b"external payload")
             try:
                 (root / "first.skprx").symlink_to(outside)
