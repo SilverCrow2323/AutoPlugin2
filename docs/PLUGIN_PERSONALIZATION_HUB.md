@@ -73,3 +73,12 @@ CPU Tweaks (cpu_tweaks.ini) remains a candidate, but its exact upstream INI keys
 ## Verification boundary
 
 This document records upstream source research and implementation requirements. It does not claim that the unified editor, psp2wpp editor or EQVita binary editor is already implemented. Existing Customize entries remain legacy per-plugin utilities until migrated into the shared editor framework.
+
+## User interface language and contextual help
+
+- The first implementation language is English. Additional translations are a later milestone.
+- Labels must be human-readable, not raw variable names or unexplained abbreviations. Internal parameter identifiers remain attached to controls only for file serialization and diagnostics.
+- Every editor/detail screen that exposes adjustments provides **GUIDE & ABOUT** on Triangle. This is a contextual overlay written by the AutoPlugin2 project, explaining what each setting changes, safe ranges, recommended starting points, save/apply behavior, recovery and known risks.
+- Help text must be authored from verified source behavior. If a parameter's meaning or safe range is not established, do not expose it as a friendly slider yet; show it as advanced/undocumented or leave it out.
+- Wave guide examples: “Surface Colour”, “Surface Shine”, “Fog Colour”, “Fog Depth”, “Sky Colour”, “Light Direction”, “Wave Shape” and “Camera Movement”. These labels are presentation names; the editor still maps each control to its verified upstream key. Never apply a generic 0–1 range to all Wave values.
+
