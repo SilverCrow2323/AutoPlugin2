@@ -29,6 +29,12 @@ local function app_is_installed(app)
     return app.title_id ~= nil and game.exists(app.title_id)
 end
 
+local function app_requires_plugin_cleanup(app)
+    return app.plugin ~= nil or app.module ~= nil or app.installs_plugin ~= nil or app.plugin_path ~= nil or
+        app.animation_file ~= nil or app.type == "standalone_usb_streaming_app_with_plugin" or
+        app.type == "legacy_boot_manager" or app.type == "boot_animation_installer"
+end
+
 local function app_icon(app)
     if not app.title_id then return nil end
     local paths = {"ux0:app/"..app.title_id.."/sce_sys/icon0.png","ur0:app/"..app.title_id.."/sce_sys/icon0.png"}
@@ -109,6 +115,10 @@ end
 
 local function app_uninstall(app)
     if not app.title_id or not game.exists(app.title_id) then return end
+    if app_requires_plugin_cleanup(app) then
+        os.dialog("This application also installs or manages plugin/boot files. AutoPlugin2 has not verified a complete cleanup procedure for this package, so generic deletion is blocked to prevent orphaned modules or boot entries. Use the application's own uninstaller or documented removal procedure first.",app.name)
+        return
+    end
     if os.message("Uninstall "..app.name.." from this Vita?\n\nThe application will be removed. Back up important data first; save-data handling may be separate.",1) == 1 then
         game.delete(app.title_id)
     end
@@ -190,10 +200,10 @@ function homebrew_apps_menu()
             local action
             local action_color = color.yellow
             if installed and app.download_url then
-                action = "INSTALLED   |   X REINSTALL   |   SQUARE UNINSTALL"
+                action = "INSTALLED   |   X REINSTALL   |   SQUARE "..(app_requires_plugin_cleanup(app) and "CLEANUP GUIDE" or "UNINSTALL")
                 action_color = color.green
             elseif installed then
-                action = "INSTALLED   |   REINSTALL VIA OFFICIAL PACKAGE   |   SQUARE UNINSTALL"
+                action = "INSTALLED   |   REINSTALL VIA OFFICIAL PACKAGE   |   SQUARE "..(app_requires_plugin_cleanup(app) and "CLEANUP GUIDE" or "UNINSTALL")
                 action_color = color.green
             elseif app.download_url then
                 action = "AVAILABLE   |   X INSTALL"
