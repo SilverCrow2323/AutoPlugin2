@@ -107,7 +107,7 @@ end
 
 local function app_uninstall(app)
     if not app.title_id or not game.exists(app.title_id) then return end
-    if os.message("Uninstall "..app.name.." from this Vita?\n\nIts application data will be removed by the system.",1) == 1 then
+    if os.message("Uninstall "..app.name.." from this Vita?\n\nThe application will be removed. Back up important data first; save-data handling may be separate.",1) == 1 then
         game.delete(app.title_id)
     end
 end
