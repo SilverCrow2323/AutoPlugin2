@@ -87,6 +87,38 @@ The current Brewology first page also surfaces these newer packages for a separa
 
 These entries need individual source review. The presence of a package on a store page is not enough to assume it is safe for every Vita model or firmware.
 
+## Newly verified update and USB-streaming plugin sources
+
+### HomeBrewUpdate 1.6 — BMK-Studio
+
+- User plugin module: `HomebrewUpdate.suprx`.
+- Destination: `ur0:tai/HomebrewUpdate.suprx`, under `*main`.
+- Global setting: `ux0:data/HomebrewUpdater/setting.ini`.
+- Compatible applications must ship `sce_sys/homebrew_update.ini`; it does not add update support to arbitrary VPKs by itself.
+- Release asset SHA-256: `dd28b10904799be27c7cbe834d0f538a33a8d99440b9dfe82710e382424845c1`.
+- Release: https://github.com/BMK-Studio/HomeBrewUpdate/releases/tag/1.6
+- Discovery only: the published module is not yet imported into the AutoPlugin2 payload tree or tested on hardware.
+
+### VitaHomebrewUpdate 1.0.1 — zm2283145
+
+- Separate project from BMK-Studio HomeBrewUpdate.
+- Module: `vita-homebrew-update.suprx`; install destination `ur0:tai/`.
+- Publisher notes allow `*main`, `*ALL` or a title-ID section according to the target application's instructions.
+- Source listing: https://store.brewology.com/vita/vitahomebrewupdate/
+- Discovery only: exact package hash and compatibility details still need verification.
+
+### VitaUSBStream 1.4 — BMK-Studio
+
+- The current upstream GitHub release found is tag `1.4`, not the older PSX-Place listing label `1.10`.
+- It is an all-in-one VPK that manages its own kernel plugin, not a standalone taiHEN module download.
+- VPK: `VUSC00001-01.40-VitaUSBStream.vpk`, title ID `VUSC00001`.
+- SHA-256: `a4c95719e98e5cd9bb5cef8190c30d5c5c077dc2d7ee4567cc74c0ddd67c99c0`.
+- Uses USB UVC video + UAC audio; includes camera and microphone modes and an OBS workflow.
+- Upstream README explicitly labels the project beta. Remove old UDCD-UVC audio bridge config lines before installing. Its passive startup reduces USB conflicts but does not prove universal compatibility.
+- Source: https://github.com/BMK-Studio/VitaUSBStream
+- Release: https://github.com/BMK-Studio/VitaUSBStream/releases/tag/1.4
+- Discovery only: package not yet imported or install/uninstall tested in AutoPlugin2.
+
 ## Do not confuse plugins with installer apps
 
 The discovery process also found apps whose purpose is to install or manage plugins, including Tweaks/Plugins Installer, COCKPIT and VitaForge. They belong in a separate companion-app / tools catalogue, not as ordinary taiHEN plugin rows. A companion app may still be listed from a plugin's detail screen when the plugin genuinely requires or optionally uses it.
