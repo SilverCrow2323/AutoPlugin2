@@ -51,3 +51,11 @@ Acceptance: interrupted operations leave the prior configuration recoverable; no
 - Automated: parser, metadata, path safety, duplicate identity and resource coverage.
 - Manual: menu navigation, localization, install preview and update prompts.
 - Hardware: VPK install, taiHEN/Adrenaline load, reboot, conflict combinations and rollback on Vita/PSTV.
+
+## 2026-12-01 — portable payload path identity
+
+- [x] Reject empty, repeated-separator, dot, parent and trailing path components before platform path normalization.
+- [x] Reject control/format/surrogate characters in active plugin payload paths.
+- [x] Detect case-only payload path collisions while preserving exact shared-payload variants as review warnings.
+- [x] Add host regressions for ambiguous path components and case-folded collisions.
+- [ ] Continue evidence-backed upstream/firmware/dependency review; this static audit does not install plugins or prove Vita/PSTV compatibility.
