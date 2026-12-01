@@ -233,10 +233,15 @@ function plugin_info(obj)
 			local required = obj.settings_required == true and "REQUIRED" or "OPTIONAL"
 			screen.print(15,badge_y,"Settings: "..required.." - "..settings_path,0.82,color.yellow,0x0,__ALEFT)
 			badge_y += 19
-			if obj.settings_role then
-				screen.print(15,badge_y,obj.settings_role,0.78,color.white,0x0,__ALEFT)
-				badge_y += 18
-			end
+		end
+		if obj.settings_file2 then
+			local settings_path2 = (obj.settings_path2 or obj.configpath2 or path_tai or "ur0:tai/")..obj.settings_file2
+			screen.print(15,badge_y,"Settings: OPTIONAL - "..settings_path2,0.82,color.yellow,0x0,__ALEFT)
+			badge_y += 19
+		end
+		if (obj.settings_file or obj.settings_file2) and obj.settings_role then
+			screen.print(15,badge_y,obj.settings_role,0.78,color.white,0x0,__ALEFT)
+			badge_y += 18
 		end
 		if obj.dependencies and #obj.dependencies > 0 then
 			screen.print(15,badge_y,"Dependencies: "..table.concat(obj.dependencies,", "),0.82,color.yellow,0x0,__ALEFT)

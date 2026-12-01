@@ -6,7 +6,7 @@ plugins = {
 --{ name = "IOStaging Vita by bythos14", id = "IOSTAGING.png", path = "iostaging.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_IOSTAGING"], KEY = "INSTALLP_DESC_IOSTAGING",
 --  crc = 0x219fef7d, v = "v1.0",  version = "0001", link = "https://raw.githubusercontent.com/bythos14/IOStaging/main/README.md", },
 { name = "0syscall6 by SKGleba", id = "REFOOD_SYSCALL.png", path = "0syscall6.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_SYSCALL6"], KEY = "INSTALLP_DESC_SYSCALL6",
-  crc = 0xda05f49b, v = "v1.3",  version = "0002", link = "https://raw.githubusercontent.com/SKGleba/0syscall6/master/README.md", },
+  crc = 0xda05f49b, v = "v1.3",  version = "0002", link = "https://raw.githubusercontent.com/SKGleba/0syscall6/master/README.md", conflicts = {"reF00D.skprx"}, },
 { name = "8BitVita by Ibrahim778", id = "EBITVITA.png", path = "8BitVita.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_8BIVITA"], KEY = "INSTALLP_DESC_8BIVITA",
   crc = 0x0bb96537, v = "v1.2",  version = "0001", link = "https://raw.githubusercontent.com/Ibrahim778/8BitVita/master/README.md", },
 { name = "Dumping addcont IDs by cuevavirus", id = "DUMPADDCONTIDS.png", path = "aciddumper.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_ACIDDUMPER"], KEY = "INSTALLP_DESC_ACIDDUMPER",
@@ -34,9 +34,9 @@ plugins = {
 { name = "Kubridge by TheOfficialFloW/bythos14", id = "KUBRIDGE.png", path = "kubridge.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_KUBRIDGE"], KEY = "INSTALLP_DESC_KUBRIDGE",
   crc = 0x5c099135, v = "v0.3.1 Hotfix", version = "0006", },
 { name = "NoNpDrm by TheOfficialFloW",	id = "NONPDRM.png", path = "nonpdrm.skprx",	section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_NONPDRM"], KEY = "INSTALLP_DESC_NONPDRM",
-  crc = 0x1040b585, v = "v1.2",	version = "0001", link = "https://raw.githubusercontent.com/TheOfficialFloW/NoNpDrm/master/readme.md", },
+  crc = 0x1040b585, v = "v1.2",	version = "0001", link = "https://raw.githubusercontent.com/TheOfficialFloW/NoNpDrm/master/readme.md", conflicts = {"nonpdrm_un.skprx"}, },
 { name = "NoNpDrm Unofficial by LMAN/SuleMareVientu",	id = "NONPDRM.png", path = "nonpdrm_un.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_NONPDRMU"], KEY = "INSTALLP_DESC_NONPDRMU",
-  crc = 0x28923b59, v = "v1.5", version = "0002", link = "https://raw.githubusercontent.com/SuleMareVientu/NoNpDrm-LMAN/refs/heads/main/readme.md" },
+  crc = 0x28923b59, v = "v1.5", version = "0002", link = "https://raw.githubusercontent.com/SuleMareVientu/NoNpDrm-LMAN/refs/heads/main/readme.md", conflicts = {"nonpdrm.skprx"} },
 { name = "NoPsmDrm by frangarcj", id = "NOPSMDRM.png", path = "nopsmdrm.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_NOPSMDRM"], KEY = "INSTALLP_DESC_NOPSMDRM",
   crc = 0x0451b3ee, v = "v1.5", version = "0002", link = "https://raw.githubusercontent.com/frangarcj/NoPsmDrm/master/README.md", },
 { name = "NoAVLS by Li", id = "NOAVLS.png", path = "noavls.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_NOAVLS"], KEY = "INSTALLP_DESC_NOAVLS",
@@ -149,7 +149,7 @@ plugins = {
 
 --with config
 { name = "reF00D by FAPS Team", id = "REFOOD_SYSCALL.png", path = "reF00D.skprx", section = "KERNEL", config = "keys.bin", desc = LANGUAGE["INSTALLP_DESC_REFOOD"], KEY = "INSTALLP_DESC_REFOOD",
-  crc = 0x031b1a1d, v = "v1.1", version = "0002", link = "https://raw.githubusercontent.com/dots-tb/reF00D/master/README.md", legacy = true, legacy_warning = "Superseded by 0syscall6. Do not install alongside 0syscall6.", },
+  crc = 0x031b1a1d, v = "v1.1", version = "0002", link = "https://raw.githubusercontent.com/dots-tb/reF00D/master/README.md", legacy = true, legacy_warning = "Superseded by 0syscall6. Do not install alongside 0syscall6.", conflicts = {"0syscall6.skprx"}, },
 { name = "Vitabright by devnoname120",	id = "VITABRIGHT.png", path = "vitabright.skprx", section = "KERNEL", config = "vitabright_lut.txt", desc = LANGUAGE["INSTALLP_DESC_VITABRIGHT"], KEY = "INSTALLP_DESC_VITABRIGHT",
   crc = 0x022a964a, v = "v2.0", version = "0003", link = "https://raw.githubusercontent.com/devnoname120/vitabright/master/README.md", settings_file = "vitabright_lut.txt", settings_role = "Brightness calibration LUT", settings_required = false, },
 { name = "AnalogsEnhancer by Rinnegatamante/Yoti", id = "ANALOGSENHANCER.png", path = "AnalogsEnhancer.skprx", section = "KERNEL", config = "AnaEnCfg.txt", desc = LANGUAGE["INSTALLP_DESC_ANALOGSENHANCER"], KEY = "INSTALLP_DESC_ANALOGSENHANCER",
@@ -167,13 +167,13 @@ plugins = {
 { name = "DSMotion by OperationNT414C", id = "DSMOTION.png", path = "dsmotion.skprx", section = "KERNEL", path2 = "dsmotion.suprx", section2 = "ALL", desc = LANGUAGE["INSTALLP_DESC_DSMOTION"], KEY = "INSTALLP_DESC_DSMOTION",
   crc = 0xe869fae2, v = "v1.2", crc2 = 0xa398acb7, version = "0001", link = "https://raw.githubusercontent.com/OperationNT414C/DSMotion/master/README.md", },
 { name = "MiniVitaTV by TheOfficialFloW", id = "MINIVITATV.png", path = "minivitatv.skprx", section = "KERNEL", path2 = "ds3.skprx", section2 = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_MINIVITATV"], KEY = "INSTALLP_DESC_MINIVITATV",
-  crc = 0xa7cca609, v = "beta 0.5", crc2 = 0x981077fd, version = "0002", link = "https://raw.githubusercontent.com/TheOfficialFloW/MiniVitaTV/master/README.md", },
+  crc = 0xa7cca609, v = "beta 0.5", crc2 = 0x981077fd, version = "0002", link = "https://raw.githubusercontent.com/TheOfficialFloW/MiniVitaTV/master/README.md", experimental = true, },
 { name = "reVita by MERLev", id = "REVITA.png", path = "reVita.skprx", section = "KERNEL", path2 = "ioplus.skprx", section2 = "KERNEL", dependencies = {"ioplus.skprx"}, desc = LANGUAGE["INSTALLP_DESC_REVITA"], KEY = "INSTALLP_DESC_REVITA",
   crc = 0xc359f44b, v = "v1.0.8", crc2 = 0x6e690008, version = "0003", dl = "reVitaMotion.suprx", link = "https://raw.githubusercontent.com/MERLev/reVita/master/README.md", },
 
 --with config&configpath&2 prxs
 { name = "PSVshellPlus by GrapheneCt", id = "PSVSHELLPLUS.png", path = "PSVshellPlus_Kernel.skprx", section = "KERNEL", path2 = "PSVshellPlus_Shell.suprx", section2 = "main", config = "PSVshell.zip", configpath = "ur0:data/", tai_del1 = "PSVshell.skprx", section_del1 = "KERNEL",
-  crc = 0xfd3be8e7, v = "v1.4", crc2 = 0x7E5B79BC, version = "0003", dl = "PSVshell.zip", desc = LANGUAGE["INSTALLP_DESC_PSVSHELLPLUS"], KEY = "INSTALLP_DESC_PSVSHELLPLUS", link = "https://raw.githubusercontent.com/GrapheneCt/PSVshellPlus/main/README.md", },
+  crc = 0xfd3be8e7, v = "v1.4", crc2 = 0x7E5B79BC, version = "0003", dl = "PSVshell.zip", desc = LANGUAGE["INSTALLP_DESC_PSVSHELLPLUS"], KEY = "INSTALLP_DESC_PSVSHELLPLUS", link = "https://raw.githubusercontent.com/GrapheneCt/PSVshellPlus/main/README.md", conflicts = {"PSVshell.skprx"}, },
 
 
 --2 prxs + Settings page (path2 also loaded in section3)
@@ -190,7 +190,7 @@ plugins = {
 { name = "PasteUnlock by GrapheneCt", id = "PASTEUNLOCK.png", path = "PasteUnlock.suprx", section = "main", desc = LANGUAGE["INSTALLP_DESC_PASTEUNLOCK"], KEY = "INSTALLP_DESC_PASTEUNLOCK",
   crc = 0x854c33de, v = "v1.0", version = "0001", link = "https://raw.githubusercontent.com/GrapheneCt/PasteUnlock/main/README.md", },
 { name = "Download Enabler by TheOfficialFloW (VitaTweaks)", id = "DOWNLOADENABLER.png", path = "download_enabler.suprx", section = "main", desc = LANGUAGE["INSTALLP_DESC_DENABLER"], KEY = "INSTALLP_DESC_DENABLER",
-  crc = 0x0a53e557, v = "v5", version = "0001",  link = "https://raw.githubusercontent.com/TheOfficialFloW/VitaTweaks/master/README.md", },
+  crc = 0x0a53e557, v = "v5", version = "0001",  link = "https://raw.githubusercontent.com/TheOfficialFloW/VitaTweaks/master/README.md", settings_file = "custom_warning.txt", settings_role = "Custom warning text and display options", settings_required = false, },
 { name = "NoLockScreen by TheOfficialFloW (VitaTweaks)", id = "NOLOCKSCREEN.png", path = "nolockscreen.suprx", section = "main", desc = LANGUAGE["INSTALLP_DESC_NOLOCKSCREEN"], KEY = "INSTALLP_DESC_NOLOCKSCREEN",
   crc = 0x084c2cdd, v = "v2.0", version = "0001", link = "https://raw.githubusercontent.com/TheOfficialFloW/VitaTweaks/master/README.md", },
 { name = "NoTrophyMsg by TheOfficialFloW (VitaTweaks)", id = "NOTROPHYMSG.png", path = "notrophymsg.suprx", section = "main", desc = LANGUAGE["INSTALLP_DESC_NOTROPHYMSG"], KEY = "INSTALLP_DESC_NOTROPHYMSG",
@@ -245,7 +245,7 @@ plugins = {
 
 --with config&configpath
 { name = "TransparentImpose by GrapheneCt", id = "TRANSIMPOSE.png", path = "TrImpose.suprx", section = "main", config = "trimpose.txt", configpath = "ur0:data/", desc = LANGUAGE["INSTALLP_DESC_TRIMPOSE"], KEY = "INSTALLP_DESC_TRIMPOSE",
-  crc = 0x72ed507a, v = "v1.0", version = "0001", link = "https://raw.githubusercontent.com/GrapheneCt/TransparentImpose/master/README.md", },
+  crc = 0x72ed507a, v = "v1.0", version = "0001", link = "https://raw.githubusercontent.com/GrapheneCt/TransparentImpose/master/README.md", settings_file = "trimpose.txt", settings_path = "ur0:data/", settings_role = "Transparent overlay settings", settings_required = false, },
 { name = "(QuickMenuReborn) QuickLauncher by Ibrahim778", id = "QUICKLAUNCHER.png", path = "QuickMenuReborn.suprx", section = "main", config = "QuickLauncher.suprx", configpath = "ur0:QuickMenuReborn/", desc = LANGUAGE["INSTALLP_DESC_QUICKLAUNCHER"], KEY = "INSTALLP_DESC_QUICKLAUNCHER",
   crc = 0xfa9d8919, v = "v1.3", crc2 = 0x2dfd5aa3, version = "0002", dl = "qmr_plugin.rco", link = "https://raw.githubusercontent.com/Ibrahim778/QuickLauncher/master/README.md", },
 { name = "(QuickMenuReborn) DolceWiFi by Ibrahim778", hw = "PlayStation TV", id = "DOLCEWIFI.png", path = "QuickMenuReborn.suprx", section = "main", config = "DolceWiFi.suprx", configpath = "ur0:QuickMenuReborn/", desc = LANGUAGE["INSTALLP_DESC_DOLCEWIFI"], KEY = "INSTALLP_DESC_DOLCEWIFI",
@@ -253,7 +253,7 @@ plugins = {
 { name = "(QuickMenuReborn) vitaQmBluetooth by Robpol86", id = "VITAQMBLUETOOTH.png", path = "QuickMenuReborn.suprx", section = "main", path2 = "vitaQmBluetooth.skprx", section2 = "KERNEL", config = "vitaQmBluetooth.suprx", configpath = "ur0:QuickMenuReborn/", desc = LANGUAGE["INSTALLP_DESC_VITAQMBLUETOOTH"], KEY = "INSTALLP_DESC_VITAQMBLUETOOTH",
   crc = 0xfa9d8919, v = "v1.0.0", crc2 = 0x576721c5, version = "0001", dl = "qmr_plugin.rco", link = "https://raw.githubusercontent.com/Robpol86/vitaQmBluetooth/master/README.md", },
 { name = "psp2wpp by Princess of Sleeping", id = "PSP2WPP.png", path = "psp2wpp.suprx", section = "main", config = "waveparam.txt", config2 = "0.txt", configpath = "ux0:data/", configpath2 = "ux0:data/waveparams/", desc = LANGUAGE["INSTALLP_DESC_WAVE"], KEY = "INSTALLP_DESC_WAVE",
-  crc = 0x42685a0c, v = "v1.1.4", version = "0003", dl = "waveparam.bin", link = "https://raw.githubusercontent.com/Princess-of-Sleeping/psp2wpp/master/README.md", },
+  crc = 0x42685a0c, v = "v1.1.4", version = "0003", dl = "waveparam.bin", link = "https://raw.githubusercontent.com/Princess-of-Sleeping/psp2wpp/master/README.md", settings_file = "waveparam.txt", settings_path = "ux0:data/", settings_file2 = "0.txt", settings_path2 = "ux0:data/waveparams/", settings_role = "Custom LiveArea wave parameters", settings_required = false, },
 
 --2 prxs
 { name = "Quietshot by cuevavirus", id = "QUIETSHOT.png", path = "quietshot.suprx", section = "main", path2 = "quietshot.suprx", section2 = "NPXS10095", desc = LANGUAGE["INSTALLP_DESC_QUIETSHOT"], KEY = "INSTALLP_DESC_QUIETSHOT",
