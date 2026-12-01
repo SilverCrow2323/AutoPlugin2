@@ -212,3 +212,13 @@ Safety notes recorded in the catalog: Keep Wi-Fi on defaults to enabled and can 
 Added `SJK132/uac-pstv-host` as a PlayStation TV-only kernel plugin. Release asset `uac_pstv.skprx` is 11,982 bytes with SHA-256 `69ef40e2d7ed86b1bbf89537fd0da3e59a950114575af00309b89f0f63d9c9a9`. It routes system audio to compatible USB Audio Class 1 output devices at 48 kHz stereo 16-bit; microphone/headset input is not supported. The driver requires a compatible isochronous OUT endpoint; UAC2-only DACs are not supported.
 
 Firmware profiles verified by upstream: 3.60, 3.61, 3.63, 3.65, 3.67, 3.68, 3.69, 3.70, 3.71, 3.72 and 3.73. Firmware 3.74 is rejected. The plugin checks/unloads on handheld Vita; AutoPlugin2 also applies a PlayStation TV model gate. **StorageMgr ordering is enforced:** if `storagemgr.skprx` is present under `*KERNEL`, AutoPlugin2 inserts `uac_pstv.skprx` before it, as required by upstream. Bluetooth audio handoff is not implemented; unplug the USB audio device before starting a new Bluetooth audio session.
+
+
+## Additional verified discovery - VitaDock++ v1.5.2 optional Vita-side fix - 2026-12-01
+
+Added two hardware-specific entries for `vitadock_psfix.skprx`, the optional screen power-saving fix distributed with Streety-1/VitaDockPlusPlus v1.5.2. The release asset is 7,112 bytes; SHA-256 `5d503206b423db7ec0c57d35a9b10433d96da079f9bd9c91c3aca7e72544ac74`. The fix is not required for every dock: install it only if the Vita screen comes back on while docked.
+
+- Vita 1000 OLED entry requires `vitastream_oled_off.skprx` and loads immediately after it.
+- Vita 2000 LCD entry requires `vitastream_lcd_off.skprx` and loads immediately after it.
+
+Both entries are gated by detected hardware model and the required vitastream variant. The installer now supports `order_after` metadata in addition to the existing `order_before` behavior. This is only the Vita-side optional fix; the full dock also requires a Raspberry Pi 5 and the upstream VitaDock++ host installation. Log: `ur0:data/vitadock_psfix.txt`.
