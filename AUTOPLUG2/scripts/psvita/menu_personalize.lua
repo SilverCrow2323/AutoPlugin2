@@ -71,7 +71,8 @@ end
 function menu_personalize()
 
 	local menu = {
-		{ text = LANGUAGE["MENU_PSVITA_INSTALL_NEAREST"],	desc = LANGUAGE["INSTALLP_DESC_VITANEARESTN"],	        funct = VitaNearest_callback },
+		{ text = LANGUAGE["MENU_PSVITA_INSTALL_NEAREST"],	desc = LANGUAGE["INSTALLP_DESC_VITANEARESTN"],	        funct = VitaNearest_callback,
+			guide = "VitaNearest helps locate and use nearby Vita features. This entry does not expose file-backed plugin parameters. Follow the on-screen prompts and keep the original settings unless you know why they should change." },
 	}
 
 	if tai.find("main",path_tai.."AutoBoot.suprx") then
@@ -107,6 +108,7 @@ function menu_personalize()
 
 		draw.fillrect(0,0,960,55,color.shine:a(15))
         screen.print(480,20,LANGUAGE["MENU_PSVITA_CUSTOMIZE"],1.0,color.white,color.blue,__ACENTER)
+		screen.print(950,20,"TRIANGLE: GUIDE & ABOUT",0.72,color.yellow,0x0,__ARIGHT)
 
         local y = 115
         for i=scroll.ini, scroll.lim do
