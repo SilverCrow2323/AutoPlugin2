@@ -39,12 +39,28 @@ function homebrew_apps_menu()
 
         local selected = homebrew_apps[scroll.sel]
         if selected then
-            screen.print(25,455,tostring(selected.type or "application"),0.68,color.yellow,0x0,__ALEFT)
+            screen.print(25,425,tostring(selected.type or "application"),0.66,color.yellow,0x0,__ALEFT)
+            local identity = ""
+            if selected.version then identity = identity.."v"..tostring(selected.version) end
+            if selected.title_id then identity = identity.."  |  "..tostring(selected.title_id) end
+            if identity ~= "" then screen.print(935,425,identity,0.64,color.white,0x0,__ARIGHT) end
+
+            local artifact = selected.vpk or selected.module or selected.plugin
+            if artifact then
+                screen.print(25,450,"PACKAGE / MODULE: "..tostring(artifact),0.60,color.white,0x0,__ALEFT)
+            end
+            local target = selected.plugin_path or selected.animation_file
+            if target then
+                screen.print(25,472,"DESTINATION: "..tostring(target),0.58,color.white,0x0,__ALEFT)
+            elseif selected.section then
+                screen.print(25,472,"taiHEN SECTION: *"..tostring(selected.section),0.58,color.white,0x0,__ALEFT)
+            end
+
             local desc = tostring(selected.description or "")
             if screen.textwidth(desc) > 910 then
-                xscroll = screen.print(xscroll,490,desc,0.78,color.white,color.blue,__SLEFT,910)
+                xscroll = screen.print(xscroll,505,desc,0.72,color.white,color.blue,__SLEFT,910)
             else
-                screen.print(480,490,desc,0.78,color.white,color.blue,__ACENTER)
+                screen.print(480,505,desc,0.72,color.white,color.blue,__ACENTER)
             end
             local note = "DISCOVERY ONLY: package not yet verified for AutoPlugin2 installation."
             if selected.status == "legacy" then
@@ -52,7 +68,7 @@ function homebrew_apps_menu()
             elseif selected.status == "verified" then
                 note = "VERIFIED ENTRY: package and installation workflow have been checked."
             end
-            screen.print(480,535,note,0.66,color.orange,0x0,__ACENTER)
+            screen.print(480,545,note,0.62,color.orange,0x0,__ACENTER)
         end
 
         screen.flip()
