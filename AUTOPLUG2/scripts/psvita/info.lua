@@ -360,7 +360,7 @@ function plugin_info(obj)
 				screen.print(423,354,"APP",0.72,color.white,0x0,__ACENTER)
 			end
 			screen.print(470,345,tostring(obj.companion_label or "Companion app"),0.72,color.white,color.black,__ALEFT)
-			screen.print(470,365,companion_installed and "INSTALLED — OPEN FROM LIVEAREA" or "AVAILABLE IN APP CATALOGUE",0.62,color.yellow,color.black,__ALEFT)
+			screen.print(470,365,companion_installed and "INSTALLED — OPEN FROM LIVEAREA" or (obj.companion_title_id and "AVAILABLE IN APP CATALOGUE" or "COMPANION GUIDE"),0.62,color.yellow,color.black,__ALEFT)
 		end
 
 		draw.fillrect(0,403,960,35,color.shine:a(55))
