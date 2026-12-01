@@ -461,6 +461,8 @@ function autoplugin()
 	for i=1,#tb_cop_all do
 		tb_cop_all[i].catalogue_category = catalogue_category(tb_cop_all[i])
 		tb_cop_all[i].catalogue_destination = catalogue_destination(tb_cop_all[i])
+		local version_text = string.lower(tostring(tb_cop_all[i].v or ""))
+		tb_cop_all[i].catalogue_experimental = tb_cop_all[i].experimental == true or version_text:find("beta",1,true) ~= nil or version_text:find("experimental",1,true) ~= nil or version_text:find("alpha",1,true) ~= nil
 	end
 	local __SEARCH_QUERY = ""
 	local __CATEGORY_INDEX = 1
@@ -512,6 +514,11 @@ function autoplugin()
 			if i == scr.sel then draw.offsetgradrect(3,y-9,944,33,color.shine:a(75),color.shine:a(135),0x0,0x0,21) end
 
 			tb_cop[i].len = screen.print(40,y, tb_cop[i].name, 1.0,color.white,color.blue:a(175),__ALEFT)
+			if tb_cop[i].catalogue_experimental then
+				screen.print(50 + tb_cop[i].len,y,"[EXPERIMENTAL]",0.78,color.orange,color.blue,__ALEFT)
+			elseif tb_cop[i].legacy == true then
+				screen.print(50 + tb_cop[i].len,y,"[LEGACY]",0.78,color.orange,color.blue,__ALEFT)
+			end
 
 			idx = tai.find(tb_cop[i].section,tb_cop[i].path)
 
