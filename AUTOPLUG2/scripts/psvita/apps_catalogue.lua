@@ -60,6 +60,10 @@ local function draw_app_icon(app, icon, x, y)
 end
 
 local function app_install(app, reinstall)
+    if app.requires_plugin and not (tai.find("KERNEL",app.requires_plugin) or tai.find("ALL",app.requires_plugin)) then
+        os.dialog("Install the required plugin first: "..app.requires_plugin,app.name)
+        return
+    end
     if not app.download_url or not app.download_filename then
         os.dialog("The release package has not yet been imported and verified for AutoPlugin2. Open the source/release page and install the VPK with VitaShell.", app.name)
         return
