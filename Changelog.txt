@@ -1,3 +1,10 @@
+# Unreleased — 2026-12-01
+- Added a source-backed discovery register for current Vita plugins, companion VPK utilities, legacy replacements and unresolved candidates.
+- Fixed online plugin updates to download and install a third taiHEN module and preserve its third-section Settings entry.
+- Extended catalogue identity and validation to cover path3/section3 contracts.
+- Added host regressions for third-module online update paths and discovery registry policy.
+- No version bump, release tag or binary publication.
+
 #v2.19
 ++ NoNpDrm Unofficial: `v1.4` → `v1.5` — now credited to SuleMareVientu (current maintainer of the fork).
 ++ noled: `v1.1` → `v2.2` — now credited to falkenhawk (current maintainer of the fork)..

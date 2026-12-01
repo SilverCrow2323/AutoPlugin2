@@ -118,5 +118,42 @@ class CatalogAuditTests(unittest.TestCase):
             report = audit_catalog(unsafe, Path(temp))
         self.assertTrue(any("unsafe path" in item for item in report["errors"]))
 
+
+    def test_path3_requires_a_third_taihen_section(self):
+        malformed = VALID.replace(
+            'path = "first.skprx",',
+            'path = "first.skprx", path3 = "settings.suprx",'
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(malformed, Path(temp))
+        self.assertIn("entry 1: path3 requires section3", report["errors"])
+
+    def test_section3_can_reuse_path2(self):
+        valid_third_section = VALID.replace(
+            'path = "first.skprx",',
+            'path = "first.skprx", path2 = "settings.suprx", section2 = "main", section3 = "NPXS10015",'
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(valid_third_section, Path(temp))
+        self.assertNotIn("entry 1: section3 requires path2 or path3", report["errors"])
+
+    def test_section3_without_an_extra_module_is_rejected(self):
+        malformed = VALID.replace(
+            'path = "first.skprx",',
+            'path = "first.skprx", section3 = "NPXS10015",'
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(malformed, Path(temp))
+        self.assertIn("entry 1: section3 requires path2 or path3", report["errors"])
+
+    def test_path3_is_checked_for_traversal(self):
+        malformed = VALID.replace(
+            'path = "first.skprx",',
+            'path = "first.skprx", path3 = "../settings.suprx", section3 = "NPXS10015",'
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(malformed, Path(temp))
+        self.assertTrue(any("unsafe path" in item for item in report["errors"]))
+
 if __name__ == "__main__":
     unittest.main()

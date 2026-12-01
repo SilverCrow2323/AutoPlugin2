@@ -160,6 +160,11 @@ def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
         if missing:
             errors.append(f"entry {index}: missing required fields: {', '.join(missing)}")
 
+        if fields.get("path3") and not fields.get("section3"):
+            errors.append(f"entry {index}: path3 requires section3")
+        if fields.get("section3") and not (fields.get("path3") or fields.get("path2")):
+            errors.append(f"entry {index}: section3 requires path2 or path3")
+
         identity = (
             fields.get("name", ""),
             fields.get("path", ""),
@@ -167,6 +172,8 @@ def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
             fields.get("config", ""),
             fields.get("path2", ""),
             fields.get("section2", ""),
+            fields.get("path3", ""),
+            fields.get("section3", ""),
         )
         if identity in seen_identity:
             errors.append(f"entry {index}: exact duplicate entry identity {identity!r}")

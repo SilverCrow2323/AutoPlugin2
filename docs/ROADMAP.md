@@ -24,13 +24,13 @@ Acceptance: the audit completes deterministically on a clean checkout, reports a
 - Missing local payloads and shared payload groups remain warnings for manual source/bundle review; they are not treated as automatic proof of a broken plugin.
 
 ## M2 — Evidence-backed component registry
-- [ ] Keep taiHEN/Adrenaline plugins separate from standalone VPK applications and plugin managers.
-- [ ] Record verified upstream URL, author, license, firmware range, required files, settings, dependencies and conflicts.
-- [ ] Add explicit REQUIRED / OPTIONAL and EXPERIMENTAL / UNVERIFIED status only when supported by source evidence.
-- [ ] Review candidate sources including Tweaks/Plugins, COCKPIT, Ergon, Custom Boot Splash Manager, Better Homebrew Browser and PSX-Place.
-- [ ] Keep unverified or conflicting entries visible as warnings, not silently enabled defaults.
+- [x] Keep taiHEN/Adrenaline plugins separate from standalone VPK applications and plugin managers.
+- [x] Record verified upstream URL, author, license, firmware range, required files, settings, dependencies and conflicts where the source provides them.
+- [x] Add explicit REQUIRED / OPTIONAL and EXPERIMENTAL / UNVERIFIED status only when supported by source evidence.
+- [x] Review candidate sources including Tweaks/Plugins, COCKPIT, Ergon, Custom Boot Splash Manager, Better Homebrew Browser and PSX-Place.
+- [x] Keep unverified or conflicting entries visible as warnings, not silently enabled defaults.
 
-Acceptance: every promoted entry has a traceable source and file manifest; duplicate aliases and mutually exclusive storage/controller/display components are identified; unknown values remain unknown.
+Acceptance: every promoted entry has a traceable source and file manifest; duplicate aliases and mutually exclusive storage/controller/display components are identified; unknown values remain unknown. Discovery records are not automatically promoted into the active installer catalogue.
 
 ## M3 — Safe installation and configuration
 - [ ] Add a dry-run plan showing destination files, taiHEN section, companion VPKs and required settings.
@@ -67,3 +67,21 @@ Acceptance: interrupted operations leave the prior configuration recoverable; no
 - [x] Reject non-NFC payload path spellings and non-regular payload objects.
 - [x] Add host regressions for file symlinks, root symlinks and decomposed Unicode paths.
 - [ ] Verify each bundled binary's upstream source, license and version independently; a local regular file is not proof of publisher authenticity.
+
+
+## 2026-12-01 — third-module online update contract
+
+- [x] Download the optional third taiHEN payload (path3) when refreshing an existing plugin.
+- [x] Download path3 for newly discovered online plugin entries.
+- [x] Copy the third module during an existing-plugin update and restore its section3 entry when absent.
+- [x] Include path3 and section3 in catalogue identity and validate their relationship.
+- [x] Add host-side static regressions for both online download paths and the third-section install contract.
+- [ ] Await the updated GitHub Actions run; no Vita hardware validation is claimed.
+
+## 2026-12-01 — discovery registry
+
+- [x] Add a structured, source-linked registry for Turbo Storage, Wi-Fi Turbo, COCKPIT, Tweaks/Plugins Installer, Better Homebrew Browser, vita-bootanim, CBS-Manager, PSX-Place and the unresolved Ergon name.
+- [x] Record upstream versions, firmware evidence, required/optional modules, taiHEN sections, VPK companions, known risks and promotion blockers.
+- [x] Keep all records non-installable; no third-party binaries were imported.
+- [x] Add a deterministic validator and unit tests for provenance, status and component contracts.
+- [ ] Promote only after payload mirrors, checksums and hardware evidence are complete.

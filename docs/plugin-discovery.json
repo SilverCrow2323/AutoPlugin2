@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "registry_kind": "discovery-only",
+  "policy": "No record in this file is installable by AutoPlugin 2. Promotion requires a separately reviewed payload mirror, checksum/version update, settings and dependency review, and hardware evidence.",
+  "generated_at": "2026-12-01",
+  "entries": [
+    {
+      "id": "vita-turbo-storage",
+      "name": "Turbo Storage",
+      "kind": "taihen_plugin",
+      "status": "upstream-newer-not-synced",
+      "installable_by_autoplugin2": false,
+      "license": "MIT",
+      "source": {
+        "url": "https://github.com/juanjsebgarcia/vita-turbo-storage",
+        "type": "official-github"
+      },
+      "latest_release": {
+        "version": "v0.4.0",
+        "published_at": "2026-11-05T23:05:46Z",
+        "url": "https://github.com/juanjsebgarcia/vita-turbo-storage/releases/tag/v0.4.0"
+      },
+      "release_index_note": "Indexed HTML surfaced v0.3.0 while the GitHub REST latest-release endpoint reports v0.4.0; recheck before promotion.",
+      "current_catalog_state": "commented-out-v0.3.0",
+      "current_bundle_files": [
+        "storageturbo_kernel.skprx",
+        "storageturbo.suprx"
+      ],
+      "missing_required_bundle_files": [
+        "storageturbo_settings.suprx"
+      ],
+      "missing_optional_bundle_files": [
+        "storageturbo_qm.suprx"
+      ],
+      "required_files": [
+        "storageturbo_kernel.skprx",
+        "storageturbo.suprx",
+        "storageturbo_settings.suprx"
+      ],
+      "optional_files": [
+        "storageturbo_qm.suprx"
+      ],
+      "config_sections": [
+        {
+          "section": "KERNEL",
+          "file": "storageturbo_kernel.skprx"
+        },
+        {
+          "section": "main",
+          "file": "storageturbo.suprx"
+        },
+        {
+          "section": "NPXS10015",
+          "file": "storageturbo_settings.suprx"
+        }
+      ],
+      "settings": [
+        "Settings > System > Turbo Storage"
+      ],
+      "firmware": {
+        "supported_range": "3.60-3.74",
+        "tested": [
+          "3.60"
+        ],
+        "reported_working": [
+          "3.65 on PCH-1100"
+        ],
+        "not_yet_tested": [
+          "3.61",
+          "3.63",
+          "3.67",
+          "3.68",
+          "3.69",
+          "3.70",
+          "3.71",
+          "3.72",
+          "3.73",
+          "3.74"
+        ]
+      },
+      "dependencies": [
+        "taiHEN/Ensō environment",
+        "QuickMenuReborn only if optional quick-menu row is used"
+      ],
+      "optional_payload_destination": "storageturbo_qm.suprx goes in the QuickMenuReborn folder, not config.txt.",
+      "vpk_companion": "none",
+      "hardware_evidence": "PCH-1000 at 3.60 tested; PCH-1100 at 3.65 reported working; remaining listed firmware versions not console-tested.",
+      "promotion_blockers": [
+        "Mirror and verify the v0.4.0 Settings module",
+        "Add and test optional QuickMenuReborn destination or keep manual",
+        "Reconcile release index and API metadata",
+        "Do not publish or install from discovery registry"
+      ]
+    },
+    {
+      "id": "vita-turbo-wifi",
+      "name": "Wi-Fi Turbo",
+      "kind": "taihen_plugin",
+      "status": "upstream-newer-not-synced",
+      "installable_by_autoplugin2": false,
+      "license": "MIT",
+      "source": {
+        "url": "https://github.com/juanjsebgarcia/vita-turbo-wifi",
+        "type": "official-github"
+      },
+      "latest_release": {
+        "version": "v0.7.2",
+        "published_at": "2026-11-14T19:58:51Z",
+        "url": "https://github.com/juanjsebgarcia/vita-turbo-wifi/releases/tag/v0.7.2"
+      },
+      "release_index_note": "Indexed HTML surfaced older v0.4.0 material while the GitHub REST latest-release endpoint reports v0.7.2.",
+      "current_catalog_state": "active-v0.7.0",
+      "current_bundle_files": [
+        "wifiturbo_kernel.skprx",
+        "wifiturbo.suprx",
+        "wifiturbo_settings.suprx"
+      ],
+      "missing_required_bundle_files": [],
+      "missing_optional_bundle_files": [
+        "wifiturbo_qm.suprx"
+      ],
+      "required_files": [
+        "wifiturbo_kernel.skprx",
+        "wifiturbo.suprx",
+        "wifiturbo_settings.suprx"
+      ],
+      "optional_files": [
+        "wifiturbo_qm.suprx"
+      ],
+      "config_sections": [
+        {
+          "section": "KERNEL",
+          "file": "wifiturbo_kernel.skprx"
+        },
+        {
+          "section": "main",
+          "file": "wifiturbo.suprx"
+        },
+        {
+          "section": "NPXS10015",
+          "file": "wifiturbo_settings.suprx"
+        }
+      ],
+      "settings": [
+        "Settings > Network > Wi-Fi Turbo"
+      ],
+      "firmware": {
+        "supported_range": "3.60-3.74",
+        "tested": [
+          "3.60",
+          "3.65",
+          "3.68"
+        ],
+        "not_yet_tested": [
+          "3.61",
+          "3.63",
+          "3.67",
+          "3.69",
+          "3.70",
+          "3.71",
+          "3.72",
+          "3.73",
+          "3.74"
+        ]
+      },
+      "dependencies": [
+        "taiHEN/HENkaku or Ensō",
+        "2.4 GHz AP configured for 40 MHz only when using HT40",
+        "QuickMenuReborn only for optional quick-menu row"
+      ],
+      "optional_payload_destination": "wifiturbo_qm.suprx goes in ux0:QuickMenuReborn/ when present, otherwise ur0:QuickMenuReborn/; no config.txt line.",
+      "vpk_companion": "none",
+      "security": [
+        "Developer mode off by default",
+        "When enabled, TCP port 1339 is unauthenticated; use only on a trusted LAN"
+      ],
+      "known_limitations": [
+        "40 MHz may be slower in congested 2.4 GHz environments",
+        "Keep Wi-Fi on prevents normal deep standby until disabled"
+      ],
+      "promotion_blockers": [
+        "Refresh all three required mirrored files and CRC metadata to v0.7.2",
+        "Add optional QuickMenuReborn module only after safe destination workflow exists",
+        "Verify Settings page and quick-menu row on hardware",
+        "Do not infer compatibility for untested firmware"
+      ]
+    },
+    {
+      "id": "vita-cockpit",
+      "name": "COCKPIT",
+      "kind": "standalone_vpk",
+      "status": "discovery-only",
+      "installable_by_autoplugin2": false,
+      "license": "MIT",
+      "source": {
+        "url": "https://github.com/ghostmeson/vitacockpit",
+        "type": "official-github"
+      },
+      "community_listing": "https://store.brewology.com/vita/cockpit/",
+      "latest_release": {
+        "version": "v1.04",
+        "published_at": "2026-11-10T15:42:07Z",
+        "url": "https://github.com/ghostmeson/vitacockpit/releases/tag/v1.04"
+      },
+      "vpk": {
+        "filename": "cockpit-v01.04-b172.vpk",
+        "url": "https://github.com/ghostmeson/vitacockpit/releases/download/v1.04/cockpit-v01.04-b172.vpk",
+        "sha256": "6f4937e3f7881c308c297949f68aca52c7cd8a0fa85614cd8f9417fdd4721fec"
+      },
+      "vpk_companion": "none",
+      "firmware": {
+        "confirmed": "PS Vita 1000, firmware 3.65 with permanent Ensō for build b166",
+        "not_supported": [
+          "PS TV"
+        ],
+        "unsafe_homebrew_required_for": "uma0 capacity read in default build"
+      },
+      "behavior": [
+        "Lists current and next-boot taiHEN config state",
+        "Stages changes until explicit confirmation",
+        "Keeps original/session/undo config snapshots",
+        "Edits only existing config lines and adds no plugin line"
+      ],
+      "hardware_evidence": "Developer reports b166 running on Vita 1000 with 3.65 Ensō. v1.04/b172 updates bubble artwork; no independent second-console evidence. Host checks and preview renders are not hardware tests.",
+      "promotion_blockers": [
+        "Keep as separate VPK utility",
+        "Do not claim PSTV support",
+        "Warn about Unsafe Homebrew for default uma0-capable build"
+      ]
+    },
+    {
+      "id": "tweaks-plugins-installer",
+      "name": "Tweaks/Plugins Installer",
+      "kind": "installer_vpk_plugin",
+      "status": "discovery-only",
+      "installable_by_autoplugin2": false,
+      "license": "MIT",
+      "source": {
+        "url": "https://github.com/chazzarchibald-ops/vita-tweaks-plugins",
+        "type": "official-github"
+      },
+      "community_listing": "https://store.brewology.com/vita/tweaks-plugins-installer/",
+      "latest_release": {
+        "version": "v1.1",
+        "published_at": "2026-11-19T23:50:14Z",
+        "url": "https://github.com/chazzarchibald-ops/vita-tweaks-plugins/releases/tag/v1.1"
+      },
+      "vpk": {
+        "filename": "tweaks_installer.vpk",
+        "url": "https://github.com/chazzarchibald-ops/vita-tweaks-plugins/releases/download/v1.1/tweaks_installer.vpk",
+        "sha256": "6fd4c7de8616f1496de041cbd3d2dc246040162c9739543f5c3a64d40d1ba534"
+      },
+      "companion_plugin": {
+        "filename": "tweaks.suprx",
+        "section": "NPXS10015",
+        "position": "first under *NPXS10015",
+        "url": "https://github.com/chazzarchibald-ops/vita-tweaks-plugins/releases/download/v1.1/tweaks.suprx",
+        "sha256": "45ee5fd8b834bbb82e999e80f69f05107a6c8fd8f64b8c93a217bd840be9f1db"
+      },
+      "vpk_companion": "VPK is installer/manager; tweaks.suprx is the taiHEN Settings plugin.",
+      "behavior": [
+        "Adds Tweaks/Plugins page under HENkaku Settings",
+        "Can toggle Settings pages and taiHEN config lines",
+        "Protects henkaku.suprx and tweaks.suprx from its own toggle list"
+      ],
+      "dependencies": [
+        "taiHEN/HENkaku environment",
+        "Reboot after install/update"
+      ],
+      "promotion_blockers": [
+        "Keep classified as VPK utility plus Settings plugin",
+        "Review config-writing and reboot behavior before automation"
+      ]
+    },
+    {
+      "id": "better-homebrew-browser",
+      "name": "Better Homebrew Browser",
+      "kind": "standalone_vpk",
+      "status": "experimental-unverified",
+      "installable_by_autoplugin2": false,
+      "license": "GPL-3.0",
+      "source": {
+        "url": "https://github.com/Ibrahim778/BetterHomebrewBrowser",
+        "type": "official-github"
+      },
+      "community_listing": "https://store.brewology.com/vita/better-homebrew-browser/",
+      "latest_official_release": {
+        "version": "V1.45",
+        "published_at": "2025-03-23T12:05:52Z",
+        "url": "https://github.com/Ibrahim778/BetterHomebrewBrowser/releases/tag/V1.45"
+      },
+      "community_listed_version": {
+        "version": "v1.46",
+        "date": "2026-11-02",
+        "status": "open-beta",
+        "release_note": "The listing explicitly labels this build completely untested."
+      },
+      "vpk": {
+        "filename": "BetterHomebrewBrowser.vpk",
+        "url": "https://github.com/Ibrahim778/BetterHomebrewBrowser/releases/download/V1.45/BetterHomebrewBrowser.vpk"
+      },
+      "vpk_companion": "none",
+      "dependencies": [
+        "Checks for iTLS-Enso and vita_tls_fixer at startup; exact minimum policy needs confirmation"
+      ],
+      "behavior": [
+        "Browses CBPS-DB and VitaDB",
+        "Supports background downloads"
+      ],
+      "known_limitations": [
+        "Background downloads may end when an enlarged-memory game is opened",
+        "Community v1.46 may crash on boot; listing recommends holding L on retry",
+        "v1.46 is not the latest official GitHub release found by API"
+      ],
+      "promotion_blockers": [
+        "Resolve official v1.45 versus community v1.46 discrepancy",
+        "Do not label v1.46 stable or tested",
+        "Verify TLS prerequisites and startup on target Vita"
+      ]
+    },
+    {
+      "id": "vita-bootanim",
+      "name": "vita-bootanim",
+      "kind": "installer_vpk_plugin",
+      "status": "discovery-only",
+      "installable_by_autoplugin2": false,
+      "license": "MIT",
+      "source": {
+        "url": "https://github.com/SKGleba/VitaTools/tree/main/vita-bootanim/source",
+        "type": "official-github-source"
+      },
+      "community_listing": "https://www.gamebrew.org/wiki/Vita-bootanim",
+      "upstream_version": "1.1",
+      "last_updated": "2021-06-21",
+      "download_page": "https://www.gamebrew.org/wiki/Vita-bootanim",
+      "vpk": null,
+      "vpk_companion": "App installs boot-animation plugin; user supplies boot.rcf.",
+      "firmware": {
+        "tested": [
+          "3.65"
+        ],
+        "expected_enso_range": "3.60-3.73"
+      },
+      "required_user_asset": {
+        "filename": "boot.rcf",
+        "maximum_size_mib": 108
+      },
+      "recovery": "Hold L during boot to skip a faulty animation.",
+      "settings": [
+        "Settings > Theme & Background"
+      ],
+      "promotion_blockers": [
+        "Confirm current VPK/download artifact and checksum",
+        "Treat 3.60-3.73 beyond tested 3.65 as expected, not proven"
+      ]
+    },
+    {
+      "id": "custom-boot-splash-manager",
+      "name": "Custom Boot Splash Manager / CBS-Manager",
+      "kind": "legacy_vpk_manager",
+      "status": "legacy-replaced",
+      "installable_by_autoplugin2": false,
+      "source": {
+        "url": "https://github.com/SKGleba/CBS-Manager",
+        "type": "archived-upstream"
+      },
+      "community_listing": "https://www.gamebrew.org/Custom_Boot_Splash_Manager_Vita",
+      "upstream_version": "3.1",
+      "last_updated": "2019-10-15",
+      "vpk": null,
+      "vpk_companion": "none",
+      "replacement": "vita-bootanim",
+      "note": "GameBrew marks CBS-Manager obsolete and recommends vita-bootanim. This manager is distinct from the existing Custom Boot Splash taiHEN plugin entry.",
+      "promotion_blockers": [
+        "Do not reintroduce CBS-Manager as current recommendation",
+        "Keep existing Custom Boot Splash plugin distinct from retired manager"
+      ]
+    },
+    {
+      "id": "psx-place-vita-sources",
+      "name": "PSX-Place PS Vita resources",
+      "kind": "community_source",
+      "status": "source-only",
+      "installable_by_autoplugin2": false,
+      "source": {
+        "url": "https://www.psx-place.com/resources/categories/plugins-taihen-henkaku.41/",
+        "type": "community-resource-index"
+      },
+      "additional_sources": [
+        "https://www.psx-place.com/resources/categories/utilities-apps.35/",
+        "https://www.psx-place.com/forums/ps-vita-tools.150/"
+      ],
+      "note": "Discovery and cross-check source only. A forum/resource listing is not proof of official payload, license, firmware compatibility or install contract.",
+      "vpk_companion": "none",
+      "promotion_blockers": [
+        "Resolve every candidate to author source and release asset before promotion"
+      ]
+    },
+    {
+      "id": "ergon",
+      "name": "Ergon",
+      "kind": "unresolved_candidate",
+      "status": "unverified",
+      "installable_by_autoplugin2": false,
+      "source": null,
+      "reason": "No verifiable PS Vita plugin, VPK or project repository matching the exact name was identified; unrelated projects named Ergon were excluded.",
+      "vpk": null,
+      "vpk_companion": "unknown",
+      "promotion_blockers": [
+        "Obtain an exact Vita project URL or author/source before creating a catalogue entry"
+      ]
+    }
+  ]
+}
