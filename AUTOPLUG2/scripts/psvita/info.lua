@@ -42,6 +42,15 @@ function plugin_info(obj)
 	local onNetGetFileOld = onNetGetFile
 	onNetGetFile = nil
 
+	local companion_icon = nil
+	if obj.companion_title_id then
+		local companion_icon_path = "ux0:app/"..obj.companion_title_id.."/sce_sys/icon0.png"
+		if files.exists(companion_icon_path) then companion_icon = image.load(companion_icon_path) end
+	end
+	if not companion_icon and obj.companion_vpk_asset and files.exists(obj.companion_vpk_asset) and get_icon0 then
+		companion_icon = get_icon0(obj.companion_vpk_asset)
+	end
+
 	local SCREENSHOT,img = nil,nil
 	if obj.id then
 		SCREENSHOT = string.format("https://raw.githubusercontent.com/%s/%s/master/screenshots/%s", APP_REPO, APP_PROJECT, obj.id)
@@ -213,6 +222,17 @@ function plugin_info(obj)
 
         -- Explicit requirement/status metadata. Unknown companion requirements are not guessed.
 		local badge_y = 140
+		local category_label = obj.catalogue_category or obj.category or (obj.legacy and "Legacy" or "Plugin")
+		screen.print(15,badge_y,"CATEGORY: "..tostring(category_label),0.82,color.green,0x0,__ALEFT)
+		badge_y += 19
+		if obj.companion_vpk or obj.vpk or obj.down then
+			screen.print(15,badge_y,"VPK COMPANION AVAILABLE",0.78,color.yellow,0x0,__ALEFT)
+			badge_y += 18
+		end
+		if obj.config or obj.settings_file or obj.settings_file2 or obj.data_path or obj.dl then
+			screen.print(15,badge_y,"EXTRA DATA / CONFIG FILES",0.78,color.white,0x0,__ALEFT)
+			badge_y += 18
+		end
 		local version_text = string.lower(tostring(obj.v or ""))
 		if obj.experimental or version_text:find("beta",1,true) or version_text:find("experimental",1,true) or version_text:find("alpha",1,true) then
 			screen.print(15,badge_y,"EXPERIMENTAL - test build; compatibility may change",0.82,color.orange,0x0,__ALEFT)
@@ -222,8 +242,8 @@ function plugin_info(obj)
 			screen.print(15,badge_y,"LEGACY - "..tostring(obj.legacy_warning or "Obsolete or unmaintained; use only if needed."),0.82,color.orange,0x0,__ALEFT)
 			badge_y += 19
 		end
-		if obj.upstream_version then
-			screen.print(15,badge_y,"UPSTREAM UPDATE: "..tostring(obj.upstream_version),0.82,color.orange,0x0,__ALEFT)
+		if obj.update_available or obj.upstream_version then
+			screen.print(15,badge_y,"UPDATE AVAILABLE: "..tostring(obj.upstream_version or "New version detected"),0.82,color.orange,0x0,__ALEFT)
 			badge_y += 19
 			if obj.upstream_update_note then
 				screen.print(15,badge_y,tostring(obj.upstream_update_note),0.72,color.yellow,0x0,__ALEFT)
@@ -327,6 +347,13 @@ function plugin_info(obj)
 		draw.rect(380,60,578,342,color.green)
 		if img then
 			img:blit(380,60)
+		end
+		if companion_icon then
+			companion_icon:resize(58,58)
+			draw.fillrect(390,330,66,66,color.black:a(150))
+			companion_icon:blit(394,334)
+			screen.print(470,345,tostring(obj.companion_label or "Companion app"),0.72,color.white,color.black,__ALEFT)
+			screen.print(470,365,"OPEN FROM LIVEAREA",0.62,color.yellow,color.black,__ALEFT)
 		end
 
 		draw.fillrect(0,403,960,35,color.shine:a(55))
