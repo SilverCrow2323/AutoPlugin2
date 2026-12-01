@@ -498,6 +498,7 @@ function autoplugin()
 		wave:blit(0.7,50)
 
 		screen.print(10,15,LANGUAGE["LIST_PLUGINS"].." "..#tb_cop.."  < "..__CATEGORY_FILTERS[__CATEGORY_INDEX].." >",1,color.white)
+		screen.print(480,38,"L: Search   R: Clear search   LEFT/RIGHT: Categories",0.8,color.yellow,color.blue,__ACENTER)
 		if __SEARCH_QUERY ~= "" then screen.print(500,15,"["..__SEARCH_QUERY.."]",1,color.yellow,0x0,__ACENTER) end
 
 		--Partition
@@ -570,22 +571,13 @@ function autoplugin()
 				end
 			end
 
-			if tb_cop[scr.sel].section then screen.print(950,435,"Load section: "..tb_cop[scr.sel].section,1,color.yellow,0x0,__ARIGHT) end
+			local load_sections = tb_cop[scr.sel].section or ""
+			if tb_cop[scr.sel].section2 then load_sections = load_sections.." + "..tb_cop[scr.sel].section2 end
+			if tb_cop[scr.sel].section3 then load_sections = load_sections.." + "..tb_cop[scr.sel].section3 end
+			if load_sections ~= "" then screen.print(950,435,"Load section(s): "..load_sections,0.9,color.yellow,0x0,__ARIGHT) end
 			if tb_cop[scr.sel].catalogue_category then screen.print(950,457,"Category: "..tb_cop[scr.sel].catalogue_category,0.9,color.green,0x0,__ARIGHT) end
 			if tb_cop[scr.sel].catalogue_destination then screen.print(950,479,"Destination: "..tb_cop[scr.sel].catalogue_destination,0.78,color.yellow,0x0,__ARIGHT) end
-			if tb_cop[scr.sel].status == "legacy" or tb_cop[scr.sel].legacy == true then screen.print(950,500,"LEGACY - "..tostring(tb_cop[scr.sel].legacy_warning or "Obsolete; compatibility is not guaranteed."),0.78,color.orange,0x0,__ARIGHT) end
-			if tb_cop[scr.sel].section2 then
-				local sections2 = tb_cop[scr.sel].section2
-				if tb_cop[scr.sel].section3 then
-					screen.print(950, 482, sections2.." + "..tb_cop[scr.sel].section3,1,color.yellow, 0x0,__ARIGHT)
-				else
-					screen.print(950, 482, sections2,1,color.yellow, 0x0,__ARIGHT)
-				end
-			end
-			if tb_cop[scr.sel].path3 then
-				screen.print(950, 502, tb_cop[scr.sel].path2.. " + "..tb_cop[scr.sel].path3,1,color.yellow, 0x0,__ARIGHT)
-			elseif tb_cop[scr.sel].path2 then
-				screen.print(950, 502, tb_cop[scr.sel].path2,1,color.yellow, 0x0,__ARIGHT)
+			if tb_cop[scr.sel].legacy == true then screen.print(950,500,"LEGACY - "..tostring(tb_cop[scr.sel].legacy_warning or "Obsolete; compatibility is not guaranteed."),0.78,color.orange,0x0,__ARIGHT) end
 			end
 		end
 
