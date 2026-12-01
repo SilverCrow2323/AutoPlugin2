@@ -28,13 +28,18 @@ local PLUGIN_EXCLUSIVE_GROUPS = {
  {"nospsemudrm_user.suprx","nospsemudrm_user_mod.suprx"},
  {"udcd_uvc.skprx","udcd_uvc_oled_off.skprx","udcd_uvc_lcd_off.skprx","vitacam.skprx"},
  {"repad.skprx","ds3vita.skprx","ds4vita.skprx","ds34vita.skprx","vitacontrol.skprx"},
- {"padunlock.skprx","nolockscreen.suprx"}
+ {"padunlock.skprx","nolockscreen.suprx"},
+ {"quickmenuplus.suprx","quickmenuminus.suprx"}
 }
 local function plugin_basename(path)
  if not path then return "" end
  return files.nopath(tostring(path):lower())
 end
 local function catalogue_preflight(obj)
+ if obj.manual_install_only then
+  os.dialog(tostring(obj.manual_install_note or "This entry requires manual installation. Follow the upstream guide and verify the target firmware/model before proceeding."),tostring(obj.name or "Manual installation required"))
+  return false
+ end
  local wanted_names={}
  local function check_path(path,expected_section)
   if not path then return true end
@@ -82,6 +87,20 @@ local function catalogue_preflight(obj)
    end
   end
  end
+ -- Optional add-ons must not be installed until their declared base modules are active.
+ for i=1,#(obj.requires or {}) do
+  local required=plugin_basename(obj.requires[i])
+  local found=false
+  for section,data in pairs(tai.gameid or {}) do
+   for j=1,#(data.prx or {}) do
+    if plugin_basename(data.prx[j].path)==required then found=true end
+   end
+  end
+  if not found then
+   os.message(tostring(obj.name).." requires "..required.." to be installed first. No download or tai config changes were made.")
+   return false
+  end
+ end
  return true
 end
 
@@ -90,9 +109,9 @@ local function stage_remote_plugin_payloads(obj)
  local download_dir = "ux0:data/AUTOPLUGIN2/plugin_downloads/"
  local staged = {}
  local items = {
-  {path=obj.path,url=obj.remote_url,size=obj.remote_size},
-  {path=obj.path2,url=obj.remote_url2,size=obj.remote_size2},
-  {path=obj.path3,url=obj.remote_url3,size=obj.remote_size3}
+  {path=obj.path,url=obj.remote_url,size=obj.remote_size,sha256=obj.remote_sha256},
+  {path=obj.path2,url=obj.remote_url2,size=obj.remote_size2,sha256=obj.remote_sha256_2},
+  {path=obj.path3,url=obj.remote_url3,size=obj.remote_size3,sha256=obj.remote_sha256_3}
  }
  local needed = false
  for i=1,#items do if items[i].path and items[i].url then needed = true end end
@@ -114,6 +133,16 @@ local function stage_remote_plugin_payloads(obj)
     files.delete(download_dir)
     os.message("Plugin download rejected: "..files.nopath(item.path).." has an unexpected file size. No tai config changes were made.")
     return nil
+   end
+   if item.sha256 and files.sha256 then
+    local digest=files.sha256(destination)
+    if not digest or string.lower(tostring(digest))~=string.lower(item.sha256) then
+     files.delete(download_dir)
+     os.message("Plugin download rejected: "..files.nopath(item.path).." failed SHA-256 verification. No tai config changes were made.")
+     return nil
+    end
+   elseif item.sha256 then
+    os.dialog("The upstream release publishes a SHA-256 digest, but this ONElua build has no SHA-256 helper. HTTPS and package-size checks will be used; cryptographic verification is unavailable on this device.","Package verification")
    end
    staged[item.path]=destination
   end
