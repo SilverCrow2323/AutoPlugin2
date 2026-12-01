@@ -190,3 +190,18 @@ The uploaded binary was hash-verified, but is not bundled as a binary file in th
 - **Quick Menu Minus v1.0.0:** already present in `plugins.lua` as a direct-installable `*main` plugin, with verified release size/hash and an explicit conflict with Quick Menu Plus. No duplicate row was added.
 
 The app installer now enforces declared `conflicts` before downloading an app installer VPK. Package size and SHA-256 are checked when the ONElua runtime exposes the relevant helpers; the UI warns when cryptographic verification is unavailable. No Vita hardware test was performed by this integration task.
+
+
+## Additional verified discovery — Wi-Fi Turbo v0.7.2 — 2026-12-01
+
+Added `juanjsebgarcia/vita-turbo-wifi` after reviewing its upstream README and the v0.7.2 release assets. The installable AutoPlugin2 entry contains the three required base modules only:
+
+| File | taiHEN section | Bytes | SHA-256 |
+|---|---|---:|---|
+| `wifiturbo_kernel.skprx` | `*KERNEL` | 30,075 | `5e03301fab9a635159234afcf724cf252014ae084370bb1217c27f9527a730a1` |
+| `wifiturbo.suprx` | `*main` | 52,879 | `9cafafd210a2dafe6dfc519333ed5fcda2238146a7460bc926c9ad9446a10385` |
+| `wifiturbo_settings.suprx` | `*NPXS10015` | 52,672 | `9aaf9945591e6a1c7a1ac1afc3fb1483ee0966a206371953c8088200997199bf` |
+
+Supported firmware is 3.60–3.74; upstream console testing is reported on 3.60, 3.65 and 3.68 only. The optional fourth module `wifiturbo_qm.suprx` (12,177 bytes; SHA-256 `63a4c272cf3ba52f436d5921280cf76d3e6e8b98b2f5b6dd3494656dbf0ee871`) is intentionally not part of the automatic install: it belongs in the QuickMenuReborn folder, not taiHEN config, and requires the QuickMenuReborn library. The plugin description records this manual optional workflow.
+
+Safety notes recorded in the catalog: Keep Wi-Fi on defaults to enabled and can keep the Vita awake behind a dark screen; MAC customization is experimental and tested only on 3.60; receive-buffer tuning is experimental, particularly on 3.67–3.74; changing MAC/profile/buffer briefly disconnects Wi-Fi; Bluetooth and Wi-Fi share the 2.4 GHz radio. No coexistence conflict is asserted, but simultaneous radio use can reduce Wi-Fi performance.
