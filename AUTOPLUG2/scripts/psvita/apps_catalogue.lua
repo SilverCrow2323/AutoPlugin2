@@ -35,7 +35,7 @@ local function app_icon(app)
     for i=1,#paths do
         if files.exists(paths[i]) then
             local icon = image.load(paths[i])
-            if icon then icon:resize(38,38) end
+            if icon then icon:resize(60,60) end
             return icon
         end
     end
@@ -47,9 +47,9 @@ local function draw_app_icon(app, icon, x, y)
         icon:blit(x,y)
     else
         -- Consistent built-in fallback; no missing-art placeholder files required.
-        draw.fillrect(x,y,38,38,color.shine:a(75))
-        draw.rect(x,y,38,38,color.white:a(150))
-        screen.print(x+19,y+10,"APP",0.62,color.white,0x0,__ACENTER)
+        draw.fillrect(x,y,60,60,color.shine:a(75))
+        draw.rect(x,y,60,60,color.white:a(150))
+        screen.print(x+30,y+22,"APP",0.72,color.white,0x0,__ACENTER)
     end
 end
 
