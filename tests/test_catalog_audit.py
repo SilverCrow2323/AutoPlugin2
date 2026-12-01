@@ -72,7 +72,7 @@ class CatalogAuditTests(unittest.TestCase):
 
     def test_dot_empty_and_control_path_components_are_rejected(self):
         for path in ("plugins/./first.skprx", "plugins//first.skprx",
-                     "plugins/first.skprx/", "first\\n.skprx"):
+                     "plugins/first.skprx/", "first\\x01.skprx"):
             with self.subTest(path=path):
                 unsafe = VALID.replace("first.skprx", path)
                 with tempfile.TemporaryDirectory() as temp:
