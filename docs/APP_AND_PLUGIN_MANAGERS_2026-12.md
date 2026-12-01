@@ -115,12 +115,52 @@ Source: [VHBB official site](https://vhbb.download/).
 
 Source: [PSX-Place Utilities/Apps](https://www.psx-place.com/resources/categories/utilities-apps.35/).
 
+## Homebrew update plugins — separate projects
+
+### HomeBrewUpdate 1.6 — BMK-Studio / BenMitnicK
+
+- Type: taiHEN user plugin, not a standalone VPK.
+- Release asset: `HomebrewUpdate.suprx`, 231,714 bytes.
+- SHA-256: `dd28b10904799be27c7cbe834d0f538a33a8d99440b9dfe82710e382424845c1`.
+- Destination: `ur0:tai/HomebrewUpdate.suprx`.
+- taiHEN section: `*main`.
+- Global setting: `ux0:data/HomebrewUpdater/setting.ini`; `enabled=true` by default.
+- Compatible applications must include `sce_sys/homebrew_update.ini`; this is not a universal updater for every VPK.
+- Checks update metadata, displays release notes, downloads through the Vita download manager, supports pause/resume/cancel and interrupted-download recovery, and verifies VPK size, SHA-1, internal structure, application identity and announced version before installation.
+- Release 1.6 is the latest published asset found in the upstream Releases API. The release includes a separate Developer Client ZIP; it is not the Vita plugin.
+- AutoPlugin2 status: discovery only. The exact module hash is published, but the binary has not been imported into the repository bundle or tested on hardware.
+
+Sources: [upstream repository](https://github.com/BMK-Studio/HomeBrewUpdate), [v1.6 release](https://github.com/BMK-Studio/HomeBrewUpdate/releases/tag/1.6).
+
+### VitaHomebrewUpdate 1.0.1 — zm2283145
+
+- Separate taiHEN plugin project and release history; do not merge it with BMK-Studio HomeBrewUpdate.
+- Module: `vita-homebrew-update.suprx`.
+- Destination: `ur0:tai/`.
+- The publisher's install notes allow `*main`, `*ALL`, or a specific title-ID section according to the developer's instructions.
+- AutoPlugin2 status: discovery only; package hash, full source and exact compatibility matrix still require verification.
+
+Source: [Brewology v1.0.1 listing](https://store.brewology.com/vita/vitahomebrewupdate/).
+
+## VitaUSBStream 1.4 — BMK-Studio / BenMitnicK
+
+- Type: standalone VPK control application plus an automatically installed/updated taiHEN kernel plugin; do not list it as a bare plugin-only package.
+- VPK: `VUSC00001-01.40-VitaUSBStream.vpk`; title ID `VUSC00001`; 763,315 bytes.
+- SHA-256: `a4c95719e98e5cd9bb5cef8190c30d5c5c077dc2d7ee4567cc74c0ddd67c99c0`.
+- Latest GitHub release located: tag `1.4` (2026-09-10). PSX-Place's older 1.10 listing does not represent the current upstream tag.
+- Features: USB UVC video and UAC audio, OBS capture, screen-on/off modes, front/rear camera streaming, microphone capture, 44.1/48 kHz audio handling, automatic active audio-port detection and automatic USB recovery.
+- Beta status: upstream README explicitly says beta and documents known audio issues.
+- Migration: remove old UDCD-UVC audio-bridge configuration lines before installing. The plugin is based on UDCD-UVC but uses passive startup; USB is taken over only when streaming is requested, then previous USB services are restored when streaming stops. This improves coexistence but is not a guarantee against every plugin-specific conflict.
+- Release 1.4 improves camera streaming, UI, PAF and installation/update detection for VitaUSBStream, HomebrewUpdate and HomebrewPatch.
+- AutoPlugin2 status: discovery only. VPK asset and hash are identified but the binary has not been imported or installation/uninstallation tested.
+
+Sources: [upstream README](https://github.com/BMK-Studio/VitaUSBStream), [v1.4 release](https://github.com/BMK-Studio/VitaUSBStream/releases/tag/1.4), [PSX-Place resource](https://psx-place.com/resources/vitausbstream.1759/).
+
 ## Further PSX-Place discovery candidates
 
 These entries surfaced in PSX-Place's current Vita resource categories and need individual source/package audits before automated installation:
 
-- HomebrewUpdate 1.4 — taiHEN user plugin that adds update support to compatible homebrew applications.
-- VitaUSBStream 1.10 — USB audio/video streaming plugin; compare carefully against vitastream and UDCD UVC before adding, since these overlap in purpose and may conflict.
+- VitaTweakBox 3.0 — all-in-one Vita toolbox VPK; app category, not plugin.
 - VitaTweakBox 3.0 — all-in-one Vita toolbox VPK; app category, not plugin.
 - OpenNow Vita 0.3.0 — GeForce NOW client VPK.
 - GreenVita 0.1.8 — Xbox Cloud Gaming client VPK.
