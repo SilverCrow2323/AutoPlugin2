@@ -424,7 +424,18 @@ function plugins_installation(obj)
 				plugin_path = "udcd_uvc_lcd_off.skprx"
 			end
 		else
-			tai.put(obj.section,  pathline_in_config)
+			if obj.order_before and not tai.find(obj.section,plugin_path) then
+ local before_index = tai.find(obj.section,obj.order_before)
+ if before_index and tai.gameid[obj.section] and tai.gameid[obj.section].prx[before_index] then
+  local insert_line = tai.gameid[obj.section].prx[before_index].line
+  table.insert(tai.raw,insert_line,pathline_in_config)
+  tai.parse()
+ else
+  tai.put(obj.section,pathline_in_config)
+ end
+else
+ tai.put(obj.section,pathline_in_config)
+end
 		end
 
 		--Copy plugin to tai folder
