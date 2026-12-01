@@ -409,6 +409,170 @@
       "promotion_blockers": [
         "Obtain an exact Vita project URL or author/source before creating a catalogue entry"
       ]
+    },
+    {
+      "id": "project-diva-f2nd-60fps",
+      "name": "Project DIVA F2nd 60 FPS patch-er",
+      "kind": "taihen_plugin",
+      "status": "discovery-only",
+      "installable_by_autoplugin2": false,
+      "license": "GPL-3.0",
+      "source": {
+        "url": "https://github.com/Pucas01/Project-Diva-F2nd-60FPS-patcher",
+        "type": "official-github"
+      },
+      "community_listing": "https://store.brewology.com/vita/project-diva-f2nd-60fps/",
+      "latest_release": {
+        "version": "1.0.0",
+        "published_at": "2026-11-24T15:27:38Z",
+        "url": "https://github.com/Pucas01/Project-Diva-F2nd-60FPS-patcher/releases/tag/1.0.0"
+      },
+      "release_asset": {
+        "filename": "f2nd60fps.suprx",
+        "size_bytes": 5931,
+        "sha256": "ba5b074bbbe692dcd31028e12bfd54b99ad089953dc9d86a4d290d2dfa8e405a",
+        "url": "https://github.com/Pucas01/Project-Diva-F2nd-60FPS-patcher/releases/download/1.0.0/f2nd60fps.suprx"
+      },
+      "required_files": [
+        "f2nd60fps.suprx"
+      ],
+      "optional_files": [],
+      "config_sections": [
+        {
+          "section": "PCSB00554",
+          "file": "f2nd60fps.suprx"
+        },
+        {
+          "section": "PCSE00434",
+          "file": "f2nd60fps.suprx"
+        },
+        {
+          "section": "PCSG00205",
+          "file": "f2nd60fps.suprx"
+        }
+      ],
+      "game_versions": {
+        "EU": "1.00 / PCSB00554",
+        "US": "1.00 / PCSE00434",
+        "JP": "1.01 / PCSG00205"
+      },
+      "dependencies": [
+        "taiHEN/HENkaku or Ensō",
+        "The installed Project DIVA F2nd region/version must match the selected title-ID section"
+      ],
+      "behavior": [
+        "Patches Project DIVA F2nd menu and gameplay toward 60 FPS",
+        "L + R + SELECT toggles between 60 and 30 FPS",
+        "Upstream recommends overclocking for a stable 60 FPS; it is not a plugin dependency"
+      ],
+      "firmware": {
+        "status": "not specified by upstream README"
+      },
+      "hardware_evidence": "The upstream README documents supported game builds and build instructions but does not state a tested Vita model/firmware. Do not infer physical validation from the release asset.",
+      "vpk_companion": "none",
+      "promotion_blockers": [
+        "Mirror the official release asset and verify the recorded SHA-256 after download",
+        "Add region-aware installer preview so only the matching game section is written",
+        "Review frame-pacing and overclock plugin conflicts",
+        "Obtain Vita hardware evidence for each supported game build before promotion"
+      ]
+    },
+    {
+      "id": "project-diva-f-touch-emu",
+      "name": "Project DIVA f rear-touch swipe emulator",
+      "kind": "taihen_plugin",
+      "status": "discovery-only",
+      "installable_by_autoplugin2": false,
+      "license": null,
+      "license_status": "not-declared-by-upstream",
+      "source": {
+        "url": "https://github.com/counter185/pjdf-touch-emu",
+        "type": "official-github"
+      },
+      "latest_release": {
+        "version": "1.0",
+        "published_at": "2024-02-08T20:53:31Z",
+        "url": "https://github.com/counter185/pjdf-touch-emu/releases/tag/1.0"
+      },
+      "release_asset": {
+        "filename": "divaf-touch-emu.suprx",
+        "size_bytes": 5457,
+        "sha256": null,
+        "url": "https://github.com/counter185/pjdf-touch-emu/releases/download/1.0/divaf-touch-emu.suprx"
+      },
+      "required_files": [
+        "divaf-touch-emu.suprx"
+      ],
+      "optional_files": [],
+      "config_sections": [
+        {
+          "section": "PCSB00419",
+          "file": "divaf-touch-emu.suprx"
+        },
+        {
+          "section": "PCSE00326",
+          "file": "divaf-touch-emu.suprx"
+        },
+        {
+          "section": "PCSG00074",
+          "file": "divaf-touch-emu.suprx"
+        },
+        {
+          "section": "MMFE21622",
+          "file": "divaf-touch-emu.suprx"
+        }
+      ],
+      "dependencies": [
+        "taiHEN/HENkaku or Ensō",
+        "A game version matching one of the documented regional title IDs",
+        "Rear touch pad; set Other > Options > Scratch Target to Rear Touch Pad or Both"
+      ],
+      "behavior": [
+        "Maps analog-stick movement to rear-touch swipes for Project DIVA f"
+      ],
+      "hardware_evidence": "Upstream README reports testing on PS Vita 1000 and PSTV and links one issue as test evidence; firmware versions are not stated.",
+      "vpk_companion": "none",
+      "promotion_blockers": [
+        "Obtain an upstream-declared license or author clarification before redistribution",
+        "Download and verify the release asset and record a SHA-256",
+        "Confirm all four title IDs and the Scratch Target behavior on hardware",
+        "Check interaction with other input-remapping plugins"
+      ]
+    },
+    {
+      "id": "vita-coldboot-reset",
+      "name": "coldboot_reset",
+      "kind": "unresolved_candidate",
+      "status": "unverified",
+      "installable_by_autoplugin2": false,
+      "source": null,
+      "reason": "Brewology lists v1.0.0 by Gcmilanez and provides a SHA-256, but its linked upstream GitHub source currently returns 404. The author-controlled source and license could not be verified, so this remains non-installable.",
+      "reported_upstream_url": "https://github.com/gcmilanez/vita-coldboot",
+      "community_listing": "https://store.brewology.com/vita/coldboot/",
+      "latest_release": {
+        "version": "v1.0.0 (module v1.2)",
+        "published_at": "2026-11-20",
+        "url": "https://store.brewology.com/vita/coldboot/"
+      },
+      "release_asset": {
+        "filename": "coldboot_reset.skprx",
+        "size_bytes": 6144,
+        "sha256": "3261074a2aabbffdb4e7ddf7b55e6f0f56796163967ecc62cceee42ee5a57b38",
+        "provenance": "Brewology listing; not independently downloaded or rehashed in this session"
+      },
+      "reported_config": {
+        "section": "KERNEL",
+        "file": "coldboot_reset.skprx",
+        "destination": "ur0:tai/"
+      },
+      "reported_behavior": "One automatic cold reset after a genuine full power-on; listing says it skips manual reboot and standby/resume and supports a button bypass. This behavior is not independently verified here.",
+      "vpk_companion": "none",
+      "promotion_blockers": [
+        "Restore or identify a reachable author-controlled source repository",
+        "Verify author, license, release binary and SHA-256 independently",
+        "Inspect the user-provided binary against the published digest before any mirroring",
+        "Test cold boot, manual reboot, standby/resume and bypass behavior on physical Vita hardware"
+      ]
     }
   ]
 }
