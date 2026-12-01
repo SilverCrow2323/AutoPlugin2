@@ -532,6 +532,8 @@ function autoplugin()
 				screen.print(900,y,"[EXPERIMENTAL]",0.72,color.orange,color.blue,__ARIGHT)
 			elseif tb_cop[i].legacy == true then
 				screen.print(900,y,"[LEGACY]",0.72,color.orange,color.blue,__ARIGHT)
+			elseif tb_cop[i].upstream_version then
+				screen.print(900,y,"[UPDATE "..tostring(tb_cop[i].upstream_version).."]",0.72,color.orange,color.blue,__ARIGHT)
 			end
 
 			idx = tai.find(tb_cop[i].section,tb_cop[i].path)
