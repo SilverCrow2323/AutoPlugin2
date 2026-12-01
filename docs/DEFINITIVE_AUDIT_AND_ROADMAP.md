@@ -57,7 +57,19 @@ The VPK builder passed a shell syntax check and a packaging smoke test with a st
 - Catalogued Better Homebrew Browser 1.46 as an open-beta store client for CBPS-DB and VitaDB; the release listing explicitly says the build is untested.
 - Classified Custom Boot Splash Manager 3.1 as Legacy and vita-bootanim 1.1 as its successor.
 - Added VITAPluginsManager 0.6 as a Legacy Vitamin/Mai per-title manager, not a modern taiHEN config editor.
-- Added PSX-Place discovery candidates including HomebrewUpdate 1.4, VitaUSBStream 1.10, VitaTweakBox 3.0, OpenNow Vita, GreenVita, VivoTube, ViTube Music, RetroFlow, SwitchView UI, Custom Themes Manager and Apollo Save Tool.
+- Expanded the research with upstream GitHub release metadata: BMK-Studio HomeBrewUpdate 1.6 is a `*main` user plugin requiring compatible apps to ship `sce_sys/homebrew_update.ini`; VitaHomebrewUpdate 1.0.1 by zm2283145 is a separate project.
+- Corrected VitaUSBStream to upstream release 1.4 (PSX-Place's 1.10 label is stale relative to GitHub tags). Recorded VPK title ID, filename and SHA-256; documented beta status, UVC/UAC features, passive startup and removal of old UDCD-UVC audio-bridge lines.
+- Added published SHA-256 and exact module/VPK destinations to the discovery registry where upstream assets provide them. Hash metadata is not treated as proof that the package is locally bundled.
+- Added PSX-Place discovery candidates including VitaTweakBox 3.0, OpenNow Vita, GreenVita, VivoTube, ViTube Music, RetroFlow, SwitchView UI, Custom Themes Manager and Apollo Save Tool.
 - "Ergon" remains unresolved: searches did not identify a verifiable Vita project under that exact name, so no guessed entry was created.
 - Added a dedicated **Homebrew Apps & Managers** screen to the PS Vita menu. It reads the separate app registry and shows each entry's version, type, status and description. Discovery-only entries are explicitly marked as not installable; Legacy entries carry a migration warning.
 - Important boundary: this screen is an informational catalogue only. None of these VPK assets has been imported into the AutoPlugin2 package or marked installable. Exact package retrieval, hash verification, installation and removal tests are required before enabling those actions.
+
+
+### December 2026 app catalogue refinement
+
+- The Homebrew Apps & Managers screen now shows title ID, version, package/module filename, destination or taiHEN section, and a concise status warning for the selected entry.
+- Fixed description marquee reset when changing the selected row; replaced unverified orange palette references with the already-used yellow palette.
+- Corrected HomebrewUpdate identity/version data and kept the two update-plugin projects separate.
+- VitaUSBStream is recorded as a VPK application that installs/updates its own plugin, not as a bare plugin download.
+- Verification remains source-level only. No binary VPK/SUPRX assets have been added to the package tree and no physical Vita test has been performed.
