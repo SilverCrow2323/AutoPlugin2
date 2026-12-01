@@ -111,12 +111,31 @@ homebrew_apps = {
         description = "Old Vitamin/Mai per-title manager using game.txt and ux0:/plugins folders; not a modern taiHEN global plugin manager."
     },
     {
-        name = "VitaTweakBox",
-        version = "3.0",
-        type = "standalone_toolbox",
-        source = "https://www.psx-place.com/resources/?prefix_id=6",
+        name = "VitaForge",
+        author = "josephinoo",
+        version = "0.1.16",
+        type = "homebrew_store_and_plugin_manager",
+        title_id = "VITAFORGE",
+        vpk = "vitaforge.vpk",
+        sha256 = "d93a051634fb23d54e01ac30f19ab49a49c0b48aeff38d96992aa3cd5ae7ce7a",
+        release = "https://github.com/josephinoo/vitaForge/releases/tag/v0.1.16",
+        source = "https://github.com/josephinoo/vitaForge",
+        plugin_manager_beta = true,
         status = "discovery_only",
-        description = "All-in-one PS Vita toolbox VPK listed by PSX-Place."
+        description = "Native Rust homebrew catalogue and installer for Vita, PSP and PS1 content. Includes taiHEN plugin installation and a beta plugin manager with config backups, safe module updates, dependency warnings and import/export profiles; back up config.txt before using plugin management."
+    },
+    {
+        name = "VitaTweakBox",
+        author = "BenMitnicK / BMK-Studio",
+        version = "3.1",
+        type = "standalone_toolbox_with_plugin_manager",
+        title_id = "VTBX00001",
+        vpk = "VTBX00001-03.10-VitaTweakBox.vpk",
+        sha256 = "d8a0a9aa1368b59bf69adcb3759553c421f83f5b164de066f07c3156f6b978e4",
+        release = "https://github.com/BMK-Studio/VitaTweakBox/releases/tag/3.1",
+        source = "https://github.com/BMK-Studio/VitaTweakBox",
+        status = "discovery_only",
+        description = "Modified VitaShell-based toolbox with integrated Plugin Manager and Theme Manager, file viewers, book reader, music player and HomebrewUpdate/HomebrewPatch integration."
     },
     {
         name = "HomeBrewUpdate (BMK Studio)",
