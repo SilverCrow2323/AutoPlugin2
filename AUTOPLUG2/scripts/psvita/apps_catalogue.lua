@@ -10,7 +10,8 @@ local function app_icon(app)
     if not app.title_id then return nil end
     local path = "ux0:app/"..app.title_id.."/sce_sys/icon0.png"
     if files.exists(path) then
-        local icon = image.load(path)\n        if icon then icon:resize(38,38) end\n        return icon
+        local icon = image.load(path)
+        if icon then icon:resize(38,38) end\n        return icon
     end
     return nil
 end
