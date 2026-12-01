@@ -225,11 +225,11 @@ function plugin_info(obj)
 		local category_label = obj.catalogue_category or obj.category or (obj.legacy and "Legacy" or "Plugin")
 		screen.print(15,badge_y,"CATEGORY: "..tostring(category_label),0.82,color.green,0x0,__ALEFT)
 		badge_y += 19
-		if obj.companion_vpk or obj.vpk or obj.down then
+		if obj.companion_vpk or obj.vpk or obj.down or obj.companion_vpk_asset then
 			screen.print(15,badge_y,"VPK COMPANION AVAILABLE",0.78,color.yellow,0x0,__ALEFT)
 			badge_y += 18
 		end
-		if obj.config or obj.settings_file or obj.settings_file2 or obj.data_path or obj.dl then
+		if obj.config or obj.settings_file or obj.settings_file2 or obj.data_path or obj.data_paths or obj.configpath or obj.dl then
 			screen.print(15,badge_y,"EXTRA DATA / CONFIG FILES",0.78,color.white,0x0,__ALEFT)
 			badge_y += 18
 		end
@@ -250,7 +250,7 @@ function plugin_info(obj)
 				badge_y += 19
 			end
 		end
-		if obj.companion_vpk or obj.vpk or obj.down then
+		if obj.companion_vpk or obj.vpk or obj.down or obj.companion_vpk_asset then
 			local requirement = obj.companion_required == true and "REQUIRED" or (obj.companion_required == false and "OPTIONAL" or "STATUS NOT VERIFIED")
 			local companion_name = obj.companion_label or "Companion application"
 			screen.print(15,badge_y,"Companion VPK: "..requirement.." - "..companion_name,0.82,color.yellow,0x0,__ALEFT)
