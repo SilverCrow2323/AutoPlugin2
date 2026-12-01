@@ -194,7 +194,7 @@ The app installer now enforces declared `conflicts` before downloading an app in
 
 ## Additional verified discovery — Wi-Fi Turbo v0.7.2 — 2026-12-01
 
-Added `juanjsebgarcia/vita-turbo-wifi` after reviewing its upstream README and the v0.7.2 release assets. The installable AutoPlugin2 entry contains the three required base modules only:
+Added `juanjsebgarcia/vita-turbo-wifi` after reviewing its upstream README and the v0.7.2 release assets. The installable AutoPlugin2 entry now downloads the three required base modules from the v0.7.2 release (the previous bundled v0.7.0 payload has been retired from this entry):
 
 | File | taiHEN section | Bytes | SHA-256 |
 |---|---|---:|---|
@@ -204,7 +204,7 @@ Added `juanjsebgarcia/vita-turbo-wifi` after reviewing its upstream README and t
 
 Supported firmware is 3.60–3.74; upstream console testing is reported on 3.60, 3.65 and 3.68 only. The optional fourth module `wifiturbo_qm.suprx` (12,177 bytes; SHA-256 `63a4c272cf3ba52f436d5921280cf76d3e6e8b98b2f5b6dd3494656dbf0ee871`) is intentionally not part of the automatic install: it belongs in the QuickMenuReborn folder, not taiHEN config, and requires the QuickMenuReborn library. The plugin description records this manual optional workflow.
 
-Safety notes recorded in the catalog: Keep Wi-Fi on defaults to enabled and can keep the Vita awake behind a dark screen; MAC customization is experimental and tested only on 3.60; receive-buffer tuning is experimental, particularly on 3.67–3.74; changing MAC/profile/buffer briefly disconnects Wi-Fi; Bluetooth and Wi-Fi share the 2.4 GHz radio. No coexistence conflict is asserted, but simultaneous radio use can reduce Wi-Fi performance.
+Safety notes recorded in the catalog: Keep Wi-Fi on defaults to enabled and can keep the Vita awake behind a dark screen; MAC customization is experimental and tested only on 3.60; receive-buffer tuning is experimental, particularly on 3.67–3.74; changing MAC/profile/buffer briefly disconnects Wi-Fi; Bluetooth and Wi-Fi share the 2.4 GHz radio. No coexistence conflict is asserted, but simultaneous radio use can reduce Wi-Fi performance. The v0.7.2 release replaces the previous v0.7.0 bundled payload in AutoPlugin2; the installer now stages and size-checks all three release assets before changing taiHEN config.
 
 
 ## Additional verified discovery - uac-pstv v1.4 - 2026-12-01
