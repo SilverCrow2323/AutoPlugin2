@@ -76,3 +76,12 @@ The VPK builder passed a shell syntax check and a packaging smoke test with a st
 - Corrected HomebrewUpdate identity/version data and kept the two update-plugin projects separate.
 - VitaUSBStream is recorded as a VPK application that installs/updates its own plugin, not as a bare plugin download.
 - Verification remains source-level only. No binary VPK/SUPRX assets have been added to the package tree and no physical Vita test has been performed.
+
+
+### Verified upstream asset acquisition milestone
+
+- Added `tools/fetch-app-assets.sh`, an allowlist-only downloader for four upstream assets with published SHA-256 digests: VitaForge 0.1.16, VitaTweakBox 3.1, VitaUSBStream 1.4 and HomeBrewUpdate 1.6.
+- The downloader writes only to `build/app-assets/`, verifies the complete file before renaming it into place, refuses to overwrite a mismatched existing file and removes partial downloads on curl failure.
+- Added `docs/VERIFIED_APP_ASSETS.md` with release URLs, artifact names, hashes, and the explicit no-install safety boundary.
+- Added `.gitignore` coverage for downloaded binary assets and a GitHub Actions workflow for Bash syntax, allowlist output and unknown-ID rejection.
+- No binaries have been downloaded into this repository by the automation session; CI execution and real upstream download/hash verification remain pending.
