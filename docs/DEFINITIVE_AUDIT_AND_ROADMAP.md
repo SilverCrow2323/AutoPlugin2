@@ -142,3 +142,8 @@ The current Customize menu is reused. System Settings-only plugins are excluded;
 
 - iTLS-Enso is listed in the regular plugin catalogue, not in the separate standalone-app catalogue. Until a verified direct payload and removal workflow are available, its catalogue entry is discovery/status-only and directs users to the official installer.
 - YAMT is listed with plugins rather than the standalone-app catalogue. Its install/update/remove workflow remains delegated to the official installer until boot_config handling and rollback are implemented.
+
+
+## HENkaku Control Center milestone
+
+The former SD2Vita menu entry is replaced by HENkaku Control Center. It reports the runtime firmware, active HENkaku/taiHEN session, detected Ensō boot configuration, storage driver conflicts, mount assignments and mounted partitions. It routes exploit guides by firmware, installs the compatible official installer VPKs, offers a guarded StorageMgr v3.2 installation, and provides a mount-point-first StorageMgr editor. Model/serial and Unsafe Homebrew status are explicitly marked unavailable where the current ONElua runtime cannot query them; no identifiers are fabricated or copied.
