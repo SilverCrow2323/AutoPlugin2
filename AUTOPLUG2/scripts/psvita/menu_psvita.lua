@@ -11,6 +11,7 @@
 
 --Plugins!!!
 dofile("plugins/plugins.lua")
+dofile("plugins/apps.lua")
 if #plugins > 0 then table.sort(plugins, function (a,b) return string.lower(a.name)<string.lower(b.name) end) end
 
 --Funciones PSVITA
@@ -41,6 +42,10 @@ local onlineplugins_callback = function ()
 	dofile("menu.lua")
 end
 
+local apps_callback = function ()
+	homebrew_apps_menu()
+end
+
 local recovery_callback = function ()
 	config_recovery_menu()
 end
@@ -61,6 +66,7 @@ function menu_ps()
 		{ text = LANGUAGE["MENU_PSVITA_UNINSTALL_PLUGINS"],	desc = LANGUAGE["MENU_PSVITA_UNINSTALL_PLUGINS_DESC"],	funct = uinstallp_callback },
 		{ text = LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA"],	desc = LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA_DESC"],	funct = sd2vita_callback },
 		{ text = LANGUAGE["MENU_PSVITA_MISCELLANEOUS"],     desc = LANGUAGE["MENU_PSVITA_MISCELLANEOUS_DESC"],      funct = miscellaneous_callback },
+		{ text = "Homebrew Apps & Managers", desc = "Browse standalone Vita apps, plugin managers, boot tools and discovery clients.", funct = apps_callback },
 		{ text = "Config Time Machine / Recovery", desc = "Browse snapshots and restore saved taiHEN configurations.", funct = recovery_callback },
 		{ text = LANGUAGE["MENU_PSVITA_CUSTOMIZE"],         desc = LANGUAGE["MENU_PSVITA_CUSTOMIZE_DESC"],	        funct = menu_personalize },
 	}
