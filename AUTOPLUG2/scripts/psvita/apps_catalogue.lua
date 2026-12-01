@@ -114,24 +114,44 @@ local function app_uninstall(app)
     end
 end
 
+local function wrap_app_description(value, max_width, scale, max_lines)
+    local words = {}
+    for word in tostring(value or ""):gmatch("%S+") do words[#words+1] = word end
+    local lines, current, index = {}, "", 1
+    while index <= #words do
+        local candidate = current == "" and words[index] or (current.." "..words[index])
+        if screen.textwidth(candidate,scale) <= max_width or current == "" then
+            current = candidate
+            index += 1
+        else
+            lines[#lines+1] = current
+            current = ""
+            if #lines >= max_lines then break end
+        end
+    end
+    if current ~= "" and #lines < max_lines then lines[#lines+1] = current end
+    if index <= #words and #lines > 0 then
+        local last = lines[#lines]
+        while #last > 0 and screen.textwidth(last.." ...",scale) > max_width do
+            last = last:sub(1,-2)
+        end
+        lines[#lines] = last.." ..."
+    end
+    return table.concat(lines,"\n")
+end
+
 function homebrew_apps_menu()
     if type(homebrew_apps) ~= "table" or #homebrew_apps == 0 then
         os.message("No homebrew applications are registered.")
         return
     end
 
-    local scroll = newScroll(homebrew_apps, 6)
-    local xscroll = 10
-    local last_selected = scroll.sel
+    local scroll = newScroll(homebrew_apps,4)
     local icon_cache = {}
     buttons.interval(10,6)
 
     while true do
         buttons.read()
-        if last_selected ~= scroll.sel then
-            xscroll = 10
-            last_selected = scroll.sel
-        end
         if back then back:blit(0,0) end
         if snow then stars.render() end
         wave:blit(0.7,50)
@@ -139,66 +159,56 @@ function homebrew_apps_menu()
         draw.fillrect(0,0,960,55,color.shine:a(15))
         screen.print(480,20,"HOMEBREW APPS & MANAGERS",1.0,color.white,color.blue,__ACENTER)
 
-        local y = 78
+        local y = 66
         for i=scroll.ini,scroll.lim do
             local app = homebrew_apps[i]
+            local installed = app_is_installed(app)
             if i == scroll.sel then
-                draw.offsetgradrect(5,y-7,950,46,color.shine:a(65),color.shine:a(40),0x0,color.shine:a(5),21)
+                draw.offsetgradrect(5,y,950,106,color.shine:a(70),color.shine:a(35),0x0,color.shine:a(8),21)
+            else
+                draw.fillrect(5,y,950,106,color.black:a(55))
+                draw.rect(5,y,950,106,color.white:a(45))
             end
+
             if app.title_id and icon_cache[app.title_id] == nil then
                 icon_cache[app.title_id] = app_icon(app) or false
             end
             local icon = app.title_id and icon_cache[app.title_id] or nil
             if icon == false then icon = nil end
-            draw_app_icon(app,icon,18,y-3)
-            screen.print(68,y,tostring(app.name),0.84,color.white,color.blue,__ALEFT)
-            local meta = (app.version and ("v"..tostring(app.version)) or "Version n/a")
-            if app.author then meta = meta.."  •  "..app.author end
-            screen.print(68,y+17,meta,0.56,color.white,0x0,__ALEFT)
-            local installed = app_is_installed(app)
-            local state = installed and "INSTALLED" or (app.status == "legacy" and "LEGACY" or (app.download_url and "DOWNLOAD" or "INFO ONLY"))
-            local state_color = installed and color.green or (app.status == "legacy" and color.orange or color.yellow)
-            screen.print(930,y+4,state,0.62,state_color,0x0,__ARIGHT)
-            y += 49
+            draw_app_icon(app,icon,20,y+20)
+
+            screen.print(102,y+8,tostring(app.name),0.88,color.white,color.blue,__ALEFT)
+            screen.print(935,y+8,"VERSION "..tostring(app.version or "Not listed"),0.62,color.white,0x0,__ARIGHT)
+            screen.print(102,y+29,"AUTHOR: "..tostring(app.author or "Not listed"),0.58,color.white,0x0,__ALEFT)
+            screen.print(935,y+29,"UPDATED: "..tostring(app.updated or "Date not verified"),0.58,color.white,0x0,__ARIGHT)
+            screen.print(102,y+47,tostring(app_category(app)),0.56,color.green,0x0,__ALEFT)
+            if app.vpk then screen.print(935,y+47,"VPK: "..tostring(app.vpk),0.52,color.yellow,0x0,__ARIGHT) end
+
+            local description = wrap_app_description(app.description or "No description available.",810,0.57,2)
+            screen.print(102,y+63,description,0.57,color.white,0x0,__ALEFT)
+
+            local action
+            local action_color = color.yellow
+            if installed and app.download_url then
+                action = "INSTALLED   |   X REINSTALL   |   SQUARE UNINSTALL"
+                action_color = color.green
+            elseif installed then
+                action = "INSTALLED   |   REINSTALL VIA OFFICIAL PACKAGE   |   SQUARE UNINSTALL"
+                action_color = color.green
+            elseif app.download_url then
+                action = "AVAILABLE   |   X INSTALL"
+            else
+                action = string.upper(app.status or "INFO ONLY").."   |   PACKAGE NOT VERIFIED FOR DIRECT INSTALL"
+            end
+            screen.print(935,y+91,action,0.58,action_color,0x0,__ARIGHT)
+            y += 112
         end
 
-        local selected = homebrew_apps[scroll.sel]
-        if selected then
-            local installed = app_is_installed(selected)
-            local status = selected.status or "discovery_only"
-            screen.print(20,408,tostring(app_category(selected)),0.62,color.yellow,0x0,__ALEFT)
-            screen.print(940,408,"UPDATED: "..tostring(selected.updated or "Date not verified"),0.62,color.white,0x0,__ARIGHT)
-            screen.print(20,432,"AUTHOR: "..tostring(selected.author or "Not listed"),0.62,color.white,0x0,__ALEFT)
-            local firmware = selected.firmware and ("  |  "..selected.firmware) or ""
-            screen.print(940,432,"VERSION: "..tostring(selected.version or "Not listed")..firmware,0.58,color.white,0x0,__ARIGHT)
-            local desc = tostring(selected.description or "No description available.")
-            if screen.textwidth(desc,0.66) > 920 then
-                xscroll = screen.print(xscroll,460,desc,0.66,color.white,color.blue,__SLEFT,920)
-            else
-                screen.print(480,460,desc,0.66,color.white,color.blue,__ACENTER)
-            end
-            local package = selected.vpk and ("VPK: "..selected.vpk) or "VPK package: not recorded"
-            screen.print(20,490,package,0.58,color.white,0x0,__ALEFT)
-            local note
-            if installed then
-                note = selected.download_url and "X REINSTALL     SQUARE UNINSTALL     TRIANGLE GUIDE" or "INSTALLED  |  Uninstall available  |  Reinstall via official package"
-            elseif selected.download_url then
-                note = "X INSTALL     TRIANGLE GUIDE"
-            else
-                note = string.upper(status).."  |  PACKAGE NOT YET VERIFIED FOR DIRECT INSTALL"
-            end
-            screen.print(480,530,note,0.68,installed and color.green or color.yellow,0x0,__ACENTER)
-        end
-
+        screen.print(480,520,"UP/DOWN: SELECT   X: INSTALL / REINSTALL   SQUARE: UNINSTALL   TRIANGLE: GUIDE & ABOUT",0.58,color.white,color.blue,__ACENTER)
         screen.flip()
 
-        if buttons.up or buttons.analogly < -60 then
-            if scroll:up() then xscroll = 10 end
-        end
-        if buttons.down or buttons.analogly > 60 then
-            if scroll:down() then xscroll = 10 end
-        end
-        if buttons.left or buttons.right then xscroll = 10 end
+        if buttons.up or buttons.analogly < -60 then scroll:up() end
+        if buttons.down or buttons.analogly > 60 then scroll:down() end
         if buttons.cancel then break end
 
         local selected = homebrew_apps[scroll.sel]
