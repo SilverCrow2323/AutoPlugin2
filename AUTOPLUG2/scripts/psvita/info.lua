@@ -344,7 +344,9 @@ function plugin_info(obj)
 --		end
 
 		if buttonskey then buttonskey:blitsprite(10,515,saccept) end
-		if obj.path == "QuickMenuReborn.suprx" and obj.configpath then
+		if obj.catalogue_only then
+			screen.print(45,518,"OPEN INSTALLATION GUIDE / STATUS",1,color.yellow,color.blue,__ALEFT)
+		elseif obj.path == "QuickMenuReborn.suprx" and obj.configpath then
 			idx = tai.find(obj.section,obj.path)
 
 			if not idx then screen.print(45,518,LANGUAGE["MENU_INSTALL_INFO"],1,color.white,color.blue, __ALEFT)
@@ -391,9 +393,10 @@ function plugin_info(obj)
 		if buttons.left or buttons.right then xscr1 = 10 end
 
 		if buttons.accept then
-			
+			if obj.catalogue_only then
+				os.dialog(obj.catalogue_note or "Use the upstream installer. AutoPlugin2 does not yet provide a verified direct installation path for this entry.", obj.name)
 			--Install
-			if obj.path:lower() == "vitacheat.skprx" then--360
+			elseif obj.path:lower() == "vitacheat.skprx" then--360
 				if not files.exists("ux0:data/AUTOPLUGIN2/font365.zip") then
 					__file = "Vitacheat (Font)"
 					local res = http.download(string.format("https://raw.githubusercontent.com/%s/%s/master/%s/resources/plugins/font365.zip", APP_REPO, APP_PROJECT, APP_FOLDER), "ux0:data/AUTOPLUGIN2/font365.zip")
@@ -413,7 +416,11 @@ function plugin_info(obj)
 
 		-- Triangle: show README
 		if buttons.triangle then
-			os.dialog(clean_markdown(obj.readme or LANGUAGE["PLUGINS_NO_README_ONLINE"]), obj.name.."\n")
+			if obj.catalogue_only then
+				os.dialog(obj.catalogue_note or "Use the upstream installer. AutoPlugin2 does not yet provide a verified direct installation path for this entry.", "GUIDE & ABOUT — "..obj.name)
+			else
+				os.dialog(clean_markdown(obj.readme or LANGUAGE["PLUGINS_NO_README_ONLINE"]), obj.name.."\n")
+			end
 		end
 
 		vol_mp3()
