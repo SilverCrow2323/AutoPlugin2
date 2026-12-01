@@ -24,8 +24,8 @@ local PLUGIN_EXCLUSIVE_GROUPS = {
  {"psvshellplus_kernel.skprx","psvshell.skprx","psvshell_mod.skprx"},
  {"shellbat.suprx","shellsecbat.suprx"},
  {"vitacheat.skprx","vitacheat360.skprx"},
- {"nospemudrm_kern.skprx","nospemudrm_kern_mod.skprx"},
- {"nospemudrm_user.suprx","nospemudrm_user_mod.suprx"},
+ {"nospsemudrm_kern.skprx","nospsemudrm_kern_mod.skprx"},
+ {"nospsemudrm_user.suprx","nospsemudrm_user_mod.suprx"},
  {"udcd_uvc.skprx","udcd_uvc_oled_off.skprx","udcd_uvc_lcd_off.skprx"}
 }
 local function plugin_basename(path)
