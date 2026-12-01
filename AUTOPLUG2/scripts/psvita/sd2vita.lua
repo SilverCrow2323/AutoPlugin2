@@ -316,7 +316,7 @@ local function sd2vita_driver_state()
 	local yamt_kernel = tai.find("KERNEL", "ur0:tai/yamt.skprx") ~= nil or tai.find("KERNEL", "yamt.skprx") ~= nil
 	local yamt_helper = tai.find("KERNEL", "ur0:tai/yamt_helper.skprx") ~= nil or tai.find("KERNEL", "yamt_helper.skprx") ~= nil
 	local yamt_settings = tai.find("NPXS10015", "ur0:tai/yamt.suprx") ~= nil or tai.find("NPXS10015", "yamt.suprx") ~= nil
-	local yamt_files = files.exists("ur0:tai/yamt.skprx") or files.exists("ur0:tai/yamt_helper.skprx") or files.exists("ur0:tai/yamt.cfg")
+	local yamt_files = files.exists("ur0:tai/yamt.skprx") or files.exists("ur0:tai/yamt_helper.skprx") or files.exists("ur0:tai/yamt.suprx") or files.exists("ur0:tai/yamt.cfg")
 	return storage_mgr, (yamt_kernel or yamt_helper or yamt_settings or yamt_files)
 end
 
