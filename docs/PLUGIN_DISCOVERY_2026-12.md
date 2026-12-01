@@ -105,3 +105,19 @@ The discovery process also found apps whose purpose is to install or manage plug
 ## Verification boundary
 
 The current milestone enables Turbo Storage v0.3.0 from already packaged files and adds visible notices for newer upstream releases. It does **not** yet bundle Turbo Storage v0.4.0, Wi-Fi Turbo v0.7.2, vitastream v2.3, CPU Tweaks, Bluetooth Turbo, RePad or the other candidates above. No claim is made that these candidates have been installed or tested on a physical Vita.
+
+## Packaged asset integrity checks
+
+The following existing resource files were fetched from the feature branch and their CRC32 values were recomputed from the stored bytes. Every value matches the catalogue metadata:
+
+| Resource | Computed CRC32 | Result |
+|---|---:|---|
+| `storageturbo_kernel.skprx` | `0x669b6f9d` | PASS |
+| `storageturbo.suprx` | `0x31b23a9b` | PASS |
+| `wifiturbo_kernel.skprx` | `0xebdbe1b1` | PASS |
+| `wifiturbo.suprx` | `0xffdab0b4` | PASS |
+| `wifiturbo_settings.suprx` | `0xe131f018` | PASS |
+| `livearea_nolimits.suprx` | `0xf197781d` | PASS |
+| `vitabtfix.skprx` | `0xab34f2aa` | PASS |
+
+This validates the identity of those repository assets against the catalogue's stored CRC values. It does not validate runtime behavior or replace installation tests on a Vita.
