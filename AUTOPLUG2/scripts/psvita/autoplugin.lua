@@ -31,17 +31,24 @@ local function plugin_basename(path)
  return files.nopath(tostring(path):lower())
 end
 local function catalogue_preflight(obj)
- local wanted={obj.path,obj.path2,obj.path3}; local wanted_names={}
- for i=1,#wanted do if wanted[i] then wanted_names[plugin_basename(wanted[i])]=true end end
- for section,data in pairs(tai.gameid or {}) do
-  for i=1,#(data.prx or {}) do
-   local installed=plugin_basename(data.prx[i].path)
-   if wanted_names[installed] and section~=obj.section then
-    os.message("Duplicate plugin blocked: "..installed.." is already loaded in ["..section.."].")
-    return false
+ local wanted_names={}
+ local function check_path(path,expected_section)
+  if not path then return true end
+  local basename=plugin_basename(path)
+  wanted_names[basename]=true
+  for section,data in pairs(tai.gameid or {}) do
+   for i=1,#(data.prx or {}) do
+    if plugin_basename(data.prx[i].path)==basename and section~=expected_section then
+     os.message("Duplicate plugin blocked: "..basename.." is already loaded in ["..section.."]; expected ["..tostring(expected_section).."].")
+     return false
+    end
    end
   end
+  return true
  end
+ if not check_path(obj.path,obj.section) then return false end
+ if not check_path(obj.path2,obj.section2) then return false end
+ if not check_path(obj.path3,obj.section3 or obj.section2) then return false end
  for i=1,#PLUGIN_EXCLUSIVE_GROUPS do
   local group=PLUGIN_EXCLUSIVE_GROUPS[i]; local selected
   for j=1,#group do if wanted_names[group[j]] then selected=group[j] end end

@@ -149,7 +149,7 @@ plugins = {
 
 --with config
 { name = "reF00D by FAPS Team", id = "REFOOD_SYSCALL.png", path = "reF00D.skprx", section = "KERNEL", config = "keys.bin", desc = LANGUAGE["INSTALLP_DESC_REFOOD"], KEY = "INSTALLP_DESC_REFOOD",
-  crc = 0x031b1a1d, v = "v1.1", version = "0002", link = "https://raw.githubusercontent.com/dots-tb/reF00D/master/README.md", status = "legacy", legacy_warning = "Superseded by 0syscall6. Do not install alongside 0syscall6.", },
+  crc = 0x031b1a1d, v = "v1.1", version = "0002", link = "https://raw.githubusercontent.com/dots-tb/reF00D/master/README.md", legacy = true, legacy_warning = "Superseded by 0syscall6. Do not install alongside 0syscall6.", },
 { name = "Vitabright by devnoname120",	id = "VITABRIGHT.png", path = "vitabright.skprx", section = "KERNEL", config = "vitabright_lut.txt", desc = LANGUAGE["INSTALLP_DESC_VITABRIGHT"], KEY = "INSTALLP_DESC_VITABRIGHT",
   crc = 0x022a964a, v = "v2.0", version = "0003", link = "https://raw.githubusercontent.com/devnoname120/vitabright/master/README.md", settings_file = "vitabright_lut.txt", settings_role = "Brightness calibration LUT", settings_required = false, },
 { name = "AnalogsEnhancer by Rinnegatamante/Yoti", id = "ANALOGSENHANCER.png", path = "AnalogsEnhancer.skprx", section = "KERNEL", config = "AnaEnCfg.txt", desc = LANGUAGE["INSTALLP_DESC_ANALOGSENHANCER"], KEY = "INSTALLP_DESC_ANALOGSENHANCER",
