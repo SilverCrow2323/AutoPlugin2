@@ -120,57 +120,59 @@ end
 	When executing this function, the txt is parsed to native arrays and can work by index direct.
 ]]
 function tai.parse(data, blend)
-	local raw = data or tai.raw
-	if raw then
-		local game_id = {}
-		local nr = {}
-		local id_sect = nil
-		local len = #raw
-		for i=1, len do
-			local line = raw[i]
-			if not line then continue end
-			if #line == 0 and raw[i+1] and (raw[i+1]:find(":",1,true) or #raw[i+1] == 0) then
-				table.remove(raw, i) -- We remove empty lines if continue plugs in the same section only.
-				--print("remove ln empty "..i.."\n")
-			end
-			if line:find("*",1,true) then -- Secction Found.
-				id_sect = line:sub(2)
-				if id_sect:lower() == "kernel" then raw[i] = "*KERNEL"
-				elseif id_sect:lower() == "main" then raw[i] = "*main"
-				elseif id_sect:lower() == "all" then raw[i] = "*ALL" end
-				line = raw[i]
-				id_sect = line:sub(2)
-				--print(string.format("Section found %s", id_sect))
-				-- TO-DO: add support to section´s with ! is a section will be no load by taihen, but how to handle with tai?
-				if not game_id[id_sect] then game_id[id_sect] = { line = {}, prx = {}, section = id_sect }; nr[id_sect] = {} end
-				table.insert(game_id[id_sect].line, i)
-				continue
-			end
+	local source = data or tai.raw
+	if type(source) ~= "table" then return false end
 
-			if id_sect and not line:find("#",1,true) and line:find(":",1,true) then -- Is a path and not a comment. TODO  afect delete_sect method.
-				if not nr[id_sect][line:lower()] then
-					nr[id_sect][line:lower()] = true;
-					--print(string.format("[%s]: %s", id_sect, line:lower()))
+	-- Build a normalized copy; never table.remove() from the array being traversed.
+	local normalized = {}
+	local game_id, nr = {}, {}
+	local id_sect = nil
 
+	for i = 1, #source do
+		local line = source[i]
+		if type(line) == "string" then
+			if line:sub(-1) == "\r" then line = line:sub(1, -2) end
+			local next_line = source[i + 1]
+			local skip_blank = #line == 0 and next_line and (next_line:find(":", 1, true) or #next_line == 0)
+
+			if not skip_blank then
+				if line:find("*", 1, true) then
+					local section_line = line
+					id_sect = line:sub(2)
+					if id_sect:lower() == "kernel" then section_line = "*KERNEL"
+					elseif id_sect:lower() == "main" then section_line = "*main"
+					elseif id_sect:lower() == "all" then section_line = "*ALL" end
+					id_sect = section_line:sub(2)
+					if not game_id[id_sect] then
+						game_id[id_sect] = { line = {}, prx = {}, section = id_sect }
+						nr[id_sect] = {}
+					end
+					normalized[#normalized + 1] = section_line
+					game_id[id_sect].line[#game_id[id_sect].line + 1] = #normalized
+				elseif id_sect and not line:find("#", 1, true) and line:find(":", 1, true) then
 					local lower_line = line:lower()
-					table.insert(game_id[id_sect].prx, {
-						path = lower_line,
-						line = i,
-						is_sys = lower_line:find("henkaku") and lower_line:find("%.suprx$") or false -- skip in your app if the subtable have is_sys, example if list[i].is_sys
-					})
-					--table.insert(game_id[id_sect].prx, { path=line:lower(), line=i, is_sys = line:find("henkaku.suprx",1,true)}) 
-					if blend then tai.put(id_sect, line:lower()) end
+					if not nr[id_sect][lower_line] then
+						nr[id_sect][lower_line] = true
+						normalized[#normalized + 1] = lower_line
+						game_id[id_sect].prx[#game_id[id_sect].prx + 1] = {
+							path = lower_line,
+							line = #normalized,
+							is_sys = lower_line:find("henkaku") and lower_line:find("%.suprx$") or false
+						}
+						if blend then tai.put(id_sect, lower_line) end
+					end
 				else
-					--print(string.format("Repeated [%s]: %s", id_sect, line:lower()))
-					--print(i)
-					table.remove(raw, i)
-					--len -= 1
+					normalized[#normalized + 1] = line
 				end
 			end
-
 		end
-		if not blend then tai.gameid = game_id end
 	end
+
+	if not blend then
+		tai.raw = normalized
+		tai.gameid = game_id
+	end
+	return true
 end
 
 --[[

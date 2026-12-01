@@ -58,7 +58,9 @@ function time_machine.snapshot(label,content)
   local expired=table.remove(index,1)
   files.delete(TM_SNAPSHOTS..expired)
  end
- tm_write(TM_SNAPSHOT_INDEX,table.concat(index,"\n").."\n")
+ if not tm_write(TM_SNAPSHOT_INDEX,table.concat(index,"\n").."\n") then
+  files.delete(TM_SNAPSHOTS..name); return false,"Could not update snapshot index."
+ end
  return true,name
 end
 function time_machine.save_profile(name)
@@ -69,7 +71,8 @@ function time_machine.save_profile(name)
  if not tm_write(target,content) or tm_read(target)~=content then
   files.delete(target); return false,"Recovery profile verification failed."
  end
- tm_append(TM_PROFILE_INDEX,filename); return true,filename
+ if not tm_append(TM_PROFILE_INDEX,filename) then files.delete(target); return false,"Could not update recovery profile index." end
+ return true,filename
 end
 function time_machine.list_snapshots() time_machine.init(); return tm_index(TM_SNAPSHOT_INDEX) end
 function time_machine.list_profiles() time_machine.init(); return tm_index(TM_PROFILE_INDEX) end
@@ -86,7 +89,20 @@ function time_machine.restore(kind,filename)
   if current then tm_write(TM_CONFIG,current) end
   files.delete(temp); return false,"Restore failed; previous config was put back."
  end
- files.delete(temp); return true
+ files.delete(temp)
+ -- Refresh the in-memory taiHEN model so the app does not overwrite the restored file.
+ if tai then
+  tai.path=TM_CONFIG
+  tai.raw={}
+  for line in (content.."\n"):gmatch("(.-)\n") do
+   line=line:gsub("\r$","")
+   tai.raw[#tai.raw+1]=line
+  end
+  tai.parse()
+ end
+ change=true
+ ReloadConfig=true
+ return true
 end
 function config_recovery_menu()
  time_machine.init()
