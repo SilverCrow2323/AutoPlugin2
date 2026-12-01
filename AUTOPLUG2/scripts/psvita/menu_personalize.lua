@@ -76,19 +76,23 @@ function menu_personalize()
 	}
 
 	if tai.find("main",path_tai.."AutoBoot.suprx") then
-		table.insert(menu, { text = LANGUAGE["MENU_AUTOBOOT_TITLE"],	    desc = LANGUAGE["MENU_EXTRAS_AUTOBOOT_DESC"],	funct = autoboot_callback })
+		table.insert(menu, { text = "AutoBoot — Startup App", desc = LANGUAGE["MENU_EXTRAS_AUTOBOOT_DESC"], funct = autoboot_callback,
+			guide = "AutoBoot starts the selected homebrew application during system startup. Choose an application that is already installed and known to launch correctly. Keep a recovery route available and avoid selecting apps that require user interaction or network access before the system is ready. Restart to verify changes." })
 	end
 
 	if tai.find("KERNEL",path_tai.."custom_boot_splash.skprx") then
-		table.insert(menu, { text = LANGUAGE["CUSTOMBOOTSPLASH_TITLE"],	    desc = LANGUAGE["MENU_EXTRAS_CONVERT_BOOTSPLASH"],	funct = convertimgsplash_callback })
+		table.insert(menu, { text = "Custom Boot Splash", desc = LANGUAGE["MENU_EXTRAS_CONVERT_BOOTSPLASH"], funct = convertimgsplash_callback,
+			guide = "This tool converts an image into the boot splash format used by the installed splash plugin. Use a Vita-sized image, keep important content away from the edges, and retain the original image as a backup. A restart is required to verify the result. A malformed image may prevent the splash from displaying, but should not replace the system boot files." })
 	end
 
 	if tai.find("main",path_tai.."custom_warning.suprx") then
-		table.insert(menu, { text = "Custom Warning",	    desc = LANGUAGE["MENU_EXTRAS_CUSTOM_WARNING"],	funct = customwarning_callback })
+		table.insert(menu, { text = "Custom Warning Message", desc = LANGUAGE["MENU_EXTRAS_CUSTOM_WARNING"], funct = customwarning_callback,
+			guide = "Edit the message shown by the Custom Warning plugin. Keep the text concise so it fits the display. The message is saved as UTF-16 text in the plugin's data file. Confirm the restart prompt to apply it." })
 	end
 	
 	if tai.find("main",path_tai.."quickmenuplus.suprx") then
-		table.insert(menu, { text = "QuickMenu Plus",	    desc = LANGUAGE["MENU_EXTRAS_QUICKMENU_PLUS"],	funct = customQuickMenu_callback })
+		table.insert(menu, { text = "QuickMenu Plus", desc = LANGUAGE["MENU_EXTRAS_QUICKMENU_PLUS"], funct = customQuickMenu_callback,
+			guide = "Customize the QuickMenu Plus overlay using its own configuration screen. Change one option at a time and verify the overlay before making further changes. Keep the existing configuration backed up if you have manually edited it." })
 	end
 
 	if tai.find("main",path_tai.."TrImpose.suprx") then
