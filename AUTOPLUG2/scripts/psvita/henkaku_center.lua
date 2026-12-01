@@ -110,7 +110,8 @@ local function hcc_install_storagemgr()
     if had_config then
         files.copy("ur0:tai/storage_config.txt","ur0:tai/storage_config.txt.autoplugin2.bak")
     elseif files.exists(path_plugins.."storage_config.txt") then
-        if not files.copy(path_plugins.."storage_config.txt","ur0:tai/storage_config.txt") then
+        files.copy(path_plugins.."storage_config.txt","ur0:tai/storage_config.txt")
+        if not files.exists("ur0:tai/storage_config.txt") then
             os.message("Could not create storage_config.txt. No plugin files were changed.")
             return
         end
@@ -118,7 +119,8 @@ local function hcc_install_storagemgr()
         os.message("The bundled StorageMgr sample configuration is missing. Installation cancelled.")
         return
     end
-    if not files.copy(download,"ur0:tai/storagemgr.skprx") then
+    files.copy(download,"ur0:tai/storagemgr.skprx")
+    if not files.exists("ur0:tai/storagemgr.skprx") then
         if not had_config then files.delete("ur0:tai/storage_config.txt") end
         os.message("Could not copy StorageMgr into ur0:tai. Existing configuration was left untouched.")
         return
