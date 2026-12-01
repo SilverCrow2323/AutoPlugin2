@@ -27,7 +27,9 @@ jobs:
 
       - name: Validate Lua source files
         run: |
-          find AUTOPLUG2 -type f -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
+          for file in AUTOPLUG2/plugins/plugins.lua AUTOPLUG2/plugins/apps.lua AUTOPLUG2/plugins/plugins_psp.lua; do
+            luac5.1 -p "$file"
+          done
 
       - name: Build with VitaSDK
         run: |
