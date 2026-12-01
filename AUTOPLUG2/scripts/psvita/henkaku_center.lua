@@ -70,6 +70,144 @@ local function hcc_partition_line(partition, description, assignment, y)
     screen.print(925,y,state,0.62,status_color,0x0,__ARIGHT)
 end
 
+local function hcc_mount_editor()
+    local targets = {
+        { name="ux0", source="GCD" },
+        { name="uma0", source="MCD" },
+        { name="imc0", source="INT" },
+        { name="xmc0", source="none" },
+        { name="grw0", source="none" }
+    }
+    local sources = {
+        { id="none", label="Not assigned" },
+        { id="GCD", label="SD2Vita" },
+        { id="MCD", label="Sony Memory Card" },
+        { id="INT", label="Internal Storage" },
+        { id="UMA", label="USB / PSVSD" }
+    }
+    local friendly = { GCD="SD2Vita", MCD="Sony Memory Card", INT="Internal Storage", UMA="USB / PSVSD" }
+    local config_path = "ur0:tai/storage_config.txt"
+    if not files.exists(config_path) then
+        if files.exists(path_plugins.."storage_config.txt") then
+            files.copy(path_plugins.."storage_config.txt","ur0:tai/storage_config.txt")
+        end
+    end
+    local current = {}
+    for i=1,#targets do current[targets[i].name] = "none" end
+    if files.exists(config_path) then
+        local data = files.read(config_path) or ""
+        for line in data:gmatch("[^\\r\\n]+") do
+            local device,mount = line:match("^%s*([%w]+)%s*=%s*([%w]+)%s*$")
+            if device and current[mount] ~= nil then current[mount] = device end
+        end
+    end
+    local scroll = newScroll(targets,#targets)
+    buttons.interval(10,6)
+    while true do
+        buttons.read()
+        if back2 then back2:blit(0,0) end
+        if snow then stars.render() end
+        wave:blit(0.7,50)
+        draw.fillrect(0,0,960,55,color.black:a(100))
+        screen.print(480,20,"STORAGE MOUNT CONFIGURATION",0.95,color.white,color.blue,__ACENTER)
+        screen.print(35,78,"MOUNT POINT",0.68,color.yellow,0x0,__ALEFT)
+        screen.print(500,78,"ASSIGNED STORAGE SOURCE",0.68,color.yellow,0x0,__ALEFT)
+        local y = 125
+        for i=scroll.ini,scroll.lim do
+            local target = targets[i]
+            local selected = current[target.name] or "none"
+            if i == scroll.sel then draw.offsetgradrect(15,y-12,930,43,color.shine:a(75),color.shine:a(35),0x0,color.shine:a(8),20) end
+            screen.print(35,y,target.name..":",0.88,color.white,0x0,__ALEFT)
+            screen.print(500,y,friendly[selected] or "Not assigned",0.82,selected == "none" and color.yellow or color.green,0x0,__ALEFT)
+            y += 58
+        end
+        screen.print(30,430,"LEFT / RIGHT: CHANGE SOURCE",0.62,color.white,color.blue,__ALEFT)
+        screen.print(30,458,"TRIANGLE: SAVE    CIRCLE: CANCEL",0.62,color.white,color.blue,__ALEFT)
+        screen.print(30,490,"Exactly one source must be assigned to ux0:. A source can be used only once.",0.56,color.yellow,0x0,__ALEFT)
+        screen.print(30,515,"Changes take effect after reboot. This editor does not format storage.",0.56,color.white,0x0,__ALEFT)
+        screen.flip()
+
+        if buttons.up or buttons.analogly < -60 then scroll:up() end
+        if buttons.down or buttons.analogly > 60 then scroll:down() end
+        if buttons.cancel then return end
+        if buttons.released.left or buttons.released.right then
+            local target = targets[scroll.sel]
+            local index = 1
+            for i=1,#sources do if sources[i].id == current[target.name] then index = i end end
+            local step = buttons.released.right and 1 or -1
+            local attempts = 0
+            repeat
+                index += step
+                if index > #sources then index = 1 elseif index < 1 then index = #sources end
+                attempts += 1
+                local candidate = sources[index].id
+                local used = false
+                for j=1,#targets do
+                    if j ~= scroll.sel and current[targets[j].name] == candidate and candidate ~= "none" then used = true end
+                end
+                if not used then current[target.name] = candidate; break end
+            until attempts >= #sources
+        end
+        if buttons.triangle then
+            if current.ux0 == "none" then
+                os.message("ux0: must have a storage source assigned.")
+            else
+                local used = {}
+                local output = {}
+                local order = {"MCD","INT","GCD","UMA"}
+                for i=1,#targets do
+                    local source = current[targets[i].name]
+                    if source ~= "none" then
+                        if used[source] then
+                            output = nil
+                            break
+                        end
+                        used[source] = true
+                    end
+                end
+                if output then
+                    for i=1,#order do
+                        local source = order[i]
+                        for j=1,#targets do
+                            if current[targets[j].name] == source then
+                                output[#output+1] = source.."="..targets[j].name
+                            end
+                        end
+                    end
+                    local content = table.concat(output,"\\n").."\\n"
+                    local previous = files.read(config_path)
+                    if previous and time_machine and time_machine.snapshot then
+                        if not time_machine.snapshot("before_storage_mount_edit",previous) then
+                            os.message("Could not create a recovery snapshot. Mount configuration was not changed.")
+                            return
+                        end
+                    end
+                    local backup = config_path..".autoplugin2.bak"
+                    if previous then files.copy(config_path,backup) end
+                    local tmp = config_path..".tmp"
+                    if not files.write(tmp,content) or files.read(tmp) ~= content or not files.write(config_path,content) or files.read(config_path) ~= content then
+                        if previous then files.write(config_path,previous) else files.delete(config_path) end
+                        files.delete(tmp)
+                        os.message("Mount configuration write failed. Previous settings were restored.")
+                        return
+                    end
+                    files.delete(tmp)
+                    if os.message("Mount configuration saved. Reboot now to apply the new assignments?",1) == 1 then
+                        change = true
+                        exit_bye_bye()
+                    else
+                        os.dialog("Mount configuration saved. Reboot the Vita before relying on the new assignments.", "Storage Configuration")
+                        return
+                    end
+                else
+                    os.message("A storage source is assigned to more than one mount point. Choose each source only once.")
+                end
+            end
+        end
+        vol_mp3()
+    end
+end
+
 local function hcc_install_storagemgr()
     local driver = hcc_driver_state()
     if driver.conflict or driver.yamt or driver.gamesd or driver.usbmc or driver.sdgamesd then
@@ -193,7 +331,7 @@ local function hcc_action(action)
         if driver.conflict then
             os.dialog("Storage driver conflict detected. Mount editing is locked until only one driver remains.", "Storage Driver Conflict")
         elseif driver.storage then
-            configure()
+            hcc_mount_editor()
         elseif driver.yamt then
             os.dialog("YAMT mount settings are managed in the Vita Settings application:\nSettings > Devices > Storage Devices\n\nSelect Use YAMT, then assign ux0: and uma0: as required. Do not edit StorageMgr's storage_config.txt while YAMT is active.", "YAMT Mount Settings")
         else
