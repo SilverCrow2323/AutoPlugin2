@@ -243,3 +243,11 @@ Sources: [NestFolder](https://store.brewology.com/vita/nestfolder/), [Caffeine f
 - Companion policy: keep the VPK as the supported editor until AutoPlugin2 can safely read/write presets and boot state with validation, backups, rollback and read-back checks. The VPK is not optional yet; live tuning remains its responsibility.
 
 Sources: [upstream README](https://github.com/shev0k/EQVita), [Brewology listing](https://store.brewology.com/vita/eqvita/), [shared format definitions](https://github.com/shev0k/EQVita/blob/main/common/eq_shared.h).
+
+## Catalogue placement updates — iTLS-Enso and YAMT
+
+iTLS-Enso and YAMT are represented in the regular plugin catalogue, not as separate standalone-app cards. Their installer bubbles are still required for the supported install/update/removal workflow; AutoPlugin2's entries are discovery/status-only until direct payload handling is audited.
+
+### YAMT vs StorageMgr
+
+YAMT and StorageMgr are alternative SD2Vita/storage drivers. AutoPlugin2's SD2Vita Storage Driver page checks for both and refuses to proceed if both are detected. If YAMT is present, use the official YAMT installer to remove it before switching to StorageMgr. YAMT's mount settings are managed in System Settings → Devices → Storage Devices. StorageMgr retains its own mount-point editor on the SD2Vita page and, when installed, gains a dedicated entry in Customize. Do not enable both drivers.
