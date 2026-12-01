@@ -9,7 +9,7 @@ end
 local function app_icon(app)
     if not app.title_id then return nil end
     local path = "ux0:app/"..app.title_id.."/sce_sys/icon0.png"
-    if files.exists(path) then return image.load(path) end
+    if files.exists(path) then\n        local icon = image.load(path)\n        if icon then icon:resize(38,38) end\n        return icon\n    end
     return nil
 end
 
@@ -59,7 +59,7 @@ local function app_install(app, reinstall)
         end
     elseif app.sha256 then
         os.dialog("The official release publishes a SHA-256 digest, but this ONElua build does not expose a SHA-256 file helper. The HTTPS download and published package size will be checked; cryptographic verification is unavailable on this device.", "Package verification")
-        if app.expected_size and (not files.size or files.size(target) ~= app.expected_size) then
+        if app.expected_size and files.size and files.size(target) ~= app.expected_size then
             files.delete(target)
             __file = ""
             os.message("Package size verification failed. Installation was cancelled.")
@@ -91,7 +91,7 @@ function homebrew_apps_menu()
         return
     end
 
-    local scroll = newScroll(homebrew_apps, 8)
+    local scroll = newScroll(homebrew_apps, 6)
     local xscroll = 10
     local last_selected = scroll.sel
     local icon_cache = {}
