@@ -100,16 +100,12 @@ Never show the AutoPlugin2 option as available until the exact VPK has been insp
 
 ### Plugin Personalization hub
 
-The existing PS Vita **Customize** menu is the destination for all adjustable plugin settings, whether the plugin has a companion VPK, an optional companion, or no companion. Each entry must describe:
-
-- adjustable values and valid ranges/choices;
-- configuration file path and format;
-- whether AutoPlugin2 can edit the setting directly or must launch/open a companion;
-- whether a restart, plugin reload or reboot is required;
-- dependencies, conflicts and mutually exclusive variants;
-- safe defaults, backup/restore and reset-to-default behavior.
-
-Initial candidates for the hub: CPU Tweaks (INI), Wi-Fi Turbo (multiple module/config profiles), vita-memio (three-module configuration, mutually exclusive with Turbo Storage), VitaBright/LUT tools, VitaGrafix, Sharpscale, VitaCompanion and existing plugins that expose config files. Exact setting schemas must be read from upstream source/docs before creating controls. Do not invent option names or ranges.
+- The existing **Customize** menu is the sole entry point. Include only plugins whose settings can be edited in documented files (INI/TXT/JSON or a fully specified binary format).
+- Exclude plugins whose only controls are in dedicated PS Vita system Settings pages. Wi-Fi Turbo is explicitly out of scope for this file-based hub.
+- Companion VPKs become optional when AutoPlugin2 has a tested, equivalent editor for the same persistent values. Do not mark runtime companions optional merely because they are called companions.
+- Initial priority: psp2wpp waveparam text files; existing documented text settings; CPU Tweaks after full INI schema audit; EQVita after implementing its binary preset/boot-state format and checksums.
+- Every editor must validate, back up, preserve unknown values/comments where possible, write atomically, verify read-back and roll back on failure. Show apply/reboot semantics.
+- Full requirements and source-level findings: [PLUGIN_PERSONALIZATION_HUB.md](PLUGIN_PERSONALIZATION_HUB.md).
 
 ### Brewology VPK installer mappings
 
@@ -124,17 +120,7 @@ Initial candidates for the hub: CPU Tweaks (INI), Wi-Fi Turbo (multiple module/c
 - “Vita Connect Everywhere” is not an exact Brewology title found. The likely intended matches are **VitaCompanion** (developer helper with FTP port 1337 and command port 1338) or **FTP Everywhere** (background FTP server on port 1337). Keep both distinct; ask for confirmation before inventing a new project identity.
 
 
-## Personalization hub: functional requirements
+## Personalization hub: file-based scope
 
-The PS Vita `Customize` menu is the single entry point for every plugin with adjustable options, whether the plugin has a required companion VPK, optional companion VPK, or no companion. It must include both:
-- native-settings integrations (open/use the plugin's own Settings/Quick Menu page and clearly identify it);
-- AutoPlugin2-managed configuration editors for documented INI/TXT/JSON formats, with validation, safe defaults, backup, reset and rollback.
+The current Customize menu is reused. System Settings-only plugins are excluded; only documented file-backed configuration belongs here. Wi-Fi Turbo is not a hub entry because its controls live in the Vita Settings app. Optional companion VPKs are offered only after AutoPlugin2 can safely edit the same persistent values. EQVita is a priority candidate, but its .eqvp and boot.eqbs binary formats must be implemented with ABI, size and FNV-1a checksum validation before the VPK can become optional. psp2wpp is a priority text-editor candidate; preserve unknown directives and validate parameter-specific ranges. See [PLUGIN_PERSONALIZATION_HUB.md](PLUGIN_PERSONALIZATION_HUB.md).
 
-Initial settings schemas already researched:
-- Wi-Fi Turbo 0.7.2: Keep Wi-Fi on, HUD, auto-reconnect, mesh roaming, 40 MHz, power profile and developer mode. Native Settings page is authoritative.
-- CPU Tweaks 2.0.1: `cpu_tweaks.ini` is installed/preserved beside the kernel module; parse upstream INI schema before building controls.
-- vita-memio: three-module bundle and storage tuning; mutually exclusive with Turbo Storage. Expose settings only after reading its current config schema.
-- Vitacompanion: paired kernel/user modules, FTP 1337 and command 1338; do not assume user-adjustable settings until documented.
-- VitaBright/LUT, VitaGrafix and Sharpscale: include the existing config-file/companion metadata and add editors only for verified formats.
-
-The hub must not be a passive list pretending to edit settings. Every control must be wired to a real validated file write or a clearly identified native companion/settings page. Reboot/reload requirements must be shown per setting.
