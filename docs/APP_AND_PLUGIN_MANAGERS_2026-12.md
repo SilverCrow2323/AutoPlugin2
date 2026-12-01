@@ -212,3 +212,20 @@ The application registry must be a separate dataset from `plugins.lua`. Each app
 - Relationship to other catalogued apps/plugins (successor, alternative, companion, conflict, overlap).
 
 Never classify an app VPK as a taiHEN plugin. Never mark an app installable from AutoPlugin2 until the exact release asset has been fetched, package hash verified and install/uninstall behavior tested. In particular, do not add COCKPIT or CBS Manager's VPK as if they were `.skprx`/ `.suprx` files.
+
+
+## Newly confirmed VPK workflows and application entries
+
+### NestFolder 1.0.3
+Standalone LiveArea VPK (`nestfolder.vpk`, title ID `NESTF0001`); creates nested LiveArea folders. It is not a taiHEN plugin and has no AutoPlugin2 direct-plugin mode.
+
+### Caffeine for Vita 1.0.1
+Installer VPK (`CaffeineForVita.vpk`, title ID `CFNE00001`) installs `caffeine.suprx` and `caffeine.png` into `ur0:QuickMenuReborn/`. Requires QuickMenuReborn 2.5 in standalone mode; disable NoSleep to avoid overlapping sleep-prevention behavior. Future AutoPlugin2 entry must offer VPK-installer and direct-install choices only after the direct payload has been audited.
+
+### FTP for Vita 1.0.0
+Installer VPK (`FTPForVita.vpk`, title ID `FTPV00001`) installs `FTPForVita.suprx` and `ftp_for_vita.png` into `ur0:QuickMenuReborn/`. Requires QuickMenuReborn 2.5; conflicts with FTP Everywhere because both use TCP port 1337. Its installer supports removal. Future AutoPlugin2 direct mode must reproduce the installer's complete file and config behavior.
+
+### Vitacompanion 1.11 — current release check
+Brewology's current index reports 1.11 (paired `vitacompanion.suprx` + `vitacompanion_kernel.skprx`). Install/update both from the same release; kernel module under `*KERNEL`, user module under `*main`. Provides FTP on port 1337 and command listener on port 1338. This is a plugin distribution, not an installer VPK. Existing AutoPlugin2 bundled metadata/payload is v1.06, so do not mark it current until both v1.11 binaries are fetched, hash-verified and tested together.
+
+Sources: [NestFolder](https://store.brewology.com/vita/nestfolder/), [Caffeine for Vita](https://store.brewology.com/vita/caffeine-for-vita/), [FTP for Vita](https://store.brewology.com/vita/ftp-for-vita/), [Vitacompanion](https://store.brewology.com/vita/vitacompanion/).
