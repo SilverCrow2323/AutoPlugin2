@@ -31,7 +31,9 @@ end
 
 local function app_requires_plugin_cleanup(app)
     return app.plugin ~= nil or app.module ~= nil or app.installs_plugin ~= nil or app.plugin_path ~= nil or
-        app.animation_file ~= nil or app.type == "standalone_usb_streaming_app_with_plugin" or
+        app.animation_file ~= nil or app.vpk_installer == true or app.type == "plugin_installer" or
+        app.type == "vpk_plugin_installer" or app.type == "taihen_user_plugin" or
+        app.type == "equalizer_companion_app" or app.type == "standalone_usb_streaming_app_with_plugin" or
         app.type == "legacy_boot_manager" or app.type == "boot_animation_installer"
 end
 
