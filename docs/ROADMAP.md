@@ -85,3 +85,12 @@ Acceptance: interrupted operations leave the prior configuration recoverable; no
 - [x] Keep all records non-installable; no third-party binaries were imported.
 - [x] Add a deterministic validator and unit tests for provenance, status and component contracts.
 - [ ] Promote only after payload mirrors, checksums and hardware evidence are complete.
+
+
+## 2026-12-01 — game-specific plugin and cold-boot discovery
+
+- [x] Add a source-backed, non-installable Project DIVA F2nd 60 FPS record with exact regional title IDs, official GPL-3.0 release asset and SHA-256.
+- [x] Add a separate Project DIVA f rear-touch emulator record with regional title IDs and explicit license/checksum gaps.
+- [x] Record coldboot_reset as unverified: Brewology provides a digest, but the linked upstream GitHub source currently returns 404.
+- [x] Cross-check QuickMenuReborn, QuickLauncher, Quick Menu Plus and ftpeverywhere against the active Lua catalogue; avoid duplicate entries and keep Connect Everywhere unresolved until an exact source is supplied.
+- [ ] Promote no new payload until source/license, binary digest, config preview, localization and Vita/PSTV hardware gates are complete.
