@@ -397,6 +397,45 @@ function plugins_installation(obj)
 
 end
 
+-- Catalogue classification and installation destination helpers.
+local CATALOG_CATEGORIES = {
+ "System & Compatibility","Storage & Filesystem","Performance & CPU",
+ "Graphics & Display","Audio","Bluetooth & Controllers","Input & Accessibility",
+ "Network & Wi-Fi","USB & Streaming","LiveArea & Shell","Quick Menu & Overlays",
+ "Cheats & Game Mods","Screenshots & Monitoring","PSP & Adrenaline","Tools & Utilities"
+}
+local function catalogue_category(obj)
+ if obj.category then return obj.category end
+ local v=((obj.name or "").." "..(obj.path or "").." "..(obj.path2 or "")):lower()
+ if v:find("adrenaline") or v:find("pspemu") or v:find("psp") or v:find("vitacheat") then return "PSP & Adrenaline" end
+ if v:find("usb") or v:find("udcd") or v:find("vitastick") or v:find("stream") or v:find("capture") then return "USB & Streaming" end
+ if v:find("wifi") or v:find("wlan") or v:find("network") or v:find("itls") or v:find("tls") then return "Network & Wi-Fi" end
+ if v:find("ds3") or v:find("ds4") or v:find("controller") or v:find("viimote") or v:find("vitapad") then return "Bluetooth & Controllers" end
+ if v:find("quickmenu") or v:find("quick menu") or v:find("quick_power") or v:find("quick_volume") or v:find("overlay") or v:find("vsh.suprx") then return "Quick Menu & Overlays" end
+ if v:find("vitagrafix") or v:find("sharpscale") or v:find("resolution") or v:find("display") or v:find("colour") or v:find("color") or v:find("noled") then return "Graphics & Display" end
+ if v:find("cpu") or v:find("power") or v:find("lolita") or v:find("psvshell") or v:find("overclock") then return "Performance & CPU" end
+ if v:find("audio") or v:find("volume") or v:find("monaural") or v:find("avls") or v:find("sound") then return "Audio" end
+ if v:find("cheat") or v:find("patch") or v:find("repatch") or v:find("mod") then return "Cheats & Game Mods" end
+ if v:find("screenshot") or v:find("screenrec") or v:find("monitor") or v:find("debug") then return "Screenshots & Monitoring" end
+ if v:find("storage") or v:find("yamt") or v:find("storagemgr") or v:find("usbmc") or v:find("iostaging") or v:find("mount") then return "Storage & Filesystem" end
+ if v:find("livearea") or v:find("shell") or v:find("autoboot") or v:find("boot") then return "LiveArea & Shell" end
+ if v:find("input") or v:find("analog") or v:find("remap") or v:find("stick") or v:find("touch") then return "Input & Accessibility" end
+ if v:find("syscall") or v:find("henkaku") or v:find("nonpdrm") or v:find("drm") or v:find("enso") then return "System & Compatibility" end
+ return "Tools & Utilities"
+end
+local function catalogue_destination(obj)
+ local out={}
+ local function add(v) if v and v~="" then out[#out+1]=v end end
+ if obj.path=="adrenaline_kernel.skprx" then add("ux0:app/PSPEMUCFW/sce_module/adrenaline_kernel.skprx")
+ elseif obj.path and obj.path:find("udcd_uvc_",1,true) then add("ur0:tai/udcd_uvc_[oled|lcd]_off.skprx (model-selected)")
+ else add((path_tai or "ur0:tai/")..(obj.path or "")) end
+ if obj.path2 then add((path_tai or "ur0:tai/")..obj.path2) end
+ if obj.path3 then add((path_tai or "ur0:tai/")..obj.path3) end
+ if obj.config then add((obj.configpath or path_tai or "ur0:tai/")..obj.config) end
+ if obj.config2 then add((obj.configpath2 or path_tai or "ur0:tai/")..obj.config2) end
+ return table.concat(out," | ")
+end
+
 function autoplugin()
 
 	local tb_cop_all = {}
@@ -411,26 +450,31 @@ function autoplugin()
 		end
 	end
 
-	-- Search state
-	local __SEARCH_QUERY   = ""
+	-- Search and category filters. Legacy entries are explicit metadata only.
+	for i=1,#tb_cop_all do
+		tb_cop_all[i].catalogue_category = catalogue_category(tb_cop_all[i])
+		tb_cop_all[i].catalogue_destination = catalogue_destination(tb_cop_all[i])
+	end
+	local __SEARCH_QUERY = ""
+	local __CATEGORY_INDEX = 1
+	local __CATEGORY_FILTERS = {"All"}
+	for i=1,#CATALOG_CATEGORIES do __CATEGORY_FILTERS[#__CATEGORY_FILTERS+1] = CATALOG_CATEGORIES[i] end
+	__CATEGORY_FILTERS[#__CATEGORY_FILTERS+1] = "Legacy"
 	local __SHOWING_FILTERED = false
 	local __REBUILD_LIST = function()
 		local filtered = {}
-		if __SEARCH_QUERY == "" then
-			for k = 1, #tb_cop_all do filtered[#filtered+1] = tb_cop_all[k] end
-			__SHOWING_FILTERED = false
-		else
-			local q = string.lower(__SEARCH_QUERY)
-			for k = 1, #tb_cop_all do
-				if string.lower(tb_cop_all[k].name):find(q, 1, true) then
-					filtered[#filtered+1] = tb_cop_all[k]
-				end
-			end
-			__SHOWING_FILTERED = true
+		local q = string.lower(__SEARCH_QUERY)
+		local selected = __CATEGORY_FILTERS[__CATEGORY_INDEX]
+		for k=1,#tb_cop_all do
+			local p = tb_cop_all[k]
+			local legacy = p.status == "legacy" or p.legacy == true
+			local category_ok = selected == "All" or (selected == "Legacy" and legacy) or (not legacy and p.catalogue_category == selected)
+			local search_ok = q == "" or string.lower((p.name or "").." "..(p.path or "")):find(q,1,true) ~= nil
+			if category_ok and search_ok then filtered[#filtered+1] = p end
 		end
+		__SHOWING_FILTERED = __SEARCH_QUERY ~= "" or selected ~= "All"
 		return filtered
 	end
-
 	local tb_cop = __REBUILD_LIST()
 	local limit = 9
 	local scr = newScroll(tb_cop,limit)
@@ -446,11 +490,8 @@ function autoplugin()
 		if snow then stars.render() end
 		wave:blit(0.7,50)
 
-		if __SHOWING_FILTERED and __SEARCH_QUERY ~= "" then
-			screen.print(10,15,LANGUAGE["LIST_PLUGINS"].." "..#tb_cop.." [ "..__SEARCH_QUERY.." ]",1,color.white)
-		else
-			screen.print(10,15,LANGUAGE["LIST_PLUGINS"].." "..#tb_cop,1,color.white)
-		end
+		screen.print(10,15,LANGUAGE["LIST_PLUGINS"].." "..#tb_cop.."  < "..__CATEGORY_FILTERS[__CATEGORY_INDEX].." >",1,color.white)
+		if __SEARCH_QUERY ~= "" then screen.print(500,15,"["..__SEARCH_QUERY.."]",1,color.yellow,0x0,__ACENTER) end
 
 		--Partition
 		draw.fillrect(860,0,100,47, color.green:a(90))
@@ -522,12 +563,10 @@ function autoplugin()
 				end
 			end
 
-			if tb_cop[scr.sel].section then
-				screen.print(950, 435, tb_cop[scr.sel].section,1,color.yellow, 0x0,__ARIGHT)
-			end
-			if tb_cop[scr.sel].path then
-				screen.print(950, 457, tb_cop[scr.sel].path,1,color.yellow, 0x0,__ARIGHT)
-			end
+			if tb_cop[scr.sel].section then screen.print(950,435,"Load section: "..tb_cop[scr.sel].section,1,color.yellow,0x0,__ARIGHT) end
+			if tb_cop[scr.sel].catalogue_category then screen.print(950,457,"Category: "..tb_cop[scr.sel].catalogue_category,0.9,color.green,0x0,__ARIGHT) end
+			if tb_cop[scr.sel].catalogue_destination then screen.print(950,479,"Destination: "..tb_cop[scr.sel].catalogue_destination,0.78,color.yellow,0x0,__ARIGHT) end
+			if tb_cop[scr.sel].status == "legacy" or tb_cop[scr.sel].legacy == true then screen.print(950,500,"LEGACY - "..tostring(tb_cop[scr.sel].legacy_warning or "Obsolete; compatibility is not guaranteed."),0.78,color.orange,0x0,__ARIGHT) end
 			if tb_cop[scr.sel].section2 then
 				local sections2 = tb_cop[scr.sel].section2
 				if tb_cop[scr.sel].section3 then
@@ -545,7 +584,7 @@ function autoplugin()
 
 		-- Search hint
 		screen.print(480, 460, LANGUAGE["SEARCH_PLUGIN_LABEL"], 1.0, color.white, color.blue, __ACENTER)
-		screen.print(480, 484, LANGUAGE["SEARCH_PLUGIN_HINT"], 1.0, color.yellow, color.blue, __ACENTER)
+		screen.print(480, 484, "L: Search   R: Clear search   LEFT/RIGHT: Categories", 1.0, color.yellow, color.blue, __ACENTER)
 
 		if buttonskey then buttonskey:blitsprite(10,495,scancel) end
 		screen.print(45,498,LANGUAGE["STRING_BACK"],1,color.white,color.black, __ALEFT)
@@ -588,6 +627,16 @@ function autoplugin()
 			tb_cop = __REBUILD_LIST()
 			scr = newScroll(tb_cop, limit)
 			scr.ini, scr.sel = 1, 1
+			if #tb_cop < limit then scr.lim = #tb_cop end
+			xscr1 = 10
+		end
+		if buttons.released.left or buttons.released.right then
+			if buttons.released.right then __CATEGORY_INDEX += 1 else __CATEGORY_INDEX -= 1 end
+			if __CATEGORY_INDEX > #__CATEGORY_FILTERS then __CATEGORY_INDEX = 1 end
+			if __CATEGORY_INDEX < 1 then __CATEGORY_INDEX = #__CATEGORY_FILTERS end
+			tb_cop = __REBUILD_LIST()
+			scr = newScroll(tb_cop,limit)
+			scr.ini,scr.sel = 1,1
 			if #tb_cop < limit then scr.lim = #tb_cop end
 			xscr1 = 10
 		end

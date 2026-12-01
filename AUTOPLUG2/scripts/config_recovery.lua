@@ -45,14 +45,21 @@ function time_machine.validate(data)
 end
 function time_machine.snapshot(label,content)
  time_machine.init(); content=content or tm_read(TM_CONFIG)
- local ok,reason=time_machine.validate(content); if not ok then return false,reason end
+ if type(content)~="string" or content=="" then return false,"No config content to snapshot." end
  local base=os.date("%Y%m%d_%H%M%S").."_"..tm_safe_name(label or "before_change")
  local name,n=base..".txt",1
  while files.exists(TM_SNAPSHOTS..name) do name=base.."_"..n..".txt"; n=n+1 end
  if not tm_write(TM_SNAPSHOTS..name,content) or tm_read(TM_SNAPSHOTS..name)~=content then
   files.delete(TM_SNAPSHOTS..name); return false,"Snapshot write verification failed."
  end
- tm_append(TM_SNAPSHOT_INDEX,name); return true,name
+ local index=tm_index(TM_SNAPSHOT_INDEX)
+ index[#index+1]=name
+ while #index>50 do
+  local expired=table.remove(index,1)
+  files.delete(TM_SNAPSHOTS..expired)
+ end
+ tm_write(TM_SNAPSHOT_INDEX,table.concat(index,"\\n").."\\n")
+ return true,name
 end
 function time_machine.save_profile(name)
  time_machine.init(); local content=tm_read(TM_CONFIG)

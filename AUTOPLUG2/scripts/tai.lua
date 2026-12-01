@@ -92,7 +92,8 @@ function tai.load(path, mix_path)
 		--print("Error loading taiCfg from %s, use default\n", tai.path)
 	end
 	local other_txt = mix_path or tai.mix_path
-	local ismix = false;
+	local ismix = false
+	local merged_sources = {}
 	for i=1, #other_txt do
 		if files.exists(other_txt[i]) and not files.info(other_txt[i]).directory then -- checar en otras particiones como uma0, imc0?
 			local ux_raw = {}
@@ -102,14 +103,13 @@ function tai.load(path, mix_path)
 			end
 			tai.parse(ux_raw, true)
 			tai.debug()
-			merged_sources = merged_sources or {}
 			merged_sources[#merged_sources+1] = other_txt[i]
 			ismix = true
 		end
 	end
 	if ismix then
 		if tai.sync() then
-			for i=1,#(merged_sources or {}) do files.delete(merged_sources[i]) end
+			for i=1,#merged_sources do files.delete(merged_sources[i]) end
 		end
 	end
 end
