@@ -58,13 +58,6 @@ end
 
 function menu_ps()
 
-	local has_storagemgr = tai.find("KERNEL", "storagemgr.skprx") ~= nil
-	local has_yamt = tai.find("KERNEL", "ur0:tai/yamt.skprx") ~= nil or tai.find("KERNEL", "yamt.skprx") ~= nil or files.exists("ur0:tai/yamt.skprx") or files.exists("ur0:tai/yamt_helper.skprx") or files.exists("ur0:tai/yamt.suprx") or files.exists("ur0:tai/yamt.cfg")
-	if has_storagemgr or has_yamt then
-		LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA"] = "HENkaku Control Center"
-	LANGUAGE["MENU_PSVITA_INSTALL_SD2VITA_DESC"] = "System identity, firmware, HENkaku and Ensō status, SD2Vita drivers, storage mounts and installer tools."
-	end
-
 	local menu = {
 		{ text = LANGUAGE["MENU_PSVITA_INSTALL_PLUGINS"],	desc = LANGUAGE["MENU_PSVITA_INSTALL_PLUGINS_DESC"],	funct = installp_callback },
 		{ text = LANGUAGE["MENU_PSVITA_UNINSTALL_PLUGINS"],	desc = LANGUAGE["MENU_PSVITA_UNINSTALL_PLUGINS_DESC"],	funct = uinstallp_callback },
