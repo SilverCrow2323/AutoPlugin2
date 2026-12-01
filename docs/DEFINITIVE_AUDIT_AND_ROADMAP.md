@@ -122,3 +122,19 @@ Initial candidates for the hub: CPU Tweaks (INI), Wi-Fi Turbo (multiple module/c
 
 - User's “DME” is understood as **DMR** by GrapheneCt (`DMR.skprx`).
 - “Vita Connect Everywhere” is not an exact Brewology title found. The likely intended matches are **VitaCompanion** (developer helper with FTP port 1337 and command port 1338) or **FTP Everywhere** (background FTP server on port 1337). Keep both distinct; ask for confirmation before inventing a new project identity.
+
+
+## Personalization hub: functional requirements
+
+The PS Vita `Customize` menu is the single entry point for every plugin with adjustable options, whether the plugin has a required companion VPK, optional companion VPK, or no companion. It must include both:
+- native-settings integrations (open/use the plugin's own Settings/Quick Menu page and clearly identify it);
+- AutoPlugin2-managed configuration editors for documented INI/TXT/JSON formats, with validation, safe defaults, backup, reset and rollback.
+
+Initial settings schemas already researched:
+- Wi-Fi Turbo 0.7.2: Keep Wi-Fi on, HUD, auto-reconnect, mesh roaming, 40 MHz, power profile and developer mode. Native Settings page is authoritative.
+- CPU Tweaks 2.0.1: `cpu_tweaks.ini` is installed/preserved beside the kernel module; parse upstream INI schema before building controls.
+- vita-memio: three-module bundle and storage tuning; mutually exclusive with Turbo Storage. Expose settings only after reading its current config schema.
+- Vitacompanion: paired kernel/user modules, FTP 1337 and command 1338; do not assume user-adjustable settings until documented.
+- VitaBright/LUT, VitaGrafix and Sharpscale: include the existing config-file/companion metadata and add editors only for verified formats.
+
+The hub must not be a passive list pretending to edit settings. Every control must be wired to a real validated file write or a clearly identified native companion/settings page. Reboot/reload requirements must be shown per setting.
