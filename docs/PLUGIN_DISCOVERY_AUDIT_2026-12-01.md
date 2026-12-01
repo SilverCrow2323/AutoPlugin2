@@ -150,3 +150,23 @@ Not included in this milestone:
 - VitaCam Wi-Fi stream is upstream work-in-progress; USB UVC is the mature path.
 - UnityTweaks is scoped to the Alisa profile; generic per-title profile selection is a separate feature.
 - No PS Vita hardware test has been performed for these new entries.
+
+
+## Quick Menu family review — 2026-12-01
+
+The Quick Menu entries were checked against the upstream installation instructions:
+
+- **QuickMenuReborn 2.5** is the shared Quick Menu widget framework. Its core plugin is loaded from `ur0:tai/QuickMenuReborn.suprx`; the framework resource `qmr_plugin.rco` belongs in `ur0:QuickMenuReborn/`.
+- **QuickLauncher 1.3** was already present in the catalogue and installer. It adds app-launch buttons to Quick Menu and reads app title IDs from `ux0:data/quicklauncher.txt`, separated by semicolons. It requires QuickMenuReborn; the catalogue description now states this explicitly and the row is explicitly classified as `Quick Menu & Overlays`.
+- **vitaQmBluetooth 1.0.0** was already present. It adds a Bluetooth Devices section to Quick Menu for reconnecting paired devices without opening Settings. It requires four components: QuickMenuReborn core, its `qmr_plugin.rco` resource, the `vitaQmBluetooth.suprx` widget and the `vitaQmBluetooth.skprx` kernel module. The existing row is now explicitly classified and its description clarifies the function and dependency.
+- These are distinct widgets sharing one framework; they are not alternate Quick Menu replacements. Do not install multiple copies of the QuickMenuReborn core.
+
+### Coldboot — verified behavior, installation still pending
+
+Brewology lists **coldboot v1.0.0** (20 Nov 2026), a kernel plugin that performs one automatic cold reset after a genuine power-on, intended for devices that are unstable immediately after a full shutdown. It skips standby/resume and manual reboot, has a one-boot bypass (hold SELECT or R), a Safe Mode/update/BSOD guard and a log at `ur0:tai/coldboot_reset.log`. Published SHA-256: `3261074a2aabbffdb4e7ddf7b55e6f0f56796163967ecc62cceee42ee5a57b38`.
+
+**Not yet enabled as a one-click install entry:** the upstream GitHub repository/release endpoint currently returns 404, and the Brewology mirror download is not retrievable by the integration environment. The listing reports only a rounded 6 KB size, not an exact byte count. We therefore cannot populate a verified remote asset and exact size for the staged-download installer without guessing. Keep it as a reviewed candidate until a working upstream/mirror asset can be fetched and checked.
+
+### Naming clarification
+
+No separately verifiable PS Vita plugin titled **Connect Everywhere** was found in the reviewed sources. The Quick Menu Bluetooth reconnection feature matching the described behavior is **vitaQmBluetooth**; it is already in the catalogue. QuickLauncher is also already integrated, not missing.
