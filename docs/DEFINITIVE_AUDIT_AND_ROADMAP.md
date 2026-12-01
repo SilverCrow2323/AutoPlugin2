@@ -85,3 +85,40 @@ The VPK builder passed a shell syntax check and a packaging smoke test with a st
 - Added `docs/VERIFIED_APP_ASSETS.md` with release URLs, artifact names, hashes, and the explicit no-install safety boundary.
 - Added `.gitignore` coverage for downloaded binary assets and a GitHub Actions workflow for Bash syntax, allowlist output and unknown-ID rejection.
 - No binaries have been downloaded into this repository by the automation session; CI execution and real upstream download/hash verification remain pending.
+
+
+## User-approved integration policy — VPK installers and customization
+
+### Dual installation mode
+
+For every plugin distributed with an installer VPK, expose two choices only when both paths have been independently audited:
+
+1. **Install VPK Installer** — install the upstream application as supplied.
+2. **Install with AutoPlugin2** — reproduce the installer's actual file copies, taiHEN/QuickMenuReborn registrations, dependencies, configuration and removal behavior without installing the installer bubble.
+
+Never show the AutoPlugin2 option as available until the exact VPK has been inspected and its complete payload and install/uninstall behavior are known. Store mode availability per entry with explicit status; do not infer direct installability from a VPK filename.
+
+### Plugin Personalization hub
+
+The existing PS Vita **Customize** menu is the destination for all adjustable plugin settings, whether the plugin has a companion VPK, an optional companion, or no companion. Each entry must describe:
+
+- adjustable values and valid ranges/choices;
+- configuration file path and format;
+- whether AutoPlugin2 can edit the setting directly or must launch/open a companion;
+- whether a restart, plugin reload or reboot is required;
+- dependencies, conflicts and mutually exclusive variants;
+- safe defaults, backup/restore and reset-to-default behavior.
+
+Initial candidates for the hub: CPU Tweaks (INI), Wi-Fi Turbo (multiple module/config profiles), vita-memio (three-module configuration, mutually exclusive with Turbo Storage), VitaBright/LUT tools, VitaGrafix, Sharpscale, VitaCompanion and existing plugins that expose config files. Exact setting schemas must be read from upstream source/docs before creating controls. Do not invent option names or ranges.
+
+### Brewology VPK installer mappings
+
+- Caffeine for Vita 1.0.1: VPK `CaffeineForVita.vpk`, title ID `CFNE00001`; payload `caffeine.suprx` and `caffeine.png` under `ur0:QuickMenuReborn/`; QuickMenuReborn 2.5 required in standalone mode; NoSleep overlap. Direct mode remains pending payload audit.
+- FTP for Vita 1.0.0: VPK `FTPForVita.vpk`, title ID `FTPV00001`; payload `FTPForVita.suprx` and `ftp_for_vita.png` under `ur0:QuickMenuReborn/`; QuickMenuReborn 2.5 required; conflicts with FTP Everywhere on TCP port 1337. Direct mode remains pending payload audit.
+- NestFolder 1.0.3: standalone LiveArea VPK, not a taiHEN plugin and not a dual-mode plugin installer.
+- Vitacompanion: current Brewology index reports v1.11, with paired `vitacompanion_kernel.skprx` and `vitacompanion.suprx`; install both from the same release, under `*KERNEL` and `*main` respectively. The current AutoPlugin2 row is behind at v1.06 and needs a paired payload update audit.
+
+### Names and identification
+
+- User's “DME” is understood as **DMR** by GrapheneCt (`DMR.skprx`).
+- “Vita Connect Everywhere” is not an exact Brewology title found. The likely intended matches are **VitaCompanion** (developer helper with FTP port 1337 and command port 1338) or **FTP Everywhere** (background FTP server on port 1337). Keep both distinct; ask for confirmation before inventing a new project identity.
