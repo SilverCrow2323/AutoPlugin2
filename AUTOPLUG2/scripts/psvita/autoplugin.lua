@@ -17,9 +17,6 @@ if (month == 12 and (day >= 20 and day <= 25)) then snow = true end
 screenshots = "ux0:data/AUTOPLUGIN2/screenshots/"
 files.mkdir(screenshots)
 
-function plugins_installation(obj)
-	if not catalogue_preflight(obj) then return end
-
 -- Exact duplicate and mutually-exclusive family guard.
 local PLUGIN_EXCLUSIVE_GROUPS = {
  {"nonpdrm.skprx","nonpdrm_un.skprx"},
@@ -64,6 +61,11 @@ local function catalogue_preflight(obj)
  end
  return true
 end
+
+
+function plugins_installation(obj)
+	if not catalogue_preflight(obj) then return end
+
 
 
 	if obj.path:find(string.lower("udcd_uvc"),1,true) and hw.model() == "PlayStation TV" then os.message(LANGUAGE["INSTALLP_WARNING_UDCD"])
