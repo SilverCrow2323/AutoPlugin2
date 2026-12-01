@@ -431,6 +431,7 @@ homebrew_apps = {
         required_firmware = "3.60/3.65/3.67/3.68",
         conflicts = {"psvsd_am.skprx"},
         requires_unsafe_homebrew = true,
+        hardware_family = "PCH-1000",
         hardware = "PS Vita 1000 (PCH-1000) with compatible PSVSD accessory-port storage hardware; Wi-Fi accessory-port setup",
         description = "Settings-based storage driver for RefurbedTech PSVSD hardware in the Vita 1000 accessory port. Adds Settings > Devices > PSVSD Accessory Port and can mount the card as ux0:, uma0:, grw0: or imc0:. NOT an SD2Vita driver and not a replacement for YAMT. For a system already using YAMT/SD2Vita, keep PSVSD on an auxiliary mount such as uma0:; do not switch the primary ux0: without preparing/migrating storage. Disable and remove the old PSVSD/AM psvsd_am.skprx driver before installing. Requires Enable Unsafe Homebrew and active ur0:tai/config.txt."
     },
