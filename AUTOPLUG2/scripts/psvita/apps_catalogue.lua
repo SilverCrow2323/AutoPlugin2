@@ -19,7 +19,7 @@ function homebrew_apps_menu()
         wave:blit(0.7,50)
 
         draw.fillrect(0,0,960,55,color.shine:a(15))
-        screen.print(480,20,"HOME BREW APPS & MANAGERS",1.0,color.white,color.blue,__ACENTER)
+        screen.print(480,20,"HOMEBREW APPS & MANAGERS",1.0,color.white,color.blue,__ACENTER)
 
         local y = 105
         for i=scroll.ini,scroll.lim do
@@ -32,7 +32,7 @@ function homebrew_apps_menu()
             local state = app.status or "discovery_only"
             local state_color = color.yellow
             if state == "legacy" then state_color = color.orange end
-            if state == "verified" then state_color = color.green end
+            if state == "verified" then state_color = color.yellow end
             screen.print(930,y,string.upper(state),0.66,state_color,color.blue,__ARIGHT)
             y += 42
         end
