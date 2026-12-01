@@ -38,7 +38,7 @@ The source credits TheHeroeGAC, Gdljjrod, DevDavisNunez and other collaborators 
 - Do not log credentials, private tokens or sensitive device identifiers.
 
 ## Current verified state
-The default branch contains Lua Vita and PSP catalogues, application resources, language files and a version marker. The active Vita catalogue includes entries with multiple files and shared payloads; a missing file in the local resource directory may be supplied by an online installer path and must be reported separately from a broken catalogue reference. There is no existing automated catalogue audit workflow at the repository root.
+The default branch contains Lua Vita and PSP catalogues, application resources, language files and a version marker. The active Vita catalogue includes entries with multiple files and shared payloads; a missing file in the local resource directory may be supplied by an online installer path and must be reported separately from a broken catalogue reference. The maintenance branch now adds a comment-aware Python catalogue audit, regression tests and a GitHub Actions workflow. The audit reports missing local payloads and shared-payload variants as warnings rather than assuming every active record maps to a bundled binary.
 
 ## Release direction
 The next maintenance release should be gated by reproducible catalogue checks, reviewed source and compatibility metadata, and a successful Vita/PSTV installation test. No version number is assigned by this project note.
