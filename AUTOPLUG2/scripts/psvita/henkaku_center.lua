@@ -48,8 +48,9 @@ local function hcc_mount_map(driver)
         for line in data:gmatch("[^\r\n]+") do
             local device,mount = line:match("^%s*([%w]+)%s*=%s*([%w]+)%s*$")
             if device and mount then
-                if mount == "ux0" then map.ux0 = device
-                elseif mount == "uma0" then map.uma0 = device end
+                local friendly = ({ GCD="SD2Vita", MCD="Sony Memory Card", INT="Internal Storage", UMA="USB / PSVSD" })[device] or device
+                if mount == "ux0" then map.ux0 = friendly
+                elseif mount == "uma0" then map.uma0 = friendly end
             end
         end
     elseif driver.yamt then
@@ -103,22 +104,37 @@ local function hcc_install_storagemgr()
     end
 
     files.mkdir("ur0:tai/")
-    if files.exists("ur0:tai/storagemgr.skprx") then
-        files.copy("ur0:tai/storagemgr.skprx","ur0:tai/storagemgr.skprx.autoplugin2.bak")
-    end
-    if files.exists("ur0:tai/storage_config.txt") then
+    local had_plugin = files.exists("ur0:tai/storagemgr.skprx")
+    local had_config = files.exists("ur0:tai/storage_config.txt")
+    if had_plugin then files.copy("ur0:tai/storagemgr.skprx","ur0:tai/storagemgr.skprx.autoplugin2.bak") end
+    if had_config then
         files.copy("ur0:tai/storage_config.txt","ur0:tai/storage_config.txt.autoplugin2.bak")
     elseif files.exists(path_plugins.."storage_config.txt") then
-        files.copy(path_plugins.."storage_config.txt","ur0:tai/storage_config.txt")
+        if not files.copy(path_plugins.."storage_config.txt","ur0:tai/storage_config.txt") then
+            os.message("Could not create storage_config.txt. No plugin files were changed.")
+            return
+        end
+    else
+        os.message("The bundled StorageMgr sample configuration is missing. Installation cancelled.")
+        return
     end
     if not files.copy(download,"ur0:tai/storagemgr.skprx") then
+        if not had_config then files.delete("ur0:tai/storage_config.txt") end
         os.message("Could not copy StorageMgr into ur0:tai. Existing configuration was left untouched.")
         return
     end
     tai.put("KERNEL","ur0:tai/storagemgr.skprx",1)
     if not tai.sync() then
+        tai.del("KERNEL","ur0:tai/storagemgr.skprx")
         files.delete("ur0:tai/storagemgr.skprx")
-        files.copy("ur0:tai/storagemgr.skprx.autoplugin2.bak","ur0:tai/storagemgr.skprx")
+        if had_plugin and files.exists("ur0:tai/storagemgr.skprx.autoplugin2.bak") then
+            files.copy("ur0:tai/storagemgr.skprx.autoplugin2.bak","ur0:tai/storagemgr.skprx")
+        end
+        if had_config and files.exists("ur0:tai/storage_config.txt.autoplugin2.bak") then
+            files.copy("ur0:tai/storage_config.txt.autoplugin2.bak","ur0:tai/storage_config.txt")
+        elseif not had_config then
+            files.delete("ur0:tai/storage_config.txt")
+        end
         os.message("Could not save taiHEN config.txt. StorageMgr installation was rolled back.")
         return
     end
@@ -136,9 +152,11 @@ local function hcc_action(action)
     local enso = hcc_enso_state()
     if action == 1 then
         if firmware:find("3.60",1,true) then
-            os.dialog("On the Vita browser, visit:\nhttps://henkaku.xyz\n\nThis online exploit is intended for firmware 3.60. After activation, open HENkaku Settings and enable Unsafe Homebrew if required.", "HENkaku Online Unlock")
+            os.uri("https://henkaku.xyz/")
+        elseif firmware:find("3.65",1,true) or firmware:find("3.68",1,true) or firmware:find("3.74",1,true) then
+            os.uri("https://vita.hacks.guide/installing-h-encore.html")
         else
-            os.dialog("henkaku.xyz is the original 3.60 exploit path and is not the correct unlock method for firmware "..firmware..". For 3.65, use a compatible h-encore / HENlo route or VitaDeploy. Read the current Vita Hacks Guide before changing the exploit setup.", "Firmware-specific Unlock")
+            os.uri("https://vita.hacks.guide/")
         end
     elseif action == 2 then
         if firmware:find("3.60",1,true) then
