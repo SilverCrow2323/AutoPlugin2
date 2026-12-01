@@ -119,21 +119,48 @@ homebrew_apps = {
         description = "All-in-one PS Vita toolbox VPK listed by PSX-Place."
     },
     {
-        name = "HomebrewUpdate",
-        version = "1.4",
-        type = "homebrew_update_plugin",
-        source = "https://www.psx-place.com/resources/?prefix_id=6",
+        name = "HomeBrewUpdate (BMK Studio)",
+        author = "BenMitnicK / BMK-Studio",
+        version = "1.6",
+        type = "taihen_user_plugin",
+        module = "HomebrewUpdate.suprx",
+        module_path = "ur0:tai/HomebrewUpdate.suprx",
+        section = "main",
+        release_asset = "https://github.com/BMK-Studio/HomeBrewUpdate/releases/download/1.6/HomebrewUpdate.suprx",
+        sha256 = "dd28b10904799be27c7cbe834d0f538a33a8d99440b9dfe82710e382424845c1",
+        settings_file = "ux0:data/HomebrewUpdater/setting.ini",
+        requires_compatible_app_manifest = "sce_sys/homebrew_update.ini",
+        source = "https://github.com/BMK-Studio/HomeBrewUpdate",
         status = "discovery_only",
-        description = "taiHEN user plugin adding update support to compatible homebrew applications; exact module path and compatibility list still require source audit."
+        description = "User plugin providing LiveArea update checks, Vita download-manager transfers, VPK integrity/app/version verification and installation for homebrew whose developers ship the required homebrew_update.ini manifest."
+    },
+    {
+        name = "VitaHomebrewUpdate (zm2283145)",
+        author = "zm2283145",
+        version = "1.0.1",
+        type = "taihen_user_plugin",
+        module = "vita-homebrew-update.suprx",
+        module_path = "ur0:tai/vita-homebrew-update.suprx",
+        section_options = {"main", "ALL", "title_id"},
+        release = "https://store.brewology.com/vita/vitahomebrewupdate/",
+        source = "https://store.brewology.com/vita/vitahomebrewupdate/",
+        status = "discovery_only",
+        description = "Separate homebrew update-notification plugin. Do not merge its identity or release history with BMK-Studio HomeBrewUpdate."
     },
     {
         name = "VitaUSBStream",
-        version = "1.10",
-        type = "usb_streaming_plugin",
-        source = "https://www.psx-place.com/resources/?prefix_id=6",
+        author = "BenMitnicK / BMK-Studio",
+        version = "1.4",
+        type = "standalone_usb_streaming_app_with_plugin",
+        title_id = "VUSC00001",
+        vpk = "VUSC00001-01.40-VitaUSBStream.vpk",
+        sha256 = "a4c95719e98e5cd9bb5cef8190c30d5c5c077dc2d7ee4567cc74c0ddd67c99c0",
+        release = "https://github.com/BMK-Studio/VitaUSBStream/releases/tag/1.4",
+        source = "https://github.com/BMK-Studio/VitaUSBStream",
+        replaces = {"udcd_uvc.skprx", "legacy UDCD-UVC audio bridge"},
         status = "discovery_only",
-        conflicts_to_review = {"vitastream", "UDCD UVC"},
-        description = "USB audio/video streaming plugin. Must be compared with vitastream and UDCD UVC for overlapping hooks and mutual exclusion before installation is offered."
+        experimental = true,
+        description = "All-in-one VPK for USB UVC video and UAC audio streaming, with camera/microphone modes and automatic installation/update of its kernel plugin. Beta; remove old UDCD-UVC/audio-bridge config lines before installing. Passive startup improves coexistence, but never load a legacy replacement alongside it."
     },
     {
         name = "OpenNow Vita",
