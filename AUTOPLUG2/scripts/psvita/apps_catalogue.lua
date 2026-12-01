@@ -81,6 +81,13 @@ local function app_install(app, reinstall)
         os.dialog("YAMT requires an active Ensō installation. No Ensō boot configuration was detected. Do not install YAMT on this system until Ensō is installed and verified.",app.name)
         return
     end
+    for i=1,#(app.conflicts or {}) do
+        local conflict = tostring(app.conflicts[i])
+        if tai.find("KERNEL",conflict) or tai.find("ALL",conflict) or tai.find("NPXS10015",conflict) then
+            os.dialog("Installation blocked: "..conflict.." is already active. Disable and remove the conflicting storage driver using its own documented procedure, reboot, then try again.",app.name)
+            return
+        end
+    end
     if app.requires_plugin and not (tai.find("KERNEL",app.requires_plugin) or tai.find("ALL",app.requires_plugin)) then
         os.dialog("Install the required plugin first: "..app.requires_plugin,app.name)
         return
