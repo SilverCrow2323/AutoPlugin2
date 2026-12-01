@@ -7,7 +7,7 @@ The former SD2Vita driver entry is now the **HENkaku Control Center**. It is the
 - **System Identity**: runtime target family, reported firmware version, Sysident plugin presence and a note when model/serial data is not exposed by the ONElua API. Serial numbers and Console IDs are not copied into AutoPlugin2.
 - **HENkaku & Ensō Status**: firmware installed, active HENkaku/taiHEN session, Ensō boot configuration and the resulting environment label.
 - **Storage & Mount Overview**: detected storage driver, current ux0:/uma0: source assignments when StorageMgr is active, and mounted-state checks for ux0:, uma0: and imc0:.
-- **Control Center Actions**: firmware-appropriate exploit guide, offline installer, Ensō installer, YAMT installer, StorageMgr installer, mount configuration and the full app catalogue.
+- **Control Center Actions**: firmware-appropriate exploit guide, offline installer, Ensō installer, YAMT installer, StorageMgr installer, VitaDeploy one-touch installation, mount configuration and the full app catalogue.
 
 ## Detection rules and limits
 
@@ -61,3 +61,5 @@ The dashboard and registry have been committed to `feature/definitive-plugin-hub
 
 
 The dashboard now has a dedicated mount-point-first editor for StorageMgr. It writes the existing `storage_config.txt` format with a temporary file, readback verification, backup and recovery snapshot before asking for a reboot.
+
+The Control Center also exposes a one-touch VitaDeploy installation action through the verified application registry entry.
