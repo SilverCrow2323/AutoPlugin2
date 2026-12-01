@@ -1,0 +1,280 @@
+-- HENkaku Control Center
+-- Unified firmware, exploit, Ensō and storage dashboard.
+-- Read-only system detection is deliberately conservative: no undocumented
+-- ONElua APIs are assumed for model, serial, exploit payload or unsafe mode.
+
+local function hcc_driver_state()
+    local storage = tai.find("KERNEL","storagemgr.skprx") ~= nil or files.exists("ur0:tai/storagemgr.skprx")
+    local yamt = tai.find("KERNEL","yamt.skprx") ~= nil or tai.find("KERNEL","ur0:tai/yamt.skprx") ~= nil or
+        tai.find("KERNEL","yamt_helper.skprx") ~= nil or tai.find("KERNEL","ur0:tai/yamt_helper.skprx") ~= nil or
+        tai.find("NPXS10015","yamt.suprx") ~= nil or files.exists("ur0:tai/yamt.skprx") or
+        files.exists("ur0:tai/yamt_helper.skprx") or files.exists("ur0:tai/yamt.suprx") or files.exists("ur0:tai/yamt.cfg")
+    local gamesd = tai.find("KERNEL","gamesd.skprx") ~= nil or files.exists("ur0:tai/gamesd.skprx")
+    local usbmc = tai.find("KERNEL","usbmc.skprx") ~= nil or files.exists("ur0:tai/usbmc.skprx")
+    local sdgamesd = tai.find("KERNEL","sdgamesd.skprx") ~= nil or files.exists("ur0:tai/sdgamesd.skprx")
+    local count = 0
+    if storage then count += 1 end
+    if yamt then count += 1 end
+    if gamesd then count += 1 end
+    if usbmc then count += 1 end
+    if sdgamesd then count += 1 end
+    return { storage=storage, yamt=yamt, gamesd=gamesd, usbmc=usbmc, sdgamesd=sdgamesd, conflict=count>1, count=count }
+end
+
+local function hcc_enso_state()
+    local ur0 = files.exists("ur0:tai/boot_config.txt")
+    local vs0 = files.exists("vs0:tai/boot_config.txt")
+    return ur0 or vs0, ur0, vs0
+end
+
+local function hcc_firmware()
+    return tostring(os.swversion() or "Unknown")
+end
+
+local function hcc_checkbox(x,y,label,checked,detail)
+    draw.rect(x,y+2,15,15,color.white:a(190))
+    if checked then
+        draw.fillrect(x+3,y+5,9,9,color.green)
+        screen.print(x+7,y+3,"X",0.48,color.white,0x0,__ACENTER)
+    end
+    screen.print(x+23,y,label,0.68,color.white,0x0,__ALEFT)
+    if detail then screen.print(x+430,y,detail,0.62,checked and color.green or color.yellow,0x0,__ARIGHT) end
+end
+
+local function hcc_mount_map(driver)
+    local map = { ux0="Not assigned", uma0="Not assigned" }
+    if driver.storage and files.exists("ur0:tai/storage_config.txt") then
+        local data = files.read("ur0:tai/storage_config.txt") or ""
+        for line in data:gmatch("[^\r\n]+") do
+            local device,mount = line:match("^%s*([%w]+)%s*=%s*([%w]+)%s*$")
+            if device and mount then
+                if mount == "ux0" then map.ux0 = device
+                elseif mount == "uma0" then map.uma0 = device end
+            end
+        end
+    elseif driver.yamt then
+        map.ux0, map.uma0 = "Managed by YAMT", "Managed by YAMT"
+    end
+    return map
+end
+
+local function hcc_partition_line(partition, description, assignment, y)
+    local present = files.exists(partition..":")
+    local info = present and os.devinfo(partition..":") or nil
+    local state = info and "MOUNTED" or "NOT MOUNTED"
+    local status_color = info and color.green or color.yellow
+    screen.print(38,y,partition..":",0.68,color.white,0x0,__ALEFT)
+    screen.print(180,y,description,0.62,color.white,0x0,__ALEFT)
+    screen.print(560,y,tostring(assignment or "—"),0.62,color.white,0x0,__ALEFT)
+    screen.print(925,y,state,0.62,status_color,0x0,__ARIGHT)
+end
+
+local function hcc_install_storagemgr()
+    local driver = hcc_driver_state()
+    if driver.conflict or driver.yamt or driver.gamesd or driver.usbmc or driver.sdgamesd then
+        os.dialog("Another storage driver is installed or registered. AutoPlugin2 will not install StorageMgr over YAMT, gamesd, usbmc or another SD2Vita driver. Remove the existing driver with its own supported uninstaller, reboot, then return here.", "Storage Driver Safety Check")
+        return
+    end
+    if driver.storage then
+        os.dialog("StorageMgr is already detected. Use Mount Configuration to edit its existing storage_config.txt file.", "StorageMgr")
+        return
+    end
+    if not os.message("Install StorageMgr v3.2?\n\nThis downloads the official kernel module, backs up any existing target files, adds the KERNEL entry and requires a reboot. It does not format the microSD card.",1) then return end
+
+    local folder = "ux0:data/AUTOPLUGIN2/downloads/"
+    files.mkdir("ux0:data/AUTOPLUGIN2/")
+    files.mkdir("ux0:data/AUTOPLUGIN2/downloads/")
+    local download = folder.."storagemgr.skprx"
+    __file = "StorageMgr v3.2"
+    local old_callback = onNetGetFile
+    onNetGetFile = nil
+    local response = http.download("https://github.com/TeamFAPS/PSVita-StorageMgr/releases/download/v3.2/storagemgr.skprx",download)
+    onNetGetFile = old_callback
+    __file = ""
+    if not (response and response.headers and response.headers.status_code == 200 and files.exists(download)) then
+        files.delete(download)
+        os.message("StorageMgr download failed. No system files were changed.")
+        return
+    end
+    if files.size and files.size(download) ~= 17285 then
+        files.delete(download)
+        os.message("StorageMgr package size did not match the official v3.2 asset. Installation cancelled.")
+        return
+    end
+
+    files.mkdir("ur0:tai/")
+    if files.exists("ur0:tai/storagemgr.skprx") then
+        files.copy("ur0:tai/storagemgr.skprx","ur0:tai/storagemgr.skprx.autoplugin2.bak")
+    end
+    if files.exists("ur0:tai/storage_config.txt") then
+        files.copy("ur0:tai/storage_config.txt","ur0:tai/storage_config.txt.autoplugin2.bak")
+    elseif files.exists(path_plugins.."storage_config.txt") then
+        files.copy(path_plugins.."storage_config.txt","ur0:tai/storage_config.txt")
+    end
+    if not files.copy(download,"ur0:tai/storagemgr.skprx") then
+        os.message("Could not copy StorageMgr into ur0:tai. Existing configuration was left untouched.")
+        return
+    end
+    tai.put("KERNEL","ur0:tai/storagemgr.skprx",1)
+    if not tai.sync() then
+        files.delete("ur0:tai/storagemgr.skprx")
+        files.copy("ur0:tai/storagemgr.skprx.autoplugin2.bak","ur0:tai/storagemgr.skprx")
+        os.message("Could not save taiHEN config.txt. StorageMgr installation was rolled back.")
+        return
+    end
+    change = true
+    if os.message("StorageMgr v3.2 is installed and registered. A reboot is required before it can mount storage. Restart now?",1) == 1 then
+        exit_bye_bye()
+    else
+        os.dialog("Installation files are in place. Reboot the Vita before using StorageMgr. Configure mounts from HENkaku Control Center after reboot.", "StorageMgr Installed")
+    end
+end
+
+local function hcc_action(action)
+    local firmware = hcc_firmware()
+    local driver = hcc_driver_state()
+    local enso = hcc_enso_state()
+    if action == 1 then
+        if firmware:find("3.60",1,true) then
+            os.dialog("On the Vita browser, visit:\nhttps://henkaku.xyz\n\nThis online exploit is intended for firmware 3.60. After activation, open HENkaku Settings and enable Unsafe Homebrew if required.", "HENkaku Online Unlock")
+        else
+            os.dialog("henkaku.xyz is the original 3.60 exploit path and is not the correct unlock method for firmware "..firmware..". For 3.65, use a compatible h-encore / HENlo route or VitaDeploy. Read the current Vita Hacks Guide before changing the exploit setup.", "Firmware-specific Unlock")
+        end
+    elseif action == 2 then
+        if firmware:find("3.60",1,true) then
+            install_catalogue_app_by_id("MLCL00002")
+        else
+            os.dialog("HENkaku Offline Installer is for the 3.60 email exploit. It is not the correct installer for firmware "..firmware..". Use the firmware-specific h-encore / HENlo method instead.", "Offline Installer Compatibility")
+        end
+    elseif action == 3 then
+        if firmware:find("3.65",1,true) then
+            if enso then
+                os.dialog("An Ensō boot configuration is already present. The installer can still be useful for repair, but do not reinstall or uninstall Ensō unless you have read the official guide and prepared a recovery plan.", "Ensō Already Detected")
+            end
+            if os.message("Download the official Ensō v1.1 installer for firmware 3.65?\n\nInstalling Ensō permanently modifies the boot process. This action only installs the VPK; it does not activate Ensō.",1) == 1 then
+                install_catalogue_app_by_id("MLCL00003")
+            end
+        else
+            os.dialog("This registered Ensō package is the 3.65 installer. Detected firmware: "..firmware..". The installer download has been blocked. Use the matching official Ensō guide for your firmware.", "Ensō Compatibility")
+        end
+    elseif action == 4 then
+        if driver.conflict then
+            os.dialog("More than one storage driver was detected. Resolve the conflict before installing or switching drivers.", "Storage Driver Conflict")
+        elseif driver.storage or driver.yamt or driver.gamesd or driver.usbmc or driver.sdgamesd then
+            os.dialog("A storage driver is already present. Do not install YAMT over StorageMgr or another driver. Remove the current driver with its own supported uninstaller first.", "Storage Driver Safety Check")
+        elseif not enso then
+            os.dialog("YAMT requires Ensō and supports firmware 3.60 / 3.65. No Ensō boot configuration was detected, so installation is blocked.", "YAMT Requirements")
+        else
+            install_catalogue_app_by_id("SKGYAMT01")
+        end
+    elseif action == 5 then
+        hcc_install_storagemgr()
+    elseif action == 6 then
+        if driver.conflict then
+            os.dialog("Storage driver conflict detected. Mount editing is locked until only one driver remains.", "Storage Driver Conflict")
+        elseif driver.storage then
+            configure()
+        elseif driver.yamt then
+            os.dialog("YAMT mount settings are managed in the Vita Settings application:\nSettings > Devices > Storage Devices\n\nSelect Use YAMT, then assign ux0: and uma0: as required. Do not edit StorageMgr's storage_config.txt while YAMT is active.", "YAMT Mount Settings")
+        else
+            os.dialog("No supported SD2Vita driver was detected. Install YAMT (requires Ensō, firmware 3.60/3.65) or StorageMgr, then return here to configure mounts.", "Mount Configuration")
+        end
+    elseif action == 7 then
+        homebrew_apps_menu()
+    end
+end
+
+function henkaku_control_center()
+    local actions = {
+        { text="HENkaku Online Unlock / Guide", desc="Firmware-aware entry point for the official exploit instructions." },
+        { text="Install HENkaku Offline Installer", desc="3.60 only. Installs the email-based offline exploit VPK." },
+        { text="Install Ensō Installer", desc="3.65 package. Installs the official VPK; permanent activation remains manual." },
+        { text="Install YAMT Installer", desc="Requires Ensō, firmware 3.60/3.65 and no other storage driver." },
+        { text="Install StorageMgr v3.2", desc="Downloads the official kernel module and safely registers it in taiHEN." },
+        { text="Mount Configuration", desc="Opens StorageMgr's mount editor or explains YAMT's Settings controls." },
+        { text="Homebrew Apps & Managers", desc="Open the full app catalogue, including VitaDeploy and companion tools." }
+    }
+    local scroll = newScroll(actions,5)
+    buttons.interval(10,6)
+    while true do
+        buttons.read()
+        if change or ReloadConfig then buttons.homepopup(0) else buttons.homepopup(1) end
+        if back then back:blit(0,0) end
+        if snow then stars.render() end
+        wave:blit(0.7,50)
+
+        local firmware = hcc_firmware()
+        local driver = hcc_driver_state()
+        local enso, enso_ur0, enso_vs0 = hcc_enso_state()
+        local map = hcc_mount_map(driver)
+        local sysident = tai.find("NPXS10015","sysident.suprx") ~= nil or tai.find("NPXS10016","sysident.suprx") ~= nil or files.exists("ur0:tai/sysident.suprx")
+
+        draw.fillrect(0,0,960,55,color.shine:a(18))
+        screen.print(480,17,"HENKAKU CONTROL CENTER",1.08,color.white,color.blue,__ACENTER)
+        screen.print(480,39,"FIRMWARE  •  EXPLOIT  •  ENSO  •  STORAGE",0.56,color.white,0x0,__ACENTER)
+
+        -- System identity panel
+        draw.fillrect(15,65,455,150,color.black:a(75))
+        draw.rect(15,65,455,150,color.white:a(75))
+        screen.print(30,75,"SYSTEM IDENTITY",0.78,color.yellow,0x0,__ALEFT)
+        screen.print(30,102,"Device",0.64,color.white,0x0,__ALEFT)
+        screen.print(440,102,"PlayStation Vita family",0.64,color.green,0x0,__ARIGHT)
+        screen.print(30,126,"Firmware installed",0.64,color.white,0x0,__ALEFT)
+        screen.print(440,126,firmware,0.68,color.green,0x0,__ARIGHT)
+        screen.print(30,150,"System identifier",0.64,color.white,0x0,__ALEFT)
+        screen.print(440,150,sysident and "Sysident plugin detected" or "Not exposed by ONElua",0.58,color.yellow,0x0,__ARIGHT)
+        screen.print(30,174,"Model / serial",0.64,color.white,0x0,__ALEFT)
+        screen.print(440,174,sysident and "View Settings > System Information" or "Not queried (privacy / API limit)",0.54,color.white,0x0,__ARIGHT)
+        screen.print(30,197,"Unsafe Homebrew",0.64,color.white,0x0,__ALEFT)
+        screen.print(440,197,"Status not exposed by current runtime",0.54,color.yellow,0x0,__ARIGHT)
+
+        -- Exploit and CFW panel
+        draw.fillrect(485,65,460,150,color.black:a(75))
+        draw.rect(485,65,460,150,color.white:a(75))
+        screen.print(500,75,"HENKAKU & ENSO STATUS",0.78,color.yellow,0x0,__ALEFT)
+        hcc_checkbox(500,102,"Firmware "..firmware,true,"INSTALLED")
+        hcc_checkbox(500,126,"HENkaku environment",true,"ACTIVE SESSION")
+        hcc_checkbox(500,150,"Ensō boot configuration",enso,enso and "DETECTED" or "NOT DETECTED")
+        screen.print(500,178,"Environment",0.64,color.white,0x0,__ALEFT)
+        local environment = enso and ("CFW "..firmware) or ("HENkaku session "..firmware)
+        screen.print(925,178,environment,0.68,enso and color.green or color.yellow,0x0,__ARIGHT)
+        screen.print(500,198,"Ensō path",0.52,color.white,0x0,__ALEFT)
+        screen.print(925,198,enso_ur0 and "ur0:tai/boot_config.txt" or (enso_vs0 and "vs0:tai/boot_config.txt" or "No boot config found"),0.52,color.white,0x0,__ARIGHT)
+
+        -- Storage panel
+        draw.fillrect(15,225,930,130,color.black:a(75))
+        draw.rect(15,225,930,130,color.white:a(75))
+        screen.print(30,234,"STORAGE & MOUNT OVERVIEW",0.78,color.yellow,0x0,__ALEFT)
+        local driver_name = driver.conflict and "CONFLICT — LOCKED" or (driver.storage and "StorageMgr" or (driver.yamt and "YAMT" or (driver.gamesd and "gamesd" or (driver.usbmc and "usbmc" or (driver.sdgamesd and "sdgamesd" or "No SD2Vita driver")))))
+        screen.print(925,234,driver_name,0.62,driver.conflict and color.red or color.green,0x0,__ARIGHT)
+        screen.print(38,260,"MOUNT",0.56,color.white,0x0,__ALEFT)
+        screen.print(180,260,"PARTITION",0.56,color.white,0x0,__ALEFT)
+        screen.print(560,260,"ASSIGNED SOURCE",0.56,color.white,0x0,__ALEFT)
+        screen.print(925,260,"STATE",0.56,color.white,0x0,__ARIGHT)
+        hcc_partition_line("ux0","Main storage",map.ux0,282)
+        hcc_partition_line("uma0","Secondary storage",map.uma0,304)
+        hcc_partition_line("imc0","Internal memory","System managed",326)
+
+        -- Actions
+        screen.print(25,368,"CONTROL CENTER ACTIONS",0.72,color.yellow,0x0,__ALEFT)
+        local y = 390
+        for i=scroll.ini,scroll.lim do
+            if i == scroll.sel then
+                draw.offsetgradrect(15,y-4,930,25,color.shine:a(70),color.shine:a(35),0x0,color.shine:a(8),18)
+            end
+            screen.print(30,y,actions[i].text,0.67,color.white,color.blue,__ALEFT)
+            y += 27
+        end
+        screen.print(480,520,"UP/DOWN: SELECT   X: OPEN   SQUARE: REFRESH   O: BACK",0.58,color.white,color.blue,__ACENTER)
+        screen.flip()
+
+        if buttons.up or buttons.analogly < -60 then scroll:up() end
+        if buttons.down or buttons.analogly > 60 then scroll:down() end
+        if buttons.cancel then break end
+        if buttons.square then
+            -- State is re-read on the next frame; no persistent state is cached.
+        end
+        if buttons.accept then hcc_action(scroll.sel) end
+        vol_mp3()
+    end
+end
