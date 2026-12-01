@@ -27,3 +27,22 @@ The UI reads explicit metadata fields (`experimental`, `legacy`, `legacy_warning
 
 ## Verification boundary
 The VPK builder passed a shell syntax check and a packaging smoke test with a stub packer; this validates its staging/argument flow, not a real Vita package. VitaSDK is not installed in the current build environment. Source-level review and repository metadata checks passed, but ONElua runtime, real VPK installation, and taiHEN recovery still require a Vita hardware test.
+
+## December 2026 plugin discovery milestone
+
+- Rechecked the branch against VitaHomebrewDB's post-2026-07-31 plugin additions (59 indexed plugin entries) and Brewology's current Vita plugin listings (213 packages).
+- Enabled the already-packaged Turbo Storage v0.3.0 entry. Its upstream v0.4.0 package has four modules; the current AutoPlugin2 bundle only contains the older kernel and main modules, so the detail screen flags the update without claiming it is bundled.
+- Added upstream-version warnings to the plugin list and detail screen. Wi-Fi Turbo remains bundled at v0.7.0 and is flagged against upstream v0.7.2, whose separate Quick Menu module is not bundled.
+- Added `docs/PLUGIN_DISCOVERY_2026-12.md` with the source comparison, candidate list, firmware/section/config notes, and package gaps.
+- Confirmed that several recent entries are already represented (including LiveArea NoLimits v2.1.0, VitaBtFix v1.1 and VitaQmBluetooth). A name match is not treated as proof that the bundled binary is up to date.
+
+### Still pending before new plugins become installable
+
+- Package and verify vitastream v2.3 (normal and diagnostic builds; diagnostic replaces normal).
+- Package CPU Tweaks v2.0.1 and its required `cpu_tweaks.ini`.
+- Integrate Bluetooth Turbo as a multi-module package with optional codec add-ons and explicit experimental subfeatures.
+- Package RePad with conflict checks against existing controller drivers.
+- Package Screenshot NoShard with its correct `NPXS10036` load section.
+- Package UnityTweaks, Framecapper, novsync, VitaBrightEX and the other candidates individually after source and firmware review.
+- Update Turbo Storage to v0.4.0 and Wi-Fi Turbo to v0.7.2 only after all new modules and their taiHEN sections are included.
+- The full row-by-row metadata and upstream version audit of all Vita and PSP entries remains in progress.
