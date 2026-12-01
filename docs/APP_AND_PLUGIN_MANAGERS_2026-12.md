@@ -259,9 +259,9 @@ The Vita-side **Homebrew Apps & Managers** screen now uses compact app cards wit
 
 ### App actions
 
-- **Install** is exposed only when the registry contains a direct package URL and filename.
+- **Install** is exposed only when the registry contains a direct package URL and filename. Companion installers can declare a required plugin; the install action checks that the plugin is present first.
 - **Reinstall** uses the same package and Vita promoter update path; the existing bubble is not deleted first.
-- **Uninstall** uses the registered Title ID and asks for confirmation before deleting the application.
+- **Uninstall** uses the registered Title ID and asks for confirmation for standalone apps. If a VPK also installs or manages plugin/boot files, generic deletion is blocked until a complete cleanup procedure is audited, preventing orphaned modules or boot entries.
 - Entries without a verified direct package remain discoverable and link to their upstream source/release instructions; they are not falsely advertised as one-tap installs.
 - VitaDeploy 1.2.3 is registered with its official VitaDeploy.vpk GitHub release asset, Title ID SKGD3PL0Y, published SHA-256, exact package size and release date (2025-10-25). The VitaDeploy mshell build is intentionally not mixed with the standard VitaShell build.
 - The VitaDeploy package installer checks the downloaded size when the ONElua file-size helper is available and checks SHA-256 when that helper is available. If this runtime has no SHA-256 helper, the UI explicitly warns that cryptographic verification is unavailable; it never claims that the digest was verified on-device.
