@@ -48,7 +48,6 @@ homebrew_apps = {
         name = "Vita Homebrew Browser",
         author = "VitaDB community",
         type = "homebrew_store",
-        title_id = "VHBB00001",
         source = "https://vhbb.download/",
         status = "discovery_only",
         description = "Native VitaDB homebrew browser and downloader. Requires Unsafe Homebrew access to install downloaded applications."
