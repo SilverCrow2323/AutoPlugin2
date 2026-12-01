@@ -1,0 +1,42 @@
+name: Build AutoPlugin2 Vita VPK
+
+on:
+  push:
+    branches:
+      - feature/definitive-plugin-hub
+    paths:
+      - "AUTOPLUG2/**"
+      - "tools/build-vpk.sh"
+      - ".github/workflows/build-vpk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-vpk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Build with VitaSDK
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/work" \
+            -w /work \
+            vitasdk/vitasdk:latest \
+            bash tools/build-vpk.sh
+
+      - name: Validate VPK archive
+        run: |
+          test -s build/AutoPlugin2.vpk
+          unzip -t build/AutoPlugin2.vpk
+
+      - name: Upload test VPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoPlugin2-VPK-${{ github.sha }}
+          path: build/AutoPlugin2.vpk
+          if-no-files-found: error
+          retention-days: 14
