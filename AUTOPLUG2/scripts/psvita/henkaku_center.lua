@@ -338,6 +338,8 @@ local function hcc_action(action)
             os.dialog("No supported SD2Vita driver was detected. Install YAMT (requires Ensō, firmware 3.60/3.65) or StorageMgr, then return here to configure mounts.", "Mount Configuration")
         end
     elseif action == 7 then
+        install_catalogue_app_by_id("SKGD3PL0Y")
+    elseif action == 8 then
         homebrew_apps_menu()
     end
 end
@@ -350,7 +352,8 @@ function henkaku_control_center()
         { text="Install YAMT Installer", desc="Requires Ensō, firmware 3.60/3.65 and no other storage driver." },
         { text="Install StorageMgr v3.2", desc="Downloads the official kernel module and safely registers it in taiHEN." },
         { text="Mount Configuration", desc="Opens StorageMgr's mount editor or explains YAMT's Settings controls." },
-        { text="Homebrew Apps & Managers", desc="Open the full app catalogue, including VitaDeploy and companion tools." }
+        { text="Install VitaDeploy", desc="Install the all-in-one deployment and maintenance toolbox from its verified release package." },
+        { text="Homebrew Apps & Managers", desc="Open the full app catalogue, including all registered applications and companion tools." }
     }
     local scroll = newScroll(actions,5)
     buttons.interval(10,6)
