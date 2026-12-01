@@ -10,10 +10,15 @@ function homebrew_apps_menu()
 
     local scroll = newScroll(homebrew_apps, 8)
     local xscroll = 10
+    local last_selected = scroll.sel
     buttons.interval(10, 6)
 
     while true do
         buttons.read()
+        if last_selected ~= scroll.sel then
+            xscroll = 10
+            last_selected = scroll.sel
+        end
         if back then back:blit(0,0) end
         if snow then stars.render() end
         wave:blit(0.7,50)
@@ -31,7 +36,7 @@ function homebrew_apps_menu()
             screen.print(28,y,tostring(app.name)..version,0.88,color.white,color.blue,__ALEFT)
             local state = app.status or "discovery_only"
             local state_color = color.yellow
-            if state == "legacy" then state_color = color.orange end
+            if state == "legacy" then state_color = color.yellow end
             if state == "verified" then state_color = color.yellow end
             screen.print(930,y,string.upper(state),0.66,state_color,color.blue,__ARIGHT)
             y += 42
@@ -68,7 +73,7 @@ function homebrew_apps_menu()
             elseif selected.status == "verified" then
                 note = "VERIFIED ENTRY: package and installation workflow have been checked."
             end
-            screen.print(480,545,note,0.62,color.orange,0x0,__ACENTER)
+            screen.print(480,545,note,0.62,color.yellow,0x0,__ACENTER)
         end
 
         screen.flip()
