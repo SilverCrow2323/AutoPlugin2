@@ -170,3 +170,14 @@ Brewology lists **coldboot v1.0.0** (20 Nov 2026), a kernel plugin that performs
 ### Naming clarification
 
 No separately verifiable PS Vita plugin titled **Connect Everywhere** was found in the reviewed sources. The Quick Menu Bluetooth reconnection feature matching the described behavior is **vitaQmBluetooth**; it is already in the catalogue. QuickLauncher is also already integrated, not missing.
+
+
+## Coldboot integration — 2026-12-01
+
+**Coldboot v1.0.0 by Gcmilanez** is now in the installable plugin catalogue under `System & Compatibility`.
+
+The user supplied `coldboot_reset.skprx`; its exact size is 6,565 bytes and SHA-256 is `3261074a2aabbffdb4e7ddf7b55e6f0f56796163967ecc62cceee42ee5a57b38`. Both values match the Brewology v1.0.0 release listing. The catalogue uses Brewology's direct download endpoint, with the exact byte-size preflight and the published digest retained as metadata. If the endpoint rejects a device download, the existing staged downloader fails closed before modifying taiHEN config.
+
+Installation target: `ur0:tai/coldboot_reset.skprx`, under `*KERNEL`. Requires HENkaku Ensō. The plugin performs one automatic cold reset after genuine full power-on; it skips manual reboot and standby resume. Hold SELECT or R during startup to skip this reset once; hold L to bypass all taiHEN plugins. Log: `ur0:tai/coldboot_reset.log`.
+
+The uploaded binary was hash-verified, but is not bundled as a binary file in the repository; the installer retrieves the matching payload from Brewology at installation time. Device-side download and boot behavior still require Vita testing.
