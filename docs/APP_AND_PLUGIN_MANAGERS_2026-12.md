@@ -251,3 +251,26 @@ iTLS-Enso and YAMT are represented in the regular plugin catalogue, not as separ
 ### YAMT vs StorageMgr
 
 YAMT and StorageMgr are alternative SD2Vita/storage drivers. AutoPlugin2's SD2Vita Storage Driver page checks for both and refuses to proceed if both are detected. If YAMT is present, use the official YAMT installer to remove it before switching to StorageMgr. YAMT's mount settings are managed in System Settings → Devices → Storage Devices. StorageMgr retains its own mount-point editor on the SD2Vita page and, when installed, gains a dedicated entry in Customize. Do not enable both drivers.
+
+
+## Rich application catalogue and lifecycle controls
+
+The Vita-side **Homebrew Apps & Managers** screen now uses compact app cards with a 38 px icon area on the left. It loads the installed LiveArea icon0.png when the app is present; if no icon is available, it draws a consistent built-in APP tile. Each row shows the application name, version and author. The selected card shows category, last-update date, firmware note, VPK filename and a longer description. Unknown dates remain explicitly marked as not verified rather than being guessed.
+
+### App actions
+
+- **Install** is exposed only when the registry contains a direct package URL and filename.
+- **Reinstall** uses the same package and Vita promoter update path; the existing bubble is not deleted first.
+- **Uninstall** uses the registered Title ID and asks for confirmation before deleting the application.
+- Entries without a verified direct package remain discoverable and link to their upstream source/release instructions; they are not falsely advertised as one-tap installs.
+- VitaDeploy 1.2.3 is registered with its official VitaDeploy.vpk GitHub release asset, Title ID SKGD3PL0Y, published SHA-256, exact package size and release date (2025-10-25). The VitaDeploy mshell build is intentionally not mixed with the standard VitaShell build.
+- The VitaDeploy package installer checks the downloaded size when the ONElua file-size helper is available and checks SHA-256 when that helper is available. If this runtime has no SHA-256 helper, the UI explicitly warns that cryptographic verification is unavailable; it never claims that the digest was verified on-device.
+
+### Companion applications
+
+- Sharpscale Configurator — Title ID AKRK00005, VPK sharpscale_config.vpk, version 1.5.0; paired with Sharpscale.
+- VitaGrafix Configurator — Title ID VGCF00001, version 3.0; paired with VitaGrafix. Its VPK remains source/discovery-only until a direct package asset is audited.
+- VitaBrightEX LUT Editor — Title ID VBRIGHTTL, app release 1.3 / editor 4.2; paired with VitaBrightEX, not the legacy VitaBright plugin.
+- EQVita remains discovery-only until its exact VPK/plugin pair and binary editor workflow are validated.
+
+The plugin detail page displays the installed companion icon when the Title ID is known, or the bundled companion VPK icon when available. It also labels plugin category, VPK companion presence, extra configuration/data files and detected upstream updates. The plugin list shows compact VPK / DATA / UPDATE markers plus the catalogue category.
