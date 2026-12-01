@@ -348,10 +348,16 @@ function plugin_info(obj)
 		if img then
 			img:blit(380,60)
 		end
-		if companion_icon then
-			companion_icon:resize(58,58)
+		if obj.companion_vpk or obj.vpk or obj.down then
 			draw.fillrect(390,330,66,66,color.black:a(150))
-			companion_icon:blit(394,334)
+			if companion_icon then
+				companion_icon:resize(58,58)
+				companion_icon:blit(394,334)
+			else
+				draw.fillrect(394,334,58,58,color.shine:a(75))
+				draw.rect(394,334,58,58,color.white)
+				screen.print(423,354,"APP",0.72,color.white,0x0,__ACENTER)
+			end
 			screen.print(470,345,tostring(obj.companion_label or "Companion app"),0.72,color.white,color.black,__ALEFT)
 			screen.print(470,365,"OPEN FROM LIVEAREA",0.62,color.yellow,color.black,__ALEFT)
 		end
