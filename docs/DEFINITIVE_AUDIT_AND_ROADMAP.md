@@ -47,3 +47,16 @@ The VPK builder passed a shell syntax check and a packaging smoke test with a st
 - Update Turbo Storage to v0.4.0 and Wi-Fi Turbo to v0.7.2 only after all new modules and their taiHEN sections are included.
 - Recomputed CRC32 for the packaged Turbo Storage, Wi-Fi Turbo, LiveArea NoLimits and VitaBtFix payloads; all seven checked values match their catalogue metadata. This is asset-integrity verification only, not a Vita runtime test.
 - The full row-by-row metadata and upstream version audit of all Vita and PSP entries remains in progress.
+
+## December 2026 standalone app and manager discovery
+
+- Added `AUTOPLUG2/plugins/apps.lua`, a separate registry for standalone VPK apps, plugin installers, config managers, boot animation tools, homebrew stores and legacy per-title managers. It is intentionally not mixed into the taiHEN plugin rows.
+- Added `docs/APP_AND_PLUGIN_MANAGERS_2026-12.md` with verified details and integration rules.
+- Catalogued Tweaks/Plugins Installer 1.1: VPK installer plus `tweaks.suprx`, first under `*NPXS10015`, config/log under `ur0:data/tweaks/`.
+- Catalogued COCKPIT 1.04 as a standalone config manager with staged edits, snapshots and live readout; it has no taiHEN plugin of its own. Recorded its 3.65 Ensō / non-PSTV restriction and published VPK SHA-256.
+- Catalogued Better Homebrew Browser 1.46 as an open-beta store client for CBPS-DB and VitaDB; the release listing explicitly says the build is untested.
+- Classified Custom Boot Splash Manager 3.1 as Legacy and vita-bootanim 1.1 as its successor.
+- Added VITAPluginsManager 0.6 as a Legacy Vitamin/Mai per-title manager, not a modern taiHEN config editor.
+- Added PSX-Place discovery candidates including HomebrewUpdate 1.4, VitaUSBStream 1.10, VitaTweakBox 3.0, OpenNow Vita, GreenVita, VivoTube, ViTube Music, RetroFlow, SwitchView UI, Custom Themes Manager and Apollo Save Tool.
+- "Ergon" remains unresolved: searches did not identify a verifiable Vita project under that exact name, so no guessed entry was created.
+- Important boundary: the app registry is data-only at this milestone. It is not yet surfaced through a dedicated AutoPlugin2 UI screen, and none of these VPK assets has been imported into the AutoPlugin2 package or marked installable. Exact package retrieval, hash verification, installation and removal tests are required before enabling those actions.
