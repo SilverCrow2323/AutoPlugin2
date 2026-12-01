@@ -124,3 +124,29 @@ These were found in older catalogue pages and are candidates for a second-pass u
 - Do not silently switch storage drivers. Accessory Mount Plugin (PSVSD accessory-port storage), YAMT, StorageMgr and other storage drivers need separate hardware/path/conflict analysis.
 - Do not treat a VPK companion, installer, test app, or desktop tool as a taiHEN plugin.
 - Preserve exact distinctions between Vita plugins and PSP/Adrenaline PRX modules.
+
+
+## Integration milestone 1 — 2026-12-01
+
+Integrated into `AUTOPLUG2/plugins/plugins.lua` as installable entries (10 rows):
+
+- Bluetooth Turbo v0.2.0 — kernel + Home screen + Settings modules. Optional AAC/aptX/LDAC add-ons are intentionally not installed by the base entry.
+- UnityTweaks v1.0 — Alisa profile only (`ALSA50001`), not global.
+- DMR v1.00 — guarded to firmware 3.65 because upstream reports testing only on 3.65.
+- RePad v1.0 — Bluetooth controller driver; mutual exclusion with ds3vita, ds4vita, ds34vita and VitaControl.
+- Start Screen Music v1.1.4.
+- PadUnlock v1.0.1 — mutual exclusion with NoLockScreen.
+- LiveArea No Confirmation v1.1.0.
+- Screenshot NoShard v1.2.0.
+- VitaCam v0.1.0 — kernel + Settings modules; mutual exclusion with UDCD-UVC variants.
+- Project DIVA F2nd 60FPS v1.0.0 — EU/US/JP title IDs in one entry.
+
+The installer now stages upstream release assets under `ux0:data/AUTOPLUGIN2/plugin_downloads/`, requires an HTTP 200 response, checks the exact published asset byte size with ONElua `files.size()` when available, and aborts before changing taiHEN config if any download or size check fails. The staged payload is copied to `ur0:tai/` and the staging directory is removed after installation. Firmware min/max and exact-firmware restrictions are checked before downloading.
+
+GitHub release API SHA-256 digests are recorded in the plugin metadata for provenance. The current ONElua installer path does not compute SHA-256 at runtime; therefore the runtime gate is HTTPS release download + HTTP status + byte-size validation, not a local SHA-256 verification. No false claim of runtime digest verification is made.
+
+Not included in this milestone:
+- Bluetooth Turbo AAC/aptX/LDAC add-ons: separate opt-in assets with codec licensing disclaimers; need dedicated per-codec entries and explicit user consent.
+- VitaCam Wi-Fi stream is upstream work-in-progress; USB UVC is the mature path.
+- UnityTweaks is scoped to the Alisa profile; generic per-title profile selection is a separate feature.
+- No PS Vita hardware test has been performed for these new entries.
