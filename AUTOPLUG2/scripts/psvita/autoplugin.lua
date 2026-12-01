@@ -26,7 +26,9 @@ local PLUGIN_EXCLUSIVE_GROUPS = {
  {"vitacheat.skprx","vitacheat360.skprx"},
  {"nospsemudrm_kern.skprx","nospsemudrm_kern_mod.skprx"},
  {"nospsemudrm_user.suprx","nospsemudrm_user_mod.suprx"},
- {"udcd_uvc.skprx","udcd_uvc_oled_off.skprx","udcd_uvc_lcd_off.skprx"}
+ {"udcd_uvc.skprx","udcd_uvc_oled_off.skprx","udcd_uvc_lcd_off.skprx","vitacam.skprx"},
+ {"repad.skprx","ds3vita.skprx","ds4vita.skprx","ds34vita.skprx","vitacontrol.skprx"},
+ {"padunlock.skprx","nolockscreen.suprx"}
 }
 local function plugin_basename(path)
  if not path then return "" end
@@ -84,10 +86,52 @@ local function catalogue_preflight(obj)
 end
 
 
+local function stage_remote_plugin_payloads(obj)
+ local download_dir = "ux0:data/AUTOPLUGIN2/plugin_downloads/"
+ local staged = {}
+ local items = {
+  {path=obj.path,url=obj.remote_url,size=obj.remote_size},
+  {path=obj.path2,url=obj.remote_url2,size=obj.remote_size2},
+  {path=obj.path3,url=obj.remote_url3,size=obj.remote_size3}
+ }
+ local needed = false
+ for i=1,#items do if items[i].path and items[i].url then needed = true end end
+ if not needed then return staged end
+ files.mkdir(download_dir)
+ for i=1,#items do
+  local item=items[i]
+  if item.path and item.url then
+   local destination=download_dir..files.nopath(item.path)
+   files.delete(destination)
+   local response=http.download(item.url,destination)
+   local status=response and response.headers and tonumber(response.headers.status_code) or 0
+   if status~=200 or not files.exists(destination) then
+    files.delete(download_dir)
+    os.message("Plugin download failed: "..files.nopath(item.path).." (HTTP "..tostring(status).."). No tai config changes were made.")
+    return nil
+   end
+   if item.size and files.size and files.size(destination)~=item.size then
+    files.delete(download_dir)
+    os.message("Plugin download rejected: "..files.nopath(item.path).." has an unexpected file size. No tai config changes were made.")
+    return nil
+   end
+   staged[item.path]=destination
+  end
+ end
+ return staged
+end
+
 function plugins_installation(obj)
-	if not catalogue_preflight(obj) then return end
-
-
+ if not catalogue_preflight(obj) then return end
+ if obj.firmware_only and __VERSION~=obj.firmware_only then
+  os.message(tostring(obj.name).." supports only firmware "..tostring(obj.firmware_only)..". Your firmware is "..tostring(__VERSION)..".")
+  return
+ end
+ local staged_payloads=stage_remote_plugin_payloads(obj)
+ if staged_payloads==nil then return end
+ local function plugin_source(path)
+  return (staged_payloads and staged_payloads[path]) or (path_plugins..path)
+ end
 
 	if obj.path:find(string.lower("udcd_uvc"),1,true) and hw.model() == "PlayStation TV" then os.message(LANGUAGE["INSTALLP_WARNING_UDCD"])
 	elseif obj.path == "custom_warning.suprx" and ( __VERSION == "3.67" or __VERSION == "3.68" or __VERSION == "3.73") then os.message(LANGUAGE["INSTALLP_CWARNING_360_365"])
@@ -291,6 +335,7 @@ function plugins_installation(obj)
 		--Clean
 		files.delete("tmp")
 		files.delete("ux0:data/AUTOPLUGIN2/vpks/")
+		files.delete("ux0:data/AUTOPLUGIN2/plugin_downloads/")
 		__file = ""
 
 		--Delete plugins Specials
@@ -345,13 +390,13 @@ function plugins_installation(obj)
 		end
 
 		--Copy plugin to tai folder
-		files.copy(path_plugins..plugin_path, path_tai)
+		files.copy(plugin_source(plugin_path), path_tai)
 
 		--Copy Extra Plugin (section2 & Path2)
-		if obj.path2 then files.copy(path_plugins..obj.path2, path_tai) end
+		if obj.path2 then files.copy(plugin_source(obj.path2), path_tai) end
 		if obj.section2 then tai.put(obj.section2, path_tai..obj.path2)	end
 		--path3 also loaded in a third section (section3), e.g. a plugin's Settings page in NPXS10015
-		if obj.path3 then files.copy(path_plugins..obj.path3, path_tai) end
+		if obj.path3 then files.copy(plugin_source(obj.path3), path_tai) end
 		if obj.section3 then
 			if obj.path3 then
 				tai.put(obj.section3, path_tai..obj.path3)
