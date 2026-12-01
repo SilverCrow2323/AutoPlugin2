@@ -124,3 +124,21 @@ Never show the AutoPlugin2 option as available until the exact VPK has been insp
 
 The current Customize menu is reused. System Settings-only plugins are excluded; only documented file-backed configuration belongs here. Wi-Fi Turbo is not a hub entry because its controls live in the Vita Settings app. Optional companion VPKs are offered only after AutoPlugin2 can safely edit the same persistent values. EQVita is a priority candidate, but its .eqvp and boot.eqbs binary formats must be implemented with ABI, size and FNV-1a checksum validation before the VPK can become optional. psp2wpp is a priority text-editor candidate; preserve unknown directives and validate parameter-specific ranges. See [PLUGIN_PERSONALIZATION_HUB.md](PLUGIN_PERSONALIZATION_HUB.md).
 
+
+### English-first GUIDE & ABOUT overlays
+
+- Every customization editor will use clear English labels instead of raw plugin variable names.
+- Triangle opens a contextual **GUIDE & ABOUT** overlay with field explanations, safe ranges, practical starting values, apply/reboot instructions and recovery notes.
+- Guide text is authored by AutoPlugin2 from verified upstream behavior. Unknown semantics are not turned into invented sliders. Additional languages are deferred until the English content is complete.
+
+### SD2Vita driver selection
+
+- YAMT and StorageMgr are alternative storage drivers. Detect both before any install/configure action and stop with a conflict warning if both appear active/present.
+- YAMT belongs in the regular plugin catalogue and is also surfaced by the dedicated SD2Vita Storage Driver page. YAMT's official installer is required for install/update/removal because it also manages the Ensō boot configuration; its mount settings remain in System Settings → Devices → Storage Devices.
+- StorageMgr remains available from the same SD2Vita page. If active, its mount editor is also exposed as a dedicated item in Customize.
+- Never silently replace YAMT with StorageMgr or convert one driver's settings into the other's format.
+
+### Plugin catalogue placement
+
+- iTLS-Enso is listed in the regular plugin catalogue, not in the separate standalone-app catalogue. Until a verified direct payload and removal workflow are available, its catalogue entry is discovery/status-only and directs users to the official installer.
+- YAMT is listed with plugins rather than the standalone-app catalogue. Its install/update/remove workflow remains delegated to the official installer until boot_config handling and rollback are implemented.
