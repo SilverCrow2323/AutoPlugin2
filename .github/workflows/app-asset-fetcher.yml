@@ -1,0 +1,31 @@
+name: App asset fetcher checks
+
+on:
+  push:
+    branches: [feature/definitive-plugin-hub]
+    paths:
+      - "tools/fetch-app-assets.sh"
+      - ".github/workflows/app-asset-fetcher.yml"
+  pull_request:
+    paths:
+      - "tools/fetch-app-assets.sh"
+      - ".github/workflows/app-asset-fetcher.yml"
+
+jobs:
+  shell-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Bash syntax
+        run: bash -n tools/fetch-app-assets.sh
+      - name: Check allowlist output
+        run: |
+          expected="$(printf '%s\n' vitaforge-0.1.16 vitatweakbox-3.1 vitausbstream-1.4 homebrewupdate-1.6)"
+          actual="$(tools/fetch-app-assets.sh --list)"
+          test "$actual" = "$expected"
+      - name: Reject unknown asset IDs
+        run: |
+          if tools/fetch-app-assets.sh not-a-real-package; then
+            echo "Unknown asset ID unexpectedly succeeded" >&2
+            exit 1
+          fi
