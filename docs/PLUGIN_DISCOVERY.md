@@ -69,6 +69,36 @@ docs/plugin-discovery.json is the machine-readable source for versions, firmware
 - PSX-Place is a community discovery source with separate taiHEN plugin and Vita utility categories. Every candidate still needs an author-controlled source and release artifact before promotion.
 - Ergon remains unverified. No exact PS Vita project/source was found; unrelated projects with the same name were excluded.
 
+
+### Project DIVA F2nd 60 FPS patch-er — game-specific taiHEN plugin
+
+- Official source: https://github.com/Pucas01/Project-Diva-F2nd-60FPS-patcher; GPL-3.0.
+- Release 1.0.0 was published 2026-11-24. The upstream release asset is f2nd60fps.suprx (5,931 bytes; SHA-256 recorded in the machine-readable registry).
+- Supported builds are EU 1.00 (PCSB00554), US 1.00 (PCSE00434) and JP 1.01 (PCSG00205). The plugin belongs under the matching game title-ID section, not *ALL by default.
+- L + R + SELECT toggles 60/30 FPS. Upstream recommends overclocking for stable 60 FPS; this is not a required plugin dependency.
+- The upstream README does not state a tested Vita model/firmware. Keep discovery-only until the payload is mirrored, region-aware config preview is reviewed and hardware tests are recorded.
+
+### Project DIVA f rear-touch swipe emulator
+
+- Official source: https://github.com/counter185/pjdf-touch-emu; release 1.0 from 2024-02-08.
+- Payload: divaf-touch-emu.suprx. The upstream README documents PCSB00419 (EU), PCSE00326 (US), PCSG00074 (JP) and MMFE21622 (MegaMix f Edition).
+- It maps analog-stick movements to rear-touch swipes. In-game, set Other → Options → Scratch Target to Rear Touch Pad or Both.
+- Upstream reports testing on Vita 1000 and PSTV, but does not state firmware versions. The repository does not declare a license and the release asset has no published SHA-256 in the GitHub API response.
+- Keep discovery-only until license, payload digest, regional sections and input-plugin conflicts are reviewed.
+
+### coldboot_reset — unverified source, not installable
+
+- Brewology lists v1.0.0 (module v1.2), published 2026-11-20, with SHA-256 3261074a2aabbffdb4e7ddf7b55e6f0f56796163967ecc62cceee42ee5a57b38 for coldboot_reset.skprx.
+- The listing describes a single automatic cold reset after a genuine power-on, with bypass controls and a log file. These are third-party listing claims, not independently verified hardware results.
+- The listing's upstream GitHub source link currently returns 404. Author-controlled source and license are therefore unresolved. Keep this record explicitly unverified and do not mirror or install it until the source and binary are independently authenticated.
+
+### Quick Menu and connectivity cross-check
+
+- QuickMenuReborn and QuickLauncher are already separate active catalogue records; QuickLauncher is an add-on using the QuickMenuReborn framework, not a second copy of the framework.
+- Quick Menu Plus is also already present as a distinct menu-enhancement plugin.
+- ftpeverywhere is already present in the active catalogue and provides a background FTP service; it is not a Quick Menu widget.
+- No authoritative Vita project named exactly "Connect Everywhere" was identified in this pass. Do not alias that name to ftpeverywhere or QuickMenuReborn without an exact source URL.
+
 ## AutoPlugin 2 integration findings
 
 The active installer already supports a third payload path and a third taiHEN section during a fresh install. The online updater did not download or copy path3, so a plugin with a Settings module could receive only its first two modules during an online update. The updater now handles the third module for both new catalogue downloads and existing-plugin updates, and restores the section3 entry when missing.
