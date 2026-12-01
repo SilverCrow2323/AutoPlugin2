@@ -45,4 +45,5 @@ The VPK builder passed a shell syntax check and a packaging smoke test with a st
 - Package Screenshot NoShard with its correct `NPXS10036` load section.
 - Package UnityTweaks, Framecapper, novsync, VitaBrightEX and the other candidates individually after source and firmware review.
 - Update Turbo Storage to v0.4.0 and Wi-Fi Turbo to v0.7.2 only after all new modules and their taiHEN sections are included.
+- Recomputed CRC32 for the packaged Turbo Storage, Wi-Fi Turbo, LiveArea NoLimits and VitaBtFix payloads; all seven checked values match their catalogue metadata. This is asset-integrity verification only, not a Vita runtime test.
 - The full row-by-row metadata and upstream version audit of all Vita and PSP entries remains in progress.
