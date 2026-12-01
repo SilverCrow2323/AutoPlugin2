@@ -93,7 +93,7 @@ local function hcc_mount_editor()
         end
     end
     local current = {}
-    for i=1,#targets do current[targets[i].name] = "none" end
+    for i=1,#targets do current[targets[i].name] = targets[i].source or "none" end
     if files.exists(config_path) then
         local data = files.read(config_path) or ""
         for line in data:gmatch("[^\\r\\n]+") do
@@ -174,7 +174,7 @@ local function hcc_mount_editor()
                             end
                         end
                     end
-                    local content = table.concat(output,"\\n").."\\n"
+                    local content = table.concat(output,"\n").."\n"
                     local previous = files.read(config_path)
                     if previous and time_machine and time_machine.snapshot then
                         if not time_machine.snapshot("before_storage_mount_edit",previous) then
@@ -218,7 +218,7 @@ local function hcc_install_storagemgr()
         os.dialog("StorageMgr is already detected. Use Mount Configuration to edit its existing storage_config.txt file.", "StorageMgr")
         return
     end
-    if not os.message("Install StorageMgr v3.2?\n\nThis downloads the official kernel module, backs up any existing target files, adds the KERNEL entry and requires a reboot. It does not format the microSD card.",1) then return end
+    if os.message("Install StorageMgr v3.2?\n\nThis downloads the official kernel module, backs up any existing target files, adds the KERNEL entry and requires a reboot. It does not format the microSD card.",1) ~= 1 then return end
 
     local folder = "ux0:data/AUTOPLUGIN2/downloads/"
     files.mkdir("ux0:data/AUTOPLUGIN2/")
