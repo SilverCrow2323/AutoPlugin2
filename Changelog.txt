@@ -1,4 +1,7 @@
 # Unreleased — 2026-12-01
+- Added Project DIVA F2nd 60 FPS and Project DIVA f rear-touch emulator as separate discovery-only game-specific taiHEN records with regional title IDs.
+- Added coldboot_reset as an explicitly unverified, non-installable lead because the linked upstream source is unavailable; retained the third-party SHA only as provenance, not as verified payload integrity.
+- Cross-checked QuickMenuReborn/QuickLauncher/Quick Menu Plus and ftpeverywhere against the active catalogue; did not create duplicates or guess a Connect Everywhere identity.
 - Added a source-backed discovery register for current Vita plugins, companion VPK utilities, legacy replacements and unresolved candidates.
 - Fixed online plugin updates to download and install a third taiHEN module and preserve its third-section Settings entry.
 - Extended catalogue identity and validation to cover path3/section3 contracts.
