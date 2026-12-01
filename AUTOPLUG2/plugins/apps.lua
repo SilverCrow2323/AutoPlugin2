@@ -283,6 +283,7 @@ homebrew_apps = {
     {
         name = "Sharpscale Configurator",
         author = "cuevavirus",
+        requires_plugin = "sharpscale.skprx",
         version = "1.5.0",
         updated = "2020-06-13",
         category = "Plugin Companion",
