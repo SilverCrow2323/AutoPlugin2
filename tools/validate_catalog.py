@@ -6,9 +6,10 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import stat
 import sys
 import unicodedata
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 FIELD_RE = re.compile(
@@ -121,6 +122,24 @@ def parse_fields(entry: str) -> dict[str, str]:
     return fields
 
 
+def _payload_state(payload_root: Path, relative: str) -> str:
+    """Inspect a bundled payload without following symlinks."""
+    absolute_root = payload_root.absolute()
+    for component in reversed((absolute_root, *absolute_root.parents)):
+        if component.is_symlink():
+            return "symlinked"
+    current = payload_root
+    for part in PurePosixPath(relative).parts:
+        current = current / part
+        if current.is_symlink():
+            return "symlinked"
+    try:
+        mode = current.lstat().st_mode
+    except OSError:
+        return "missing"
+    return "regular" if stat.S_ISREG(mode) else "not-regular"
+
+
 def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
     entries = [parse_fields(raw) for raw in extract_plugin_entries(source)]
     errors: list[str] = []
@@ -172,6 +191,7 @@ def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
                     unicodedata.category(character) in {"Cc", "Cf", "Cs"}
                     for character in normalized
                 )
+                or normalized != unicodedata.normalize("NFC", normalized)
             ):
                 errors.append(f"entry {index}: unsafe {key} path {value!r}")
                 continue
@@ -185,7 +205,12 @@ def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
                 continue
             payload_spellings[folded_path] = normalized
             payload_users.setdefault(value, []).append(fields.get("name", f"entry {index}"))
-            if not (payload_root / normalized).is_file():
+            state = _payload_state(payload_root, normalized)
+            if state == "symlinked":
+                errors.append(f"entry {index}: {key} payload traverses a symbolic link: {value}")
+            elif state == "not-regular":
+                errors.append(f"entry {index}: {key} payload is not a regular file: {value}")
+            elif state == "missing":
                 warnings.append(
                     f"entry {index}: {key} payload is not bundled locally: {value}"
                 )
