@@ -66,6 +66,9 @@ The VPK builder passed a shell syntax check and a packaging smoke test with a st
 - Important boundary: this screen is an informational catalogue only. None of these VPK assets has been imported into the AutoPlugin2 package or marked installable. Exact package retrieval, hash verification, installation and removal tests are required before enabling those actions.
 
 
+- Added VitaForge v0.1.16 (2026-11-30) as a current homebrew store and plugin manager; documented its beta plugin-management feature, profiles, dependency warnings, config backups and verified release SHA-256.
+- Updated VitaTweakBox from the older 3.0 listing to upstream v3.1, with exact VPK filename, title ID and SHA-256; documented its integrated Plugin Manager, Theme Manager and HomebrewUpdate/HomebrewPatch support.
+
 ### December 2026 app catalogue refinement
 
 - The Homebrew Apps & Managers screen now shows title ID, version, package/module filename, destination or taiHEN section, and a concise status warning for the selected entry.
