@@ -59,3 +59,11 @@ Acceptance: interrupted operations leave the prior configuration recoverable; no
 - [x] Detect case-only payload path collisions while preserving exact shared-payload variants as review warnings.
 - [x] Add host regressions for ambiguous path components and case-folded collisions.
 - [ ] Continue evidence-backed upstream/firmware/dependency review; this static audit does not install plugins or prove Vita/PSTV compatibility.
+
+
+## 2026-12-01 — bundled plugin payload provenance
+
+- [x] Inspect payload references with lstat-based checks and reject symlinked roots, parent components and payload files.
+- [x] Reject non-NFC payload path spellings and non-regular payload objects.
+- [x] Add host regressions for file symlinks, root symlinks and decomposed Unicode paths.
+- [ ] Verify each bundled binary's upstream source, license and version independently; a local regular file is not proof of publisher authenticity.
