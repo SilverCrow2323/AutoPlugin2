@@ -529,8 +529,8 @@ function autoplugin()
 
 			tb_cop[i].len = screen.print(40,y, tb_cop[i].name, 1.0,color.white,color.blue:a(175),__ALEFT)
 			local markers = {}
-			if tb_cop[i].companion_vpk or tb_cop[i].vpk or tb_cop[i].down then markers[#markers+1] = "VPK" end
-			if tb_cop[i].config or tb_cop[i].settings_file or tb_cop[i].settings_file2 or tb_cop[i].dl then markers[#markers+1] = "DATA" end
+			if tb_cop[i].companion_vpk or tb_cop[i].vpk or tb_cop[i].down or tb_cop[i].companion_vpk_asset then markers[#markers+1] = "VPK" end
+			if tb_cop[i].config or tb_cop[i].settings_file or tb_cop[i].settings_file2 or tb_cop[i].data_path or tb_cop[i].data_paths or tb_cop[i].configpath or tb_cop[i].dl then markers[#markers+1] = "DATA" end
 			if tb_cop[i].update_available or tb_cop[i].upstream_version then markers[#markers+1] = "UPDATE" end
 			local marker_text = table.concat(markers,"  |  ")
 			if marker_text ~= "" then screen.print(900,y+16,marker_text,0.54,(tb_cop[i].update_available or tb_cop[i].upstream_version) and color.orange or color.yellow,color.blue,__ARIGHT) end
