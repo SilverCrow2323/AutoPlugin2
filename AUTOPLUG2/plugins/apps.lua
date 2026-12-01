@@ -54,6 +54,7 @@ homebrew_apps = {
     },
     {
         name = "Better Homebrew Browser",
+        updated = "2026-11-02", category = "Homebrew Store",
         author = "Ibrahim778",
         version = "1.46",
         type = "homebrew_store",
@@ -74,6 +75,7 @@ homebrew_apps = {
     },
     {
         name = "Custom Boot Splash Manager / CBS-Manager",
+        updated = "2019-10-15", category = "Boot Tools",
         author = "SKGleba",
         version = "3.1",
         type = "legacy_boot_manager",
@@ -112,6 +114,7 @@ homebrew_apps = {
     },
     {
         name = "VitaForge",
+        updated = "2026-11-30", category = "Homebrew Store & Plugin Manager",
         author = "josephinoo",
         version = "0.1.16",
         type = "homebrew_store_and_plugin_manager",
@@ -126,6 +129,7 @@ homebrew_apps = {
     },
     {
         name = "VitaTweakBox",
+        updated = "2026-08-28", category = "Utility Toolbox",
         author = "BenMitnicK / BMK-Studio",
         version = "3.1",
         type = "standalone_toolbox_with_plugin_manager",
@@ -168,6 +172,7 @@ homebrew_apps = {
     },
     {
         name = "VitaUSBStream",
+        updated = "2026-09-10", category = "USB Streaming",
         author = "BenMitnicK / BMK-Studio",
         version = "1.4",
         type = "standalone_usb_streaming_app_with_plugin",
@@ -184,6 +189,7 @@ homebrew_apps = {
 
     {
         name = "NestFolder",
+        updated = "Not verified", category = "LiveArea Utility",
         author = "Rinnegatamante",
         version = "1.0.3",
         type = "standalone_livearea_utility",
@@ -197,6 +203,7 @@ homebrew_apps = {
     },
     {
         name = "Caffeine for Vita Installer",
+        updated = "Not verified", category = "Plugin Installer",
         author = "M-Essa11",
         version = "1.0.1",
         type = "vpk_plugin_installer",
@@ -216,6 +223,7 @@ homebrew_apps = {
     },
     {
         name = "FTP for Vita Installer",
+        updated = "Not verified", category = "Plugin Installer",
         author = "M-Essa11",
         version = "1.0.0",
         type = "vpk_plugin_installer",
@@ -235,6 +243,7 @@ homebrew_apps = {
     },
     {
         name = "EQVita",
+        updated = "Not verified", category = "Plugin Companion",
         author = "shev0k",
         version = "1.14.0",
         type = "equalizer_companion_app",
@@ -254,6 +263,7 @@ homebrew_apps = {
     },
     {
         name = "Apollo Save Tool",
+        updated = "Not verified", category = "Save Manager",
         version = "2.4.0",
         type = "standalone_save_manager",
         source = "https://www.psx-place.com/resources/categories/utilities-apps.35/",
