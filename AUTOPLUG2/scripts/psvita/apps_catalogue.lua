@@ -62,6 +62,21 @@ local function draw_app_icon(app, icon, x, y)
 end
 
 local function app_install(app, reinstall)
+    if app.required_firmware then
+        local firmware = tostring(os.swversion() or "")
+        local allowed = false
+        for required in tostring(app.required_firmware):gmatch("[^/]+") do
+            if firmware:find(required,1,true) then allowed = true end
+        end
+        if not allowed then
+            os.dialog("This installer is intended for firmware "..app.required_firmware..". Detected system version: "..firmware..". The download/install action has been blocked.",app.name)
+            return
+        end
+    end
+    if app.requires_enso and not (files.exists("ur0:tai/boot_config.txt") or files.exists("vs0:tai/boot_config.txt")) then
+        os.dialog("YAMT requires an active Ensō installation. No Ensō boot configuration was detected. Do not install YAMT on this system until Ensō is installed and verified.",app.name)
+        return
+    end
     if app.requires_plugin and not (tai.find("KERNEL",app.requires_plugin) or tai.find("ALL",app.requires_plugin)) then
         os.dialog("Install the required plugin first: "..app.requires_plugin,app.name)
         return
@@ -117,6 +132,23 @@ local function app_install(app, reinstall)
     else
         os.message("Install request completed. Check the LiveArea bubble.")
     end
+end
+
+function install_catalogue_app_by_id(title_id)
+    if type(homebrew_apps) ~= "table" then return false end
+    for i=1,#homebrew_apps do
+        local app = homebrew_apps[i]
+        if app.title_id == title_id then
+            if app_is_installed(app) then
+                os.message(app.name.." is already installed. Open the app catalogue to reinstall or inspect it.")
+                return true
+            end
+            app_install(app,false)
+            return true
+        end
+    end
+    os.message("The requested installer is not registered in the application catalogue.")
+    return false
 end
 
 local function app_uninstall(app)
