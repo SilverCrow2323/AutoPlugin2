@@ -528,6 +528,13 @@ function autoplugin()
 			if i == scr.sel then draw.offsetgradrect(3,y-9,944,33,color.shine:a(75),color.shine:a(135),0x0,0x0,21) end
 
 			tb_cop[i].len = screen.print(40,y, tb_cop[i].name, 1.0,color.white,color.blue:a(175),__ALEFT)
+			local markers = {}
+			if tb_cop[i].companion_vpk or tb_cop[i].vpk or tb_cop[i].down then markers[#markers+1] = "VPK" end
+			if tb_cop[i].config or tb_cop[i].settings_file or tb_cop[i].settings_file2 or tb_cop[i].dl then markers[#markers+1] = "DATA" end
+			if tb_cop[i].update_available or tb_cop[i].upstream_version then markers[#markers+1] = "UPDATE" end
+			local marker_text = table.concat(markers,"  |  ")
+			if marker_text ~= "" then screen.print(900,y+16,marker_text,0.54,(tb_cop[i].update_available or tb_cop[i].upstream_version) and color.orange or color.yellow,color.blue,__ARIGHT) end
+			if tb_cop[i].catalogue_category then screen.print(45,y+16,tb_cop[i].catalogue_category,0.54,color.green,color.blue,__ALEFT) end
 			if tb_cop[i].catalogue_experimental then
 				screen.print(900,y,"[EXPERIMENTAL]",0.72,color.orange,color.blue,__ARIGHT)
 			elseif tb_cop[i].legacy == true then
