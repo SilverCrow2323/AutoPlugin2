@@ -31,11 +31,13 @@ end
 
 local function app_icon(app)
     if not app.title_id then return nil end
-    local path = "ux0:app/"..app.title_id.."/sce_sys/icon0.png"
-    if files.exists(path) then
-        local icon = image.load(path)
-        if icon then icon:resize(38,38) end
-        return icon
+    local paths = {"ux0:app/"..app.title_id.."/sce_sys/icon0.png","ur0:app/"..app.title_id.."/sce_sys/icon0.png"}
+    for i=1,#paths do
+        if files.exists(paths[i]) then
+            local icon = image.load(paths[i])
+            if icon then icon:resize(38,38) end
+            return icon
+        end
     end
     return nil
 end
@@ -135,7 +137,7 @@ function homebrew_apps_menu()
         wave:blit(0.7,50)
 
         draw.fillrect(0,0,960,55,color.shine:a(15))
-        screen.print(480,20,"HOME BREW APPS & MANAGERS",1.0,color.white,color.blue,__ACENTER)
+        screen.print(480,20,"HOMEBREW APPS & MANAGERS",1.0,color.white,color.blue,__ACENTER)
 
         local y = 78
         for i=scroll.ini,scroll.lim do
