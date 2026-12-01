@@ -156,11 +156,39 @@ Source: [Brewology v1.0.1 listing](https://store.brewology.com/vita/vitahomebrew
 
 Sources: [upstream README](https://github.com/BMK-Studio/VitaUSBStream), [v1.4 release](https://github.com/BMK-Studio/VitaUSBStream/releases/tag/1.4), [PSX-Place resource](https://psx-place.com/resources/vitausbstream.1759/).
 
+## Full-suite managers and plugin-aware stores
+
+### VitaForge 0.1.16 — josephinoo
+
+- Type: native Rust homebrew catalogue, installer and plugin manager.
+- Latest release found: v0.1.16, published 2026-11-30.
+- VPK: `vitaforge.vpk`, title ID `VITAFORGE`, 6,948,453 bytes.
+- SHA-256: `d93a051634fb23d54e01ac30f19ab49a49c0b48aeff38d96992aa3cd5ae7ce7a`.
+- Installs homebrew, PSP/PS1 content and taiHEN plugins; plugin modules are registered with taiHEN.
+- Plugin manager was introduced as **BETA** in v0.1.11: manage plugins from Settings → Plugins, enable/disable/reorder/remove, support global and per-title scopes, save/apply/import/export profiles, warn about dependencies, back up config.txt before edits, and restore the old module if a plugin update fails verification.
+- The v0.1.16 release adds encrypted chat, safer app updates and UI/catalogue improvements. Its release notes say PSP/PS1 install target support is new and not yet hardware-verified.
+- Safety: upstream specifically warns that the plugin manager is beta and recommends backing up `config.txt`. Do not equate its 2026-11-30 VPK release with a hardware test of every feature.
+- AutoPlugin2 status: discovery only; VPK hash is recorded but the asset has not been imported or tested here.
+
+Sources: [VitaForge repository](https://github.com/josephinoo/vitaForge), [v0.1.16 release](https://github.com/josephinoo/vitaForge/releases/tag/v0.1.16), [Brewology versions](https://store.brewology.com/vita/vitaforge/versions/).
+
+### VitaTweakBox 3.1 — BenMitnicK / BMK-Studio
+
+- Type: modified VitaShell-based standalone VPK with integrated plugin and theme managers.
+- Latest upstream release found: 3.1 (2026-08-28); the PSX-Place/Brewology 3.0 listing is behind the GitHub release.
+- VPK: `VTBX00001-03.10-VitaTweakBox.vpk`, title ID `VTBX00001`, 44,874,303 bytes.
+- SHA-256: `d8a0a9aa1368b59bf69adcb3759553c421f83f5b164de066f07c3156f6b978e4`.
+- Features: modified VitaShell, Plugin Manager, Theme Manager, file viewers, PDF/MOBI/AZW and archive book reader, AT9/AT3 music player, custom background music, HomebrewUpdate status integration and HomebrewPatch integration.
+- v3.1 release notes specifically mention improved HomebrewUpdate and HomebrewPatch module version handling.
+- AutoPlugin2 status: discovery only; VPK is 44.9 MB and has not been imported, hash-checked locally or tested for install/uninstall here.
+
+Sources: [VitaTweakBox repository](https://github.com/BMK-Studio/VitaTweakBox), [v3.1 release](https://github.com/BMK-Studio/VitaTweakBox/releases/tag/3.1), [Brewology listing](https://store.brewology.com/vita/vitatweakbox/).
+
 ## Further PSX-Place discovery candidates
 
 These entries surfaced in PSX-Place's current Vita resource categories and need individual source/package audits before automated installation:
 
-- VitaTweakBox 3.0 — all-in-one Vita toolbox VPK; app category, not plugin.
+- Other PSX-Place candidates remain discovery-only pending package audit: OpenNow Vita 0.3.0, GreenVita 0.1.8, VivoTube, ViTube Music, RetroFlow Launcher, SwitchView UI, Custom Themes Manager and Apollo Save Tool.
 - VitaTweakBox 3.0 — all-in-one Vita toolbox VPK; app category, not plugin.
 - OpenNow Vita 0.3.0 — GeForce NOW client VPK.
 - GreenVita 0.1.8 — Xbox Cloud Gaming client VPK.
