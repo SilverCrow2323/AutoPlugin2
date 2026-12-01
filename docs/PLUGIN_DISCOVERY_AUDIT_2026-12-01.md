@@ -181,3 +181,12 @@ The user supplied `coldboot_reset.skprx`; its exact size is 6,565 bytes and SHA-
 Installation target: `ur0:tai/coldboot_reset.skprx`, under `*KERNEL`. Requires HENkaku Ensō. The plugin performs one automatic cold reset after genuine full power-on; it skips manual reboot and standby resume. Hold SELECT or R during startup to skip this reset once; hold L to bypass all taiHEN plugins. Log: `ur0:tai/coldboot_reset.log`.
 
 The uploaded binary was hash-verified, but is not bundled as a binary file in the repository; the installer retrieves the matching payload from Brewology at installation time. Device-side download and boot behavior still require Vita testing.
+
+
+## Integration milestone 2 — VPK installer companions and storage safety — 2026-12-01
+
+- **ComboPeel v1.1:** registered its official `ComboPeel.vpk` in the standalone Apps catalogue with release asset size (94,035 bytes) and GitHub SHA-256. The existing kernel-module row remains manual-only in the plugin installer; the VPK is the preferred path because its own installer backs up `config.txt`, adds/removes the `*KERNEL` line and requests reboot. Upstream hardware test: Vita 2000 / 3.65 Ensō; Vita 1000 remains unverified. Unsafe Homebrew must be enabled.
+- **Accessory Mount Plugin v0.1.6:** registered its official installer VPK (182,032 bytes; SHA-256 recorded) as a standalone Apps entry. Firmware list is restricted to 3.60, 3.65, 3.67 and 3.68. Explicitly identified as a PSVSD accessory-port solution for Vita 1000, not SD2Vita and not a YAMT replacement. Added an installer preflight block for an active `psvsd_am.skprx` legacy driver. The VPK itself manages the Settings module, kernel driver, config backup and uninstall.
+- **Quick Menu Minus v1.0.0:** already present in `plugins.lua` as a direct-installable `*main` plugin, with verified release size/hash and an explicit conflict with Quick Menu Plus. No duplicate row was added.
+
+The app installer now enforces declared `conflicts` before downloading an app installer VPK. Package size and SHA-256 are checked when the ONElua runtime exposes the relevant helpers; the UI warns when cryptographic verification is unavailable. No Vita hardware test was performed by this integration task.
