@@ -96,7 +96,8 @@ function menu_personalize()
 	end
 
 	if tai.find("main",path_tai.."TrImpose.suprx") then
-		table.insert(menu, { text = "Trimpose",	    desc = LANGUAGE["MENU_EXTRAS_TRANSP_IMPOSE"],	funct = customTransImpose_callback })
+		table.insert(menu, { text = "Trimpose — Overlay Transparency", desc = LANGUAGE["MENU_EXTRAS_TRANSP_IMPOSE"], funct = customTransImpose_callback,
+			guide = "Adjust the transparency level used by the Trimpose plugin. AutoPlugin2 stores the numeric value in ur0:data/trimpose.txt. Change it gradually and compare the display after each restart. If the overlay becomes difficult to read, restore the previous value or your backup." })
 	end
 
 	if tai.find("KERNEL","storagemgr.skprx") then
@@ -147,6 +148,11 @@ function menu_personalize()
 		end
 
 		if buttons.cancel then break end
+        if buttons.triangle then
+			local selected = menu[scroll.sel]
+			personalize_guide(selected.text, selected.guide or "A detailed guide will be added after this plugin's settings and safe value ranges have been verified.")
+		end
+
         if buttons.accept then
 
 			if back then back:blit(0,0) end
