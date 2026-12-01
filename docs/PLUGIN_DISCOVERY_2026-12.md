@@ -153,3 +153,202 @@ The following existing resource files were fetched from the feature branch and t
 | `vitabtfix.skprx` | `0xab34f2aa` | PASS |
 
 This validates the identity of those repository assets against the catalogue's stored CRC values. It does not validate runtime behavior or replace installation tests on a Vita.
+
+
+## Brewology full-index pass — 2026-12-01
+
+The current Brewology Vita Plugins index exposes **213 packages across nine pages**. All nine listing pages were reviewed in this pass. The index is a discovery source, not a clean list of 213 unique, current, taiHEN-installable modules: it includes VPK installers, zipped multi-file distributions, per-title patches, old releases, forks and package variants. Each candidate therefore needs a type and payload audit before being exposed as an install action.
+
+### Newly surfaced entries to integrate or explicitly classify
+
+| Entry | Brewology version | Package type / first classification | Integration decision |
+|---|---:|---|---|
+| UnityTweaks | 1.0 | SUPRX | Discovery; inspect module and title scope |
+| vita-memio | 1.6.0 | ZIP + tester VPK; three plugin modules | High priority; multi-module storage plugin |
+| CPU Tweaks | 2.0.1 | SKPRX | High priority; config file required |
+| Project Diva F2nd 60FPS | 1.0.0 | SUPRX | Per-title patch; title ID required |
+| Bluetooth Turbo | 0.2.0 | SUPRX + SKPRX | High priority; optional codec modules and conflicts |
+| coldboot | 1.0.0 | SKPRX | Discovery; boot-sensitive |
+| PadUnlock | 1.0.1 | SKPRX | Discovery; controller compatibility |
+| Start Screen Music | 1.1.4 | SUPRX | Discovery; LiveArea audio |
+| ComboPeel | 1.1 | VPK + SKPRX | VPK-assisted plugin package; inspect installer workflow |
+| Accessory Mount Plugin | 0.1.6 | VPK | Installer VPK for PSVSD accessory-port storage |
+| LiveArea No Confirmation | 1.1.0 | SUPRX | Discovery; LiveArea |
+| NoLockScreen | 1.0.0 | SUPRX | New standalone release; replaces old firmware-specific variants |
+| DMR | 1.00 | SKPRX | Discovery; homebrew memory budget extension |
+| VitaCam | 0.1.0 | SKPRX + SUPRX | Discovery; camera hook and app component |
+| vitastream | 2.3 | SKPRX | Two alternative builds; diagnostic replaces normal |
+| VitaDock++ | 1.5.2 | SKPRX | Dock integration; dependency/order review |
+| RePad | 1.0 | SKPRX | Controller stack; conflict with VitaControl/ds4vita |
+| Quick Menu Minus | 1.0.0 | SUPRX | Discovery; Quick Menu patch |
+| VITA4 | 1.0.0 | SKPRX | Discovery; inspect target and behavior |
+| Screenshot NoShard | 1.2.0 | SUPRX | Verified target section `*NPXS10036` |
+| VITA5 | 1.0.0 | SKPRX | Discovery; inspect target and behavior |
+| PasteUnlockFix | 1.0 | SUPRX | Newer paste/clipboard fix variant; compare with PasteUnlock |
+| reVita Extended | 1.1 | SKPRX + SUPRX | Compare against reVita; avoid duplicate hooks |
+| Adrenaline Disc Swap | 0.2.0 | PRX | PSP/Adrenaline scope |
+| UMD Driver Probe | 0.1.0 | PRX | PSP/Adrenaline diagnostic |
+| PluginRPC | pre-release | SUPRX | Experimental developer interface |
+| ps-vita-mqtt | 0.1.3 | SUPRX | Network/automation; inspect broker config |
+| pngshot-ssu | 1.0.0 | SUPRX | Screenshot fork; compare with pngshot |
+| Vita MP4 Recorder | 0.5 | SKPRX + SUPRX | Capture stack; conflict/overlap with vitastream |
+| novsync | 1.0 | SUPRX | Per-title VSync control |
+| CheatDevice Remastered | 1.0h3 | VPK | VPK-installed cheat tool; not a bare taiHEN row |
+| VitaScrob | Public | SUPRX | Discovery; metadata/scrobbling |
+| ViXEn | 2.0 | SKPRX | Compatibility/controller framework; compare fork |
+| Vita2TV USB Fix | 0.1.0 | SKPRX | PSTV/USB hardware-specific |
+| ViXEn (abduct) | pre-release | SKPRX | Experimental fork; do not merge with stable ViXEn |
+| ds4vita Japanese Layout Edition | 1.0 | SKPRX | Variant of ds4vita; mutually exclusive |
+| uac-pstv | 1.4 | SKPRX | PSTV-only audio |
+| VitaBtFix | 1.1 | SKPRX | Already present; audit bundled version |
+| psvita-usb-audio-midi | 0.2 | SKPRX | Experimental USB audio/MIDI |
+| reVita Extended | 1.1 | SKPRX + SUPRX | Variant, not a separate independent install |
+| Adrenaline Disc Swap | 0.2.0 | PRX | PSP plugin |
+| UMD Driver Probe | 0.1.0 | PRX | PSP diagnostic plugin |
+| https_checks_disable | 1.02 | SUPRX | Legacy/advanced network check override |
+| AnalogsEnhancer MOD | — | SKPRX | Fork/variant; compare with AnalogsEnhancer |
+| USBDisable | 3.03 | SUPRX | System USB control |
+| NoTrpDrm | 1.1 | SUPRX | Trophy-related plugin; verify exact function before aliasing |
+| Vitc | 0.0.1 | SKPRX | Discovery; inspect source |
+| Tvikey | 1.0 | SKPRX | Discovery; inspect source |
+| ViBeS | 1.0 | SUPRX | Discovery; inspect source |
+| ds3ext | 1.0 | SKPRX | DualShock 3 extension |
+| MAFU-I | 2.0-Alpha.1 | SKPRX | Experimental |
+| VitaBilinear | 1.0 | SUPRX | Graphics filtering |
+| MK9HookVita | 0.1 | SUPRX | Game-specific hook |
+| VITABatteryPlus | 1.8 | SUPRX | Battery overlay; compare with existing battery plugins |
+| Walk | 1.0 | SUPRX | Discovery; inspect scope |
+| Vita Recorder | 0.1.1 | SUPRX | Capture plugin |
+| Mac address spoofer | 1.0 | SKPRX | Alias/variant review against vita-macspoofer |
+| DS4Ambi | 1.0 | SKPRX + SUPRX | Controller/ambient lighting |
+| hbRedirect | 1.0 | SUPRX | Homebrew redirect |
+| Moonshine | 1.0 | VPK | VPK-managed utility; not assumed taiHEN module |
+| MiniVitaTV | 0.5 | SKPRX | PSTV / Vita TV feature |
+| Virtual mass storage | 1.40 | SKPRX | USB mass-storage feature |
+| TrophyShot | 1.1.1.1 | SUPRX | Trophy screenshot hook |
+| Vita-SysDualTouch | 0.1 | SKPRX | System dual-touch |
+| BootMenu | 0.2 | SKPRX | Boot-sensitive |
+| GE Patch | 0.2 | PRX | PSP/Adrenaline scope |
+| Trigger Remap | 1.0 | VPK + SUPRX | VPK-assisted remapping |
+| Vita-BootSound | 1.0 | SUPRX | Boot audio |
+| RemasteredControls | — | PRX | Game-specific / PSP-style controls |
+| LowMemMode | 1.2 | SUPRX | System memory behavior |
+| ftpeverywhere | 1.0 | SUPRX | FTP server; conflicts with FTP for Vita on port 1337 |
+| VitaPresence | 1.0.0 | SKPRX | System presence |
+| SharedFb-PSV | 1.0 | SUPRX | Framebuffer sharing |
+| QuickVolume | 1.2.1 | SUPRX | Quick Menu volume control |
+| Quick Power | 1.1.0 | SUPRX | Quick Menu power |
+| QAscreenshot | 1.1 | SUPRX | Screenshot variant |
+| MusicNonStop | 1.0 | SUPRX | Audio playback behavior |
+| DolcePolce | 1.0 | SUPRX | PSTV-specific feature |
+| DerInClocKS | 1.0 | SKPRX | Clock/CPU utility |
+| psvgamesd | 2.0 | SKPRX | Storage driver; inspect against current storage stacks |
+| reSkype | 1.0 | SUPRX | Legacy application-specific plugin |
+| VitaCheat | Z06 | VPK | VPK installer and plugin payload; existing variant audit |
+| NoPsmWhitelist | 1.0 | SKPRX | PSM compatibility |
+| LOLIcon | 1.0.1.1 | SKPRX | Legacy overclock manager; prefer maintained alternatives |
+| ShipLog | 2.0 | VPK + SKPRX | VPK-assisted plugin |
+| Framecounter | 1.2 | SUPRX | Frame-rate overlay |
+| DynClockVita | 1.0 | SUPRX | Dynamic clock |
+| VitaStorage | 0.1 | SKPRX | Storage-related; verify overlap |
+| Download Enabler | 5.0 | SUPRX | Download restriction override |
+| noPsLock | 1.0 | SUPRX | Lock/PSN-related patch; verify against NoLockScreen |
+| SoundPlayDisable | 1.0 | SUPRX | Audio behavior |
+| HENkaku Settings Mod | 1.0 | SUPRX | Settings modification |
+| Vita-FPS | 1.0 | SUPRX | FPS overlay |
+| Uclockvita | 1.0 | SUPRX | Legacy clock plugin |
+| ReNpDrm | 5-beta | SKPRX | Legacy DRM compatibility; avoid alongside newer DRM stacks |
+| VITA2PC | 0.2 | SUPRX | Remote streaming |
+| PSV-VSH-Menu Mod | 1.420-2 | SUPRX | Fork/variant; compare with PSV-VSH Menu |
+| SavedataPlus | 0.8 | SKPRX | Save-data plugin |
+| AdrBubbleBooter | 0.5 | SUPRX | Adrenaline bubble boot |
+| DSMotion | 1.2 | SKPRX + SUPRX | DS3 motion |
+| unmount | 1.0 | SKPRX | Storage mount control |
+| LastSeconds Fork | 1.1 | SUPRX | Fork; compare with LastSeconds |
+| TouchRemap | 1.1 | SUPRX | Touch input remap |
+| VITABattery | 1.4 | SUPRX | Legacy battery overlay |
+| Screenie | 1.1 | SUPRX | Screenshot plugin |
+| Freescreenshots | 1.0 | SUPRX | Screenshot restrictions |
+| ArkRightAnalog | 1.0 | SUPRX | ARK/PSP right analog |
+| WDNR | 1.0 | SUPRX | Network/DRM utility; inspect before inclusion |
+| Watermark Disabler | 1.0 | SUPRX | Screenshot watermark patch |
+| VitaFlux | 1.0 | SUPRX | Display/brightness |
+| History Wipe | 1.0 | SKPRX | System history utility |
+| hidmouse | 0.1 | SKPRX + VPK | HID mouse support and companion app |
+| c0ck bl0cker | 1.1 | SUPRX | Advertisement/content blocker |
+| ButtonSwap | 0.02 | SUPRX | Button remapping |
+| Better Amphetamin | 3.5-beta2 | SUPRX | Legacy overclock fork |
+| Amphetamin | 1.0 | SUPRX | Legacy overclock plugin |
+
+The table is a discovery ledger, not an instruction to install every item. Existing entries, duplicates, forks and obsolete builds must be reconciled against the active AutoPlugin2 rows before code integration. Entries that are unsafe, redundant, unmaintained or not actually taiHEN modules remain excluded or Legacy.
+
+### Explicitly requested VPK/installer cases
+
+#### vita-memio 1.6.0
+
+- Brewology classifies it under Plugins but its distribution is ZIP + tester VPK.
+- The actual plugin is three files: `vitamemio_kernel.skprx`, `vitamemio_hud.skprx`, `vitamemio.suprx`.
+- Destinations: all three in `ur0:tai/`; kernel module under `*KERNEL`, user module under `*NPXS10015`, HUD loads automatically.
+- The optional `vitamemio_tester.vpk` is a benchmark/diagnostic app, not the plugin itself.
+- Conflicts with Turbo Storage; do not install both.
+- Requires updating all three modules together; backup storage first. Upstream tested only one PCH-1000 on 3.65.
+- The current AutoPlugin2 installer only supports two explicit plugin paths per row. A third-module installation path and config behavior must be implemented and tested before enabling this entry.
+- Brewology source: https://store.brewology.com/vita/vita-memio/
+
+#### Caffeine for Vita 1.0.1
+
+- The VPK is an installer app (`CaffeineForVita.vpk`, title ID `CFNE00001`); the installed payload is `caffeine.suprx` plus `caffeine.png`.
+- It adds a sleep-prevention toggle to QuickMenuReborn.
+- Standalone mode requires QuickMenuReborn 2.5 loaded under `*main`; payload destination is `ur0:QuickMenuReborn/`.
+- Disable `NoSleep` when using Caffeine; otherwise the sleep behavior overlaps.
+- The VPK installer can install and configure the plugin; the VPK is not itself a taiHEN module.
+- Brewology source: https://store.brewology.com/vita/caffeine-for-vita/
+
+#### FTP for Vita 1.0.0
+
+- The VPK is an installer app (`FTPForVita.vpk`, title ID `FTPV00001`); it installs a Quick Menu plugin and includes QuickMenuReborn 2.5.
+- Standalone mode requires QuickMenuReborn 2.5 and installs `FTPForVita.suprx` plus `ftp_for_vita.png` in `ur0:QuickMenuReborn/`.
+- Remove/disable FTP Everywhere first: both use TCP port 1337.
+- Installer supports uninstall through the app (Square).
+- Brewology source: https://store.brewology.com/vita/ftp-for-vita/
+
+#### nestfolder 1.0.3
+
+- Brewology classifies this as a standalone Apps VPK (`nestfolder.vpk`, title ID `NESTF0001`), not a taiHEN plugin package.
+- Adds nested folders to LiveArea and supports firmware 3.60–3.74, including devkit/testkit according to its release notes.
+- It must not be inserted as a `.skprx`/`.suprx` plugin row. Keep it separate from the plugin installer registry.
+- Brewology source: https://store.brewology.com/vita/nestfolder/
+
+#### NoTrophyMsg / trophy notifications
+
+- AutoPlugin2 already contains a NoTrophyMsg row. Keep this as the user's requested trophy-notification suppression plugin; verify the exact payload and source version during the bundle audit.
+- Do not confuse it with NoTrpDrm, which is a different Brewology listing.
+
+#### DMR (not “DMP”)
+
+- Brewology lists DMR v1.00 by GrapheneCt, file `DMR.skprx`, installed under `*KERNEL` at `ur0:tai/DMR.skprx`.
+- It lets compatible homebrew request a larger main-memory budget (up to 381 MiB); it does nothing unless an app calls `sceAppMgrGrowMemory`.
+- The listing reports support for 3.55, 3.57, 3.60 and 3.65, with the developer having tested 3.65.
+- Source: https://store.brewology.com/vita/dmr/
+- The user mentioned “DMP”; DMR is the closest verified matching listing. Do not silently assume they are the same until the intended name is confirmed.
+
+#### FTP/Vita notification suppression clarification
+
+- Brewology's old AutoPlugin listing explicitly names NoTrophyMsg, and AutoPlugin2 already has that entry.
+- The new FTP for Vita is not a bare plugin download: the VPK installer includes QuickMenuReborn and supports uninstall.
+- Caffeine for Vita similarly uses an installer VPK and a QuickMenuReborn plugin payload.
+- NestFolder is a standalone LiveArea app, not a taiHEN plugin.
+
+### Brewology pages reviewed
+
+- Page 1: https://store.brewology.com/vita/plugins/
+- Page 2: https://store.brewology.com/vita/plugins/?page=2
+- Page 3: https://store.brewology.com/vita/plugins/?page=3
+- Page 4: https://store.brewology.com/vita/plugins/?page=4
+- Page 5: https://store.brewology.com/vita/plugins/?page=5
+- Page 6: https://store.brewology.com/vita/plugins/?page=6
+- Page 7: https://store.brewology.com/vita/plugins/?page=7
+- Page 8: https://store.brewology.com/vita/plugins/?page=8
+- Page 9: https://store.brewology.com/vita/plugins/?page=9
+
+The listing currently reports 213 plugin packages. The page scan identifies candidate gaps; it does not claim that all 213 are safe, unique, or appropriate for automatic installation.
