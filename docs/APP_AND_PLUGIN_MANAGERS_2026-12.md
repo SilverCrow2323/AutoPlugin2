@@ -188,15 +188,8 @@ Sources: [VitaTweakBox repository](https://github.com/BMK-Studio/VitaTweakBox), 
 
 These entries surfaced in PSX-Place's current Vita resource categories and need individual source/package audits before automated installation:
 
-- Other PSX-Place candidates remain discovery-only pending package audit: OpenNow Vita 0.3.0, GreenVita 0.1.8, VivoTube, ViTube Music, RetroFlow Launcher, SwitchView UI, Custom Themes Manager and Apollo Save Tool.
+- Apollo Save Tool 2.4.0 is the only additional standalone application candidate retained for evaluation. Other streaming, media, launcher and theme candidates are excluded from this AutoPlugin2 app-catalogue scope.
 - VitaTweakBox 3.0 — all-in-one Vita toolbox VPK; app category, not plugin.
-- OpenNow Vita 0.3.0 — GeForce NOW client VPK.
-- GreenVita 0.1.8 — Xbox Cloud Gaming client VPK.
-- VivoTube 1.3.3 — YouTube client VPK.
-- ViTube Music 1.3 — YouTube Music client VPK.
-- RetroFlow Launcher — retro-game launcher VPK.
-- SwitchView UI — shell/launcher customization VPK.
-- Custom Themes Manager — theme browser/installer VPK.
 - Apollo Save Tool 2.4.0 — save-management VPK.
 - Vita Plugins Manager / VITAPluginsManager — older per-title manager; keep separate from taiHEN plugin installation.
 
