@@ -309,11 +309,30 @@ function parse_mounts(devices, mounts, original)
 	return devices
 end
 
+-- SD2Vita driver overview. YAMT and StorageMgr are alternatives:
+-- never install one over the other or translate one driver's config into the other.
+local function sd2vita_driver_state()
+	local storage_mgr = tai.find("KERNEL", "storagemgr.skprx") ~= nil
+	local yamt_kernel = tai.find("KERNEL", "ur0:tai/yamt.skprx") ~= nil or tai.find("KERNEL", "yamt.skprx") ~= nil
+	local yamt_helper = tai.find("KERNEL", "ur0:tai/yamt_helper.skprx") ~= nil or tai.find("KERNEL", "yamt_helper.skprx") ~= nil
+	local yamt_settings = tai.find("NPXS10015", "ur0:tai/yamt.suprx") ~= nil or tai.find("NPXS10015", "yamt.suprx") ~= nil
+	local yamt_files = files.exists("ur0:tai/yamt.skprx") or files.exists("ur0:tai/yamt_helper.skprx")
+	return storage_mgr, (yamt_kernel or yamt_helper or yamt_settings or yamt_files)
+end
+
 function sd2vita()
-	if tai.find("KERNEL", "storagemgr.skprx") then
+	local storage_mgr, yamt = sd2vita_driver_state()
+	if storage_mgr and yamt then
+		os.dialog("Both StorageMgr and YAMT files or registrations were detected. These drivers are alternatives and must not be active together. AutoPlugin2 has stopped here without changing either driver. Review taiHEN config.txt and the Ensō boot configuration, then remove one driver with its own supported uninstaller.", "SD2Vita Driver Conflict")
+		return
+	elseif yamt then
+		os.dialog("YAMT is already installed. Keep YAMT as your SD2Vita storage driver, or uninstall it with the official YAMT installer before switching to StorageMgr. YAMT Lite and Full manage their mount settings in System Settings > Devices > Storage Devices. AutoPlugin2 will not install StorageMgr over YAMT.", "SD2Vita Driver: YAMT")
+		return
+	elseif storage_mgr then
 		if not files.exists("ur0:tai/storage_config.txt") then files.copy(path_plugins.."storage_config.txt", "ur0:tai") end
 		configure()
 	else
-		install()
+		os.dialog("No YAMT or StorageMgr driver was detected. You can install StorageMgr from this page. YAMT is the alternative driver and must be installed with its official installer. Use only one SD2Vita driver at a time.", "SD2Vita Driver Selection")
+		if os.message("Install StorageMgr as the SD2Vita driver?",1) == 1 then install() end
 	end
 end
