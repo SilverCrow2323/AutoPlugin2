@@ -114,6 +114,8 @@ def parse_fields(entry: str) -> dict[str, str]:
     fields: dict[str, str] = {}
     for match in FIELD_RE.finditer(entry):
         key, raw = match.group(1), match.group(2).strip()
+        if key in fields:
+            raise ValueError(f"duplicate Lua field: {key}")
         if raw.startswith(('"', "'")) and raw[-1:] == raw[:1]:
             value = raw[1:-1]
         else:
@@ -141,8 +143,13 @@ def _payload_state(payload_root: Path, relative: str) -> str:
 
 
 def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
-    entries = [parse_fields(raw) for raw in extract_plugin_entries(source)]
+    entries: list[dict[str, str]] = []
     errors: list[str] = []
+    for index, raw in enumerate(extract_plugin_entries(source), start=1):
+        try:
+            entries.append(parse_fields(raw))
+        except ValueError as exc:
+            errors.append(f"entry {index}: {exc}")
     warnings: list[str] = []
     seen_identity: set[tuple[str, ...]] = set()
     payload_users: dict[str, list[str]] = {}
