@@ -57,7 +57,9 @@ def load_registry_document(path: Path = REGISTRY, max_bytes: int = MAX_REGISTRY_
     if metadata.st_size > max_bytes:
         raise ValueError("registry exceeds %d-byte limit" % max_bytes)
     try:
-        payload = path.read_bytes()
+        descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+        with os.fdopen(descriptor, "rb") as stream:
+            payload = stream.read(max_bytes + 1)
     except OSError as exc:
         raise ValueError("registry cannot be read: %s" % exc) from exc
     if len(payload) > max_bytes:
