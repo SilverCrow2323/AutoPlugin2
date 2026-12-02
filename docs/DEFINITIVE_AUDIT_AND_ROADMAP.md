@@ -147,3 +147,10 @@ The current Customize menu is reused. System Settings-only plugins are excluded;
 ## HENkaku Control Center milestone
 
 The former SD2Vita menu entry is replaced by HENkaku Control Center. It reports the runtime firmware, active HENkaku/taiHEN session, detected Ensō boot configuration, storage driver conflicts, mount assignments and mounted partitions. It routes exploit guides by firmware, installs the compatible official installer VPKs, offers a guarded StorageMgr v3.2 installation, and provides a mount-point-first StorageMgr editor. Model/serial and Unsafe Homebrew status are explicitly marked unavailable where the current ONElua runtime cannot query them; no identifiers are fabricated or copied.
+
+
+## 2026-12-02 — full Lua syntax gate
+
+- [ ] Correctly normalize ONElua's != operator to Lua 5.1 ~= in temporary parser input.
+- [ ] Trigger the VPK workflow when the syntax-check script itself changes.
+- [ ] Confirm every bundled Lua source parses before the VPK is built; this remains a syntax-only check, not an ONElua runtime or physical Vita test.
