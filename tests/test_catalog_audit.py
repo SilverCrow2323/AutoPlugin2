@@ -173,5 +173,15 @@ class CatalogAuditTests(unittest.TestCase):
             report = audit_catalog(malformed, Path(temp))
         self.assertTrue(any("unsafe path" in item or "must name a supported plugin payload file" in item for item in report["errors"]))
 
+    def test_duplicate_lua_fields_are_reported_instead_of_silently_overwriting(self):
+        malformed = VALID.replace(
+            'name = "First -- still text"',
+            'name = "First -- still text", name = "Shadow"',
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            report = audit_catalog(malformed, Path(temp))
+        self.assertTrue(any("duplicate Lua field: name" in item for item in report["errors"]))
+
+
 if __name__ == "__main__":
     unittest.main()
