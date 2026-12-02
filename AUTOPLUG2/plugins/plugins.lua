@@ -21,7 +21,7 @@ plugins = {
   crc = 0x3ede7a18, v = "v1.2",  version = "0002", link = "https://raw.githubusercontent.com/Hack-Usagi/AnalogStickDisable/master/README.md", },
 { name = "AnalogStickDisable Right To Left by Yoti", id = "ANALOGDISABLERL.png", path = "AnalogStickDisable_RightToLeft.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_ANALOGSTICK2"], KEY = "INSTALLP_DESC_ANALOGSTICK2",
   crc = 0x368ef96e, v = "v1.2",  version = "0001", link = "https://raw.githubusercontent.com/Yoti/AnalogStickDisable/master/README.md", },
-{ name = "AnalogStickDisable Swap Left To Right by Yoti", id = "ANALOGDISABLESWAP.png", path = "AnalogStickDisable_SwapLeftAndRight.skprx", section = "KERNEL", version = "0001", desc = LANGUAGE["INSTALLP_DESC_ANALOGSTICK3"], KEY = "INSTALLP_DESC_ANALOGSTICK3",
+{ name = "AnalogStickDisable Swap Left To Right by Yoti", id = "ANALOGDISABLESWAP.png", path = "AnalogStickDisable_SwapLeftAndRight.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_ANALOGSTICK3"], KEY = "INSTALLP_DESC_ANALOGSTICK3",
   crc = 0x3b4c5ba0, v = "v1.2",  version = "0001", link = "https://raw.githubusercontent.com/Yoti/AnalogStickDisable/master/README.md", },
 { name = "cidSpoofer by Li", id = "CIDSPOOFER.png", path = "cidSpoof.skprx", section = "KERNEL", desc = LANGUAGE["INSTALLP_DESC_CIDSPOOF"], KEY = "INSTALLP_DESC_CIDSPOOF",
   crc = 0x9897db09, v = "v1.0",  version = "0001",  link = "https://silica.codes/Li/cidspoofer/raw/branch/master/README.md", },
