@@ -21,57 +21,102 @@ FIELD_RE = re.compile(
 PLUGIN_SUFFIXES = (".skprx", ".suprx", ".prx", ".vpk")
 
 
+def _long_bracket_opener(source: str, index: int):
+    """Return content offset and closing delimiter for Lua [=*[ strings."""
+    if index >= len(source) or source[index] != "[":
+        return None
+    cursor = index + 1
+    while cursor < len(source) and source[cursor] == "=":
+        cursor += 1
+    if cursor >= len(source) or source[cursor] != "[":
+        return None
+    equals = source[index + 1:cursor]
+    return cursor + 1, "]" + equals + "]"
+
+
 def strip_lua_comments(source: str) -> str:
-    """Replace Lua line/block comments with spaces, preserving quoted strings."""
+    """Replace Lua comments with spaces while preserving string contents."""
     out: list[str] = []
     i = 0
     state = "normal"
     quote = ""
+    long_close = ""
+
     while i < len(source):
         char = source[i]
         nxt = source[i + 1] if i + 1 < len(source) else ""
+
         if state == "normal":
             if char in ("'", '"'):
                 quote = char
                 state = "string"
                 out.append(char)
                 i += 1
-            elif char == "-" and nxt == "-" and source[i + 2:i + 4] == "[[":
-                state = "block"
-                out.extend("    ")
-                i += 4
             elif char == "-" and nxt == "-":
-                state = "line"
-                out.extend("  ")
-                i += 2
+                opener = _long_bracket_opener(source, i + 2)
+                if opener is None:
+                    state = "line"
+                    out.extend("  ")
+                    i += 2
+                else:
+                    content_start, long_close = opener
+                    out.extend(" " * (content_start - i))
+                    i = content_start
+                    state = "long_comment"
+            elif char == "[":
+                opener = _long_bracket_opener(source, i)
+                if opener is None:
+                    out.append(char)
+                    i += 1
+                else:
+                    content_start, long_close = opener
+                    out.append(source[i:content_start])
+                    i = content_start
+                    state = "long_string"
             else:
                 out.append(char)
                 i += 1
+
         elif state == "string":
             out.append(char)
             i += 1
-            if char == "\\" and i < len(source):
+            if char == chr(92) and i < len(source):
                 out.append(source[i])
                 i += 1
             elif char == quote:
                 state = "normal"
+
         elif state == "line":
-            if char == "\n":
-                out.append("\n")
+            if char == chr(10):
+                out.append(chr(10))
                 state = "normal"
             else:
                 out.append(" ")
             i += 1
-        else:
-            if char == "]" and nxt == "]":
-                out.extend("  ")
-                i += 2
+
+        elif state == "long_comment":
+            if source.startswith(long_close, i):
+                out.extend(" " * len(long_close))
+                i += len(long_close)
                 state = "normal"
             else:
-                out.append("\n" if char == "\n" else " ")
+                out.append(chr(10) if char == chr(10) else " ")
                 i += 1
-    return "".join(out)
 
+        else:
+            if source.startswith(long_close, i):
+                out.append(long_close)
+                i += len(long_close)
+                state = "normal"
+            else:
+                out.append(char)
+                i += 1
+
+    if state == "long_comment":
+        raise ValueError("unterminated Lua long comment")
+    if state == "long_string":
+        raise ValueError("unterminated Lua long string")
+    return "".join(out)
 
 def extract_plugin_entries(source: str) -> list[str]:
     clean = strip_lua_comments(source)
