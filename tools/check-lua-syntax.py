@@ -19,6 +19,10 @@ _COMPOUND = re.compile(
 def normalize_source(source: str) -> str:
     """Convert ONElua operators in a parser-only copy; never rewrite source files."""
     source = source.replace("!=", "~=")
+    # ONElua's legacy Lua dialect accepts bitwise operators not present in Lua 5.1.
+    # Substitute same-precedence arithmetic tokens only in the temporary syntax copy.
+    source = source.replace("<<", "+").replace(">>", "-")
+    source = source.replace("|", "+").replace("&", "*")
     normalized = []
     for line in source.splitlines(keepends=True):
         ending = "\n" if line.endswith("\n") else ""
