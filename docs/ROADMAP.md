@@ -119,3 +119,11 @@ Acceptance: interrupted operations leave the prior configuration recoverable; no
 - [x] Reject unterminated long comments/strings during the static audit rather than silently scanning their contents.
 - [x] Add regression cases for mixed delimiter levels, mismatched closing delimiters and comment-like string contents.
 - [ ] The audit remains a bounded catalogue reader, not a complete Lua parser; validate syntax and plugin behavior separately on the Vita/PSTV target.
+
+
+## 2026-12-02 — bounded discovery registry parsing
+
+- [x] Reject duplicate JSON object keys before interpreting the non-installable discovery registry.
+- [x] Require a regular non-symlink registry file, valid UTF-8 object root and a 1 MiB input ceiling.
+- [x] Bound discovery records to 256 and add regressions for duplicate keys, invalid roots, oversized files and entry overflow.
+- [ ] Continue source/license and firmware review; the registry remains discovery-only and no plugin installation is enabled.
