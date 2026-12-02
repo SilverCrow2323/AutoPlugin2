@@ -8,6 +8,8 @@ on:
       - "AUTOPLUG2/**"
       - "tools/build-vpk.sh"
       - "tools/check-lua-syntax.sh"
+      - "tools/check-lua-syntax.py"
+      - "tests/test_lua_syntax_normalizer.py"
       - "tools/patch-param-sfo.py"
       - ".github/workflows/build-vpk.yml"
   workflow_dispatch:
