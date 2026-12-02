@@ -1,5 +1,8 @@
-# Autoplugin 2
-Autoplugin for PS Vita and PlayStation TV.
+# AutoPlugin NX
+A standalone next-generation plugin manager for PlayStation Vita and PlayStation TV.
+
+**Application identity:** `APNEXUS01` — installs separately from the legacy AutoPlugin II (`AUTOPLUG2`), so both applications can coexist.
+
 
 ## Supported plugins
 
