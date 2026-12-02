@@ -102,3 +102,11 @@ Acceptance: interrupted operations leave the prior configuration recoverable; no
 - [x] Add regression coverage for unsupported suffixes in primary, secondary and third taiHEN payload fields.
 - [x] Keep catalogue auditing discovery-only: this change validates metadata and does not promote or install any payload.
 - [ ] Review upstream licensing and checksums before promoting any discovery record into the installable catalogue; validate on a physical Vita before release.
+
+
+## 2026-12-02 — Discovery registry URL trust boundary
+
+- [x] Reject malformed HTTPS source URLs, missing hosts, embedded credentials, invalid ports, whitespace and Unicode control/format characters.
+- [x] Require an actual integer schema version; JSON booleans no longer pass as version 1.
+- [x] Add host unit tests for accepted HTTPS origins and rejected URL/schema edge cases.
+- [ ] Keep discovery records non-installable until each source, license, binary digest and Vita/PSTV compatibility is independently verified.
