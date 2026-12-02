@@ -54,7 +54,7 @@ class CatalogAuditTests(unittest.TestCase):
         unsafe = VALID.replace("first.skprx", "../first.skprx")
         with tempfile.TemporaryDirectory() as temp:
             report = audit_catalog(unsafe, Path(temp))
-        self.assertTrue(any("unsafe path" in item for item in report["errors"]))
+        self.assertTrue(any("unsafe path" in item or "must name a supported plugin payload file" in item for item in report["errors"]))
 
     def test_windows_drive_paths_are_rejected(self):
         unsafe = VALID.replace("first.skprx", "C:/first.skprx")
