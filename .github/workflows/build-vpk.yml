@@ -26,11 +26,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y lua5.1
 
-      - name: Validate Lua source files
-        run: |
-          for file in AUTOPLUG2/plugins/plugins.lua AUTOPLUG2/plugins/apps.lua AUTOPLUG2/plugins/plugins_psp.lua; do
-            luac5.1 -p "$file"
-          done
+      - name: Validate all Lua source files
+        run: bash tools/check-lua-syntax.sh
 
       - name: Validate SFO patcher
         run: |
