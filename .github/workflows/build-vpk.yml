@@ -55,7 +55,10 @@ jobs:
           python3 - <<'PY'
           import struct, zipfile
           with zipfile.ZipFile("build/AutoPluginNX.vpk") as z:
-              assert "eboot.bin" in z.namelist()
+              names = z.namelist()
+              assert "eboot.bin" in names
+              assert "sce_sys/package/head.bin" not in names, "VitaShell must generate a fresh head.bin from the new TITLE_ID"
+              assert "sce_sys/package/work.bin" not in names, "Do not ship stale package work metadata"
               sfo = z.read("sce_sys/param.sfo")
           magic, _, key_table, data_table, count = struct.unpack_from("<5I", sfo, 0)
           assert magic == 0x46535000
