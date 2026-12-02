@@ -1,4 +1,4 @@
-name: Build AutoPlugin2 Vita VPK
+name: Build AutoPlugin NX Vita VPK
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
     paths:
       - "AUTOPLUG2/**"
       - "tools/build-vpk.sh"
+      - "tools/patch-param-sfo.py"
       - ".github/workflows/build-vpk.yml"
   workflow_dispatch:
 
@@ -31,6 +32,10 @@ jobs:
             luac5.1 -p "$file"
           done
 
+      - name: Validate SFO patcher
+        run: |
+          python3 -m py_compile tools/patch-param-sfo.py
+
       - name: Build with VitaSDK
         run: |
           docker run --rm \
@@ -39,15 +44,35 @@ jobs:
             vitasdk/vitasdk:latest \
             bash tools/build-vpk.sh
 
-      - name: Validate VPK archive
+      - name: Validate VPK archive and application identity
         run: |
-          test -s build/AutoPlugin2.vpk
-          unzip -t build/AutoPlugin2.vpk
+          test -s build/AutoPluginNX.vpk
+          unzip -t build/AutoPluginNX.vpk
+          python3 - <<'PY'
+          import struct, zipfile
+          with zipfile.ZipFile("build/AutoPluginNX.vpk") as z:
+              assert "eboot.bin" in z.namelist()
+              sfo = z.read("sce_sys/param.sfo")
+          magic, _, key_table, data_table, count = struct.unpack_from("<5I", sfo, 0)
+          assert magic == 0x46535000
+          values = {}
+          for i in range(count):
+              off = 20 + i * 16
+              keyoff, fmt, length, maxlen, valueoff = struct.unpack_from("<HHIII", sfo, off)
+              start = key_table + keyoff
+              end = sfo.index(b"\\0", start)
+              key = sfo[start:end].decode("ascii")
+              if key in ("TITLE", "TITLE_ID"):
+                  values[key] = sfo[data_table + valueoff:data_table + valueoff + length].rstrip(b"\\0").decode()
+          assert values.get("TITLE") == "AutoPlugin NX", values
+          assert values.get("TITLE_ID") == "APNEXUS01", values
+          print("Validated identity:", values)
+          PY
 
-      - name: Upload test VPK
+      - name: Upload AutoPlugin NX VPK
         uses: actions/upload-artifact@v4
         with:
-          name: AutoPlugin2-VPK-${{ github.sha }}
-          path: build/AutoPlugin2.vpk
+          name: AutoPlugin-NX-VPK-${{ github.sha }}
+          path: build/AutoPluginNX.vpk
           if-no-files-found: error
           retention-days: 14
