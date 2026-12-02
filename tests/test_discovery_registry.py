@@ -69,8 +69,8 @@ class DiscoveryRegistryInputTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "registry.json"
             path.write_text('{"entries":[]}', encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "16-byte limit"):
-                load_registry_document(path, max_bytes=16)
+            with self.assertRaisesRegex(ValueError, "8-byte limit"):
+                load_registry_document(path, max_bytes=8)
         document = _document()
         document["entries"] = [dict(document["entries"][0], id="entry-%03d" % index) for index in range(257)]
         self.assertIn("entries exceeds 256 item limit", validate_registry(document))
