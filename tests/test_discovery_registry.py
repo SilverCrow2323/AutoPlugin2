@@ -37,6 +37,13 @@ class DiscoveryRegistryUrlTests(unittest.TestCase):
                 errors = validate_registry(_document(url))
                 self.assertTrue(any("well-formed HTTPS" in error for error in errors))
 
+    def test_non_object_registry_entries_are_reported_without_crashing(self):
+        for entry in ("not-an-object", None, 7, []):
+            document = _document()
+            document["entries"] = [entry]
+            with self.subTest(entry=entry):
+                self.assertEqual(validate_registry(document), ["entry 1: must be an object"])
+
     def test_boolean_schema_version_is_not_accepted_as_integer_one(self):
         document = _document()
         document["schema_version"] = True
