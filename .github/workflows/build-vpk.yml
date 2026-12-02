@@ -1,4 +1,5 @@
 name: Build AutoPlugin NX Vita VPK
+run-name: AutoPlugin NX Vita build - ${{ github.ref_name }}
 
 on:
   push:
@@ -70,10 +71,10 @@ jobs:
               off = 20 + i * 16
               keyoff, fmt, length, maxlen, valueoff = struct.unpack_from("<HHIII", sfo, off)
               start = key_table + keyoff
-              end = sfo.index(b"\x00", start)
+              end = sfo.index(b"\\x00", start)
               key = sfo[start:end].decode("ascii")
               if key in ("TITLE", "TITLE_ID"):
-                  values[key] = sfo[data_table + valueoff:data_table + valueoff + length].rstrip(b"\x00").decode()
+                  values[key] = sfo[data_table + valueoff:data_table + valueoff + length].rstrip(b"\\x00").decode()
           assert values.get("TITLE") == "AutoPlugin NX", values
           assert values.get("TITLE_ID") == "APNEXUS01", values
           print("Validated identity:", values)
