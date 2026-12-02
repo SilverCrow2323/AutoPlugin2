@@ -37,6 +37,24 @@ def normalize_source(source: str) -> str:
     return "".join(normalized)
 
 
+def read_lua_source(path: Path) -> str:
+    """Read UTF-8 sources and retain compatibility with legacy Windows-1252 files."""
+    raw = path.read_bytes()
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        try:
+            source = raw.decode("cp1252")
+        except UnicodeDecodeError as exc:
+            raise ValueError(f"unsupported source encoding: {exc}") from exc
+        print(
+            f"NOTICE: {path}: legacy Windows-1252 encoding; "
+            "decoded for syntax checking without changing the source file.",
+            file=sys.stderr,
+        )
+        return source
+
+
 def main() -> int:
     compiler = shutil.which("luac5.1")
     if compiler is None:
@@ -53,9 +71,9 @@ def main() -> int:
         temporary = Path(directory) / "source.lua"
         for source_path in sources:
             try:
-                original = source_path.read_text(encoding="utf-8")
-            except UnicodeDecodeError as exc:
-                print(f"ERROR: {source_path}: source is not UTF-8: {exc}", file=sys.stderr)
+                original = read_lua_source(source_path)
+            except ValueError as exc:
+                print(f"ERROR: {source_path}: {exc}", file=sys.stderr)
                 return 1
             temporary.write_text(normalize_source(original), encoding="utf-8", newline="\n")
             result = subprocess.run(
