@@ -11,18 +11,19 @@ import tempfile
 from pathlib import Path
 
 _COMPOUND = re.compile(
-    r"^(?P<indent>\s*)(?P<lhs>[A-Za-z_][A-Za-z0-9_]*(?:(?:\.[A-Za-z_][A-Za-z0-9_]*)|(?:\[[^\]\r\n]+\]))*)"
-    r"\s*(?P<operator>[+\-*/%])=\s*(?P<rhs>.*)$"
+    r"(?P<lhs>[A-Za-z_][A-Za-z0-9_]*(?:(?:\.[A-Za-z_][A-Za-z0-9_]*)|(?:\[[^\]\r\n]+\]))*)"
+    r"\s*(?P<operator>[+\-*/%])=\s*(?P<rhs>[^;]+?)"
+    r"(?=\s+(?:elseif|else|end)\b|\s*;|$)"
 )
 
 
 def normalize_source(source: str) -> str:
     """Convert ONElua operators in a parser-only copy; never rewrite source files."""
     source = source.replace("!=", "~=")
-    # ONElua's legacy Lua dialect accepts bitwise operators not present in Lua 5.1.
-    # Substitute same-precedence arithmetic tokens only in the temporary syntax copy.
+    # ONElua's legacy dialect accepts bitwise operators not present in Lua 5.1.
     source = source.replace("<<", "+").replace(">>", "-")
     source = source.replace("|", "+").replace("&", "*")
+
     normalized = []
     for line in source.splitlines(keepends=True):
         ending = "\n" if line.endswith("\n") else ""
@@ -30,13 +31,14 @@ def normalize_source(source: str) -> str:
         if body.endswith("\r"):
             body = body[:-1]
             ending = "\r" + ending
-        match = _COMPOUND.match(body)
-        if match:
-            indent = match.group("indent")
+
+        def expand(match: re.Match[str]) -> str:
             lhs = match.group("lhs")
             operator = match.group("operator")
-            rhs = match.group("rhs")
-            body = f"{indent}{lhs} = {lhs} {operator} {rhs}"
+            rhs = match.group("rhs").rstrip()
+            return f"{lhs} = {lhs} {operator} {rhs}"
+
+        body = _COMPOUND.sub(expand, body)
         normalized.append(body + ending)
     return "".join(normalized)
 
