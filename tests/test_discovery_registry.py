@@ -1,6 +1,9 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from tools.validate_discovery import validate_registry
+from tools.validate_discovery import load_registry_document, validate_registry
 
 
 def _document(url="https://example.test/plugins/source"):
@@ -49,6 +52,31 @@ class DiscoveryRegistryUrlTests(unittest.TestCase):
         document["schema_version"] = True
         errors = validate_registry(document)
         self.assertIn("schema_version must be 1", errors)
+
+
+class DiscoveryRegistryInputTests(unittest.TestCase):
+    def test_rejects_duplicate_json_keys_and_non_object_roots(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "registry.json"
+            path.write_text('{"schema_version":1,"schema_version":1}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+                load_registry_document(path)
+            path.write_text("[]", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "root must be an object"):
+                load_registry_document(path)
+
+    def test_bounds_registry_file_and_entry_count(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "registry.json"
+            path.write_text('{"entries":[]}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "16-byte limit"):
+                load_registry_document(path, max_bytes=16)
+        document = _document()
+        document["entries"] = [dict(document["entries"][0], id="entry-%03d" % index) for index in range(257)]
+        self.assertIn("entries exceeds 256 item limit", validate_registry(document))
+
+    def test_validate_registry_rejects_non_object_without_crashing(self):
+        self.assertEqual(validate_registry([]), ["registry root must be an object"])
 
 
 if __name__ == "__main__":
