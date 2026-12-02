@@ -27,6 +27,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y lua5.1
 
+      - name: Test ONElua syntax normalizer
+        run: python3 -m unittest discover -s tests -p 'test_lua_syntax_normalizer.py'
+
       - name: Validate all Lua source files
         run: bash tools/check-lua-syntax.sh
 
