@@ -11,8 +11,8 @@ import tempfile
 from pathlib import Path
 
 _COMPOUND = re.compile(
-    r"^(?P<indent>\\s*)(?P<lhs>[A-Za-z_][A-Za-z0-9_]*(?:(?:\\.[A-Za-z_][A-Za-z0-9_]*)|(?:\\[[^\\]\\r\\n]+\\]))*)"
-    r"\\s*(?P<operator>[+\\-*/%])=\\s*(?P<rhs>.*)$"
+    r"^(?P<indent>\s*)(?P<lhs>[A-Za-z_][A-Za-z0-9_]*(?:(?:\.[A-Za-z_][A-Za-z0-9_]*)|(?:\[[^\]\r\n]+\]))*)"
+    r"\s*(?P<operator>[+\-*/%])=\s*(?P<rhs>.*)$"
 )
 
 
@@ -21,11 +21,11 @@ def normalize_source(source: str) -> str:
     source = source.replace("!=", "~=")
     normalized = []
     for line in source.splitlines(keepends=True):
-        ending = "\\n" if line.endswith("\\n") else ""
+        ending = "\n" if line.endswith("\n") else ""
         body = line[:-1] if ending else line
-        if body.endswith("\\r"):
+        if body.endswith("\r"):
             body = body[:-1]
-            ending = "\\r" + ending
+            ending = "\r" + ending
         match = _COMPOUND.match(body)
         if match:
             indent = match.group("indent")
@@ -57,7 +57,7 @@ def main() -> int:
             except UnicodeDecodeError as exc:
                 print(f"ERROR: {source_path}: source is not UTF-8: {exc}", file=sys.stderr)
                 return 1
-            temporary.write_text(normalize_source(original), encoding="utf-8", newline="\\n")
+            temporary.write_text(normalize_source(original), encoding="utf-8", newline="\n")
             result = subprocess.run(
                 [compiler, "-p", str(temporary)],
                 capture_output=True,
