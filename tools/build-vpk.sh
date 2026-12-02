@@ -12,7 +12,7 @@ mkdir -p "$OUT_DIR"; TMP_OUT="$OUTPUT.tmp"; rm -f "$TMP_OUT"
 args=(-s "$APP_DIR/sce_sys/param.sfo" -b "$APP_DIR/eboot.bin")
 while IFS= read -r -d '' file; do
  rel="${file#"$APP_DIR/"}"
- [[ "$rel" == "eboot.bin" || "$rel" == "sce_sys/param.sfo" ]] && continue
+ [[ "$rel" == "eboot.bin" || "$rel" == "sce_sys/param.sfo" || "$rel" == "sce_sys/package/head.bin" || "$rel" == "sce_sys/package/work.bin" ]] && continue
  args+=(-a "$file=$rel")
 done < <(find "$APP_DIR" -type f -print0 | sort -z)
 "$PACKER" "${args[@]}" "$TMP_OUT"
