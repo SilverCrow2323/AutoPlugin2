@@ -151,6 +151,35 @@ local function stage_remote_plugin_payloads(obj)
 end
 
 function plugins_installation(obj)
+ -- Reject malformed catalogue records before touching taiHEN configuration.
+ if type(obj) ~= "table" then
+  os.message("Installation cancelled: invalid plugin catalogue entry.")
+  return
+ end
+ if type(obj.path) ~= "string" or obj.path == "" then
+  os.message("Installation cancelled: this catalogue entry has no valid plugin filename.")
+  return
+ end
+ if type(obj.section) ~= "string" or obj.section == "" then
+  os.message("Installation cancelled: this catalogue entry has no valid taiHEN section.")
+  return
+ end
+ if obj.path2 and (type(obj.path2) ~= "string" or obj.path2 == "") then
+  os.message("Installation cancelled: invalid secondary plugin filename.")
+  return
+ end
+ if obj.path3 and (type(obj.path3) ~= "string" or obj.path3 == "") then
+  os.message("Installation cancelled: invalid third plugin filename.")
+  return
+ end
+ if obj.section2 and not obj.path2 then
+  os.message("Installation cancelled: a secondary taiHEN section has no matching plugin file.")
+  return
+ end
+ if obj.section3 and not (obj.path3 or obj.path2) then
+  os.message("Installation cancelled: the third taiHEN section has no matching plugin file.")
+  return
+ end
  if not catalogue_preflight(obj) then return end
  if obj.firmware_only and __VERSION~=obj.firmware_only then
   os.message(tostring(obj.name).." supports only firmware "..tostring(obj.firmware_only)..". Your firmware is "..tostring(__VERSION)..".")
