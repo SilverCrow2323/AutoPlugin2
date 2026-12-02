@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.validate_catalog import audit_catalog, extract_plugin_entries, strip_lua_comments
+from tools.validate_catalog import audit_catalog, extract_plugin_entries, parse_fields, strip_lua_comments
 
 
 VALID = '''
@@ -181,6 +181,15 @@ class CatalogAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             report = audit_catalog(malformed, Path(temp))
         self.assertTrue(any("duplicate Lua field: name" in item for item in report["errors"]))
+
+
+    def test_nested_lua_table_keys_do_not_shadow_top_level_fields(self):
+        fields = parse_fields(
+            '{name = "Plugin", version = "1.0", config = { version = "nested" }}'
+        )
+        self.assertEqual(fields["version"], "1.0")
+        self.assertIn("config", fields)
+
 
 
 if __name__ == "__main__":
