@@ -1,9 +1,13 @@
-import sys
+import importlib.util
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from check_lua_syntax import normalize_source
+MODULE_PATH = Path(__file__).resolve().parents[1] / "tools" / "check-lua-syntax.py"
+SPEC = importlib.util.spec_from_file_location("check_lua_syntax", MODULE_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+assert SPEC is not None and SPEC.loader is not None
+SPEC.loader.exec_module(MODULE)
+normalize_source = MODULE.normalize_source
 
 
 class OneluaSyntaxNormalizationTests(unittest.TestCase):
