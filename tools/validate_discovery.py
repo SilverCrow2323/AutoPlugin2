@@ -46,6 +46,9 @@ def validate_registry(document: dict) -> list[str]:
     seen: set[str] = set()
     for index, entry in enumerate(entries, start=1):
         prefix = f"entry {index}"
+        if not isinstance(entry, dict):
+            errors.append(f"{prefix}: must be an object")
+            continue
         identifier = entry.get("id")
         if not isinstance(identifier, str) or not identifier.strip():
             errors.append(f"{prefix}: id is required")
