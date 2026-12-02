@@ -5,17 +5,38 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from urllib.parse import urlparse
+import unicodedata
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "docs" / "plugin-discovery.json"
 ALLOWED_STATUSES = {"upstream-newer-not-synced", "discovery-only", "experimental-unverified", "legacy-replaced", "source-only", "unverified"}
 ALLOWED_KINDS = {"taihen_plugin", "standalone_vpk", "installer_vpk_plugin", "legacy_vpk_manager", "community_source", "unresolved_candidate"}
 
+def _valid_https_source_url(value: object) -> bool:
+    if (
+        not isinstance(value, str)
+        or not value.startswith("https://")
+        or any(character.isspace() or unicodedata.category(character) in {"Cc", "Cf", "Cs"} for character in value)
+    ):
+        return False
+    try:
+        parsed = urlsplit(value)
+        parsed.port  # Force malformed and out-of-range port validation.
+    except ValueError:
+        return False
+    return (
+        parsed.scheme == "https"
+        and bool(parsed.hostname)
+        and parsed.username is None
+        and parsed.password is None
+    )
+
+
 
 def validate_registry(document: dict) -> list[str]:
     errors: list[str] = []
-    if document.get("schema_version") != 1:
+    if type(document.get("schema_version")) is not int or document.get("schema_version") != 1:
         errors.append("schema_version must be 1")
     if document.get("registry_kind") != "discovery-only":
         errors.append("registry_kind must remain discovery-only")
@@ -44,10 +65,8 @@ def validate_registry(document: dict) -> list[str]:
                 errors.append(f"{prefix}: unverified entry needs an explicit reason")
         elif not isinstance(source, dict) or not source.get("url"):
             errors.append(f"{prefix}: source URL is required")
-        else:
-            parsed = urlparse(source["url"])
-            if parsed.scheme != "https" or not parsed.netloc:
-                errors.append(f"{prefix}: source URL must be HTTPS")
+        elif not _valid_https_source_url(source.get("url")):
+            errors.append(f"{prefix}: source URL must be a well-formed HTTPS URL without credentials")
         if entry.get("kind") == "taihen_plugin":
             required_files = entry.get("required_files")
             sections = entry.get("config_sections")
