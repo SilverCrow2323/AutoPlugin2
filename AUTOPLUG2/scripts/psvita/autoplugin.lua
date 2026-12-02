@@ -453,7 +453,9 @@ function plugins_installation(obj)
 
 		--Copy Extra Plugin (section2 & Path2)
 		if obj.path2 then files.copy(plugin_source(obj.path2), path_tai) end
-		if obj.section2 then tai.put(obj.section2, path_tai..obj.path2)	end
+		-- A secondary section is valid only when a secondary plugin path exists.
+		-- Guard both fields: malformed catalogue entries must not concatenate nil.
+		if obj.section2 and obj.path2 then tai.put(obj.section2, path_tai..obj.path2) end
 		--path3 also loaded in a third section (section3), e.g. a plugin's Settings page in NPXS10015
 		if obj.path3 then files.copy(plugin_source(obj.path3), path_tai) end
 		if obj.section3 then
