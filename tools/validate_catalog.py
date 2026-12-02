@@ -185,8 +185,9 @@ def audit_catalog(source: str, payload_root: Path) -> dict[str, Any]:
                 continue
             lower_value = value.lower()
             if not lower_value.endswith(PLUGIN_SUFFIXES):
-                if any(suffix in lower_value for suffix in PLUGIN_SUFFIXES):
-                    errors.append(f"entry {index}: unsafe {key} path {value!r}")
+                errors.append(
+                    f"entry {index}: {key} must name a supported plugin payload file: {value!r}"
+                )
                 continue
             normalized = value.replace("\\", "/")
             raw_parts = normalized.split("/")
