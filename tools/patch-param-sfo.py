@@ -26,7 +26,7 @@ def patch_sfo(path: Path) -> None:
             raise SystemExit("ERROR: param.sfo index table is truncated")
         key_offset, fmt, length, max_length, value_offset = struct.unpack_from("<HHIII", data, entry)
         key_start = key_table + key_offset
-        key_end = data.find(b"\\0", key_start)
+        key_end = data.find(b"\0", key_start)
         if key_end < 0:
             raise SystemExit("ERROR: malformed param.sfo key table")
         key = data[key_start:key_end].decode("ascii", errors="strict")
@@ -35,7 +35,7 @@ def patch_sfo(path: Path) -> None:
             continue
         if fmt != 0x0204:
             raise SystemExit(f"ERROR: {key} is not a string field")
-        encoded = replacement.encode("utf-8") + b"\\0"
+        encoded = replacement.encode("utf-8") + b"\0"
         if len(encoded) > max_length:
             raise SystemExit(f"ERROR: {key} replacement exceeds its SFO field")
         start = data_table + value_offset
