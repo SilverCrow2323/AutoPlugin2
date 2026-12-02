@@ -1,0 +1,22 @@
+name: Catalogue audit
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run catalogue audit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Audit active Vita catalogue
+        run: python tools/validate_catalog.py
+      - name: Validate discovery registry
+        run: python tools/validate_discovery.py

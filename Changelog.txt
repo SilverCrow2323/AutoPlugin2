@@ -1,3 +1,13 @@
+# Unreleased — 2026-12-01
+- Added Project DIVA F2nd 60 FPS and Project DIVA f rear-touch emulator as separate discovery-only game-specific taiHEN records with regional title IDs.
+- Added coldboot_reset as an explicitly unverified, non-installable lead because the linked upstream source is unavailable; retained the third-party SHA only as provenance, not as verified payload integrity.
+- Cross-checked QuickMenuReborn/QuickLauncher/Quick Menu Plus and ftpeverywhere against the active catalogue; did not create duplicates or guess a Connect Everywhere identity.
+- Added a source-backed discovery register for current Vita plugins, companion VPK utilities, legacy replacements and unresolved candidates.
+- Fixed online plugin updates to download and install a third taiHEN module and preserve its third-section Settings entry.
+- Extended catalogue identity and validation to cover path3/section3 contracts.
+- Added host regressions for third-module online update paths and discovery registry policy.
+- No version bump, release tag or binary publication.
+
 #v2.19
 ++ NoNpDrm Unofficial: `v1.4` → `v1.5` — now credited to SuleMareVientu (current maintainer of the fork).
 ++ noled: `v1.1` → `v2.2` — now credited to falkenhawk (current maintainer of the fork)..
@@ -262,3 +272,9 @@
 - Set a Custom Image (Custom Boot Splash is required)
 - Set a Custom Warning Message (Custom Warning is required)
 - Set Level Transparent (Transparent Impose is required)
+
+
+2026-12-02 — Discovery registry integrity
+- Reject duplicate JSON object keys and non-object registry roots.
+- Require a regular non-symlink UTF-8 registry file; enforce 1 MiB and 256-entry budgets.
+- Add host regressions for duplicate keys, malformed roots and input budgets.

@@ -465,3 +465,12 @@ Size must be less than 20MB
 In case you want to support the work of the team on the vita, you can always donate for some coffee. Any amount is highly appreciated:
 
 [![Donate](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://ko-fi.com/R6R6XDBE)
+
+
+## Current project documentation
+
+- [Project scope and roadmap](docs/ROADMAP.md)
+- [Evidence-backed plugin and companion discovery](docs/PLUGIN_DISCOVERY.md)
+- [Machine-readable discovery register](docs/plugin-discovery.json)
+
+The discovery register is not an install catalogue. New or updated third-party payloads remain disabled until their complete file set, checksums, taiHEN sections, dependencies and hardware evidence have been reviewed.

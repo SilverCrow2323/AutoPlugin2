@@ -91,6 +91,14 @@ function psvita_plugins_online()
 								files.move(tmpdir..Online_Plugins[j].path2, path_plugins)
 							end
 
+							-- Third taiHEN module (for example a Settings page in *NPXS10015).
+							if Online_Plugins[j].path3 then
+								local res3 = http.download(string.format("https://raw.githubusercontent.com/%s/%s/master/%s/resources/plugins/%s", APP_REPO, APP_PROJECT, APP_FOLDER, Online_Plugins[j].path3), tmpdir..Online_Plugins[j].path3)
+								if res3 and res3.headers and res3.headers.status_code == 200 and files.exists(tmpdir..Online_Plugins[j].path3) then
+									files.move(tmpdir..Online_Plugins[j].path3, path_plugins)
+								end
+							end
+
 							if Online_Plugins[j].config then
 								http.download(string.format("https://raw.githubusercontent.com/%s/%s/master/%s/resources/plugins/%s", APP_REPO, APP_PROJECT, APP_FOLDER, Online_Plugins[j].config), tmpdir..Online_Plugins[j].config)
 								files.move(tmpdir..Online_Plugins[j].config, path_plugins)
@@ -175,6 +183,14 @@ function psvita_plugins_online()
 				if Online_Plugins[i].path2 then
 					http.download(string.format("https://raw.githubusercontent.com/%s/%s/master/%s/resources/plugins/%s", APP_REPO, APP_PROJECT, APP_FOLDER, Online_Plugins[i].path2), tmpdir..Online_Plugins[i].path2)
 					files.move(tmpdir..Online_Plugins[i].path2, path_plugins)
+				end
+
+				-- Third taiHEN module (for example a Settings page in *NPXS10015).
+				if Online_Plugins[i].path3 then
+					local res3 = http.download(string.format("https://raw.githubusercontent.com/%s/%s/master/%s/resources/plugins/%s", APP_REPO, APP_PROJECT, APP_FOLDER, Online_Plugins[i].path3), tmpdir..Online_Plugins[i].path3)
+					if res3 and res3.headers and res3.headers.status_code == 200 and files.exists(tmpdir..Online_Plugins[i].path3) then
+						files.move(tmpdir..Online_Plugins[i].path3, path_plugins)
+					end
 				end
 
 				if Online_Plugins[i].config then
@@ -286,8 +302,17 @@ function psvita_plugins_online()
 								--Copy plugin to tai folder
 								files.copy(path_plugins..tb_cop[i].path, path_tai)
 
-								--Copy Extra Plugin (Path2)
+								--Copy Extra Plugin (Path2 and Path3).
 								if tb_cop[i].path2 then files.copy(path_plugins..tb_cop[i].path2, path_tai) end
+								if tb_cop[i].path3 then files.copy(path_plugins..tb_cop[i].path3, path_tai) end
+
+								-- Keep a third-section Settings entry in sync with the installed module.
+								if tb_cop[i].section3 then
+									local section3_path = tb_cop[i].path3 or tb_cop[i].path2
+									if section3_path and not tai.find(tb_cop[i].section3, path_tai..section3_path) then
+										tai.put(tb_cop[i].section3, path_tai..section3_path)
+									end
+								end
 
 								if tb_cop[i].path == "sysident.suprx" then files.copy(path_plugins.."sysident.skprx", path_tai)
 								elseif tb_cop[i].path == "vitacheat.skprx" then files.copy("resources/plugins/vitacheat365/vitacheat.suprx","ux0:vitacheat/")
