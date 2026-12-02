@@ -32,6 +32,11 @@ def normalize_source(source: str) -> str:
             body = body[:-1]
             ending = "\r" + ending
 
+        # Do not interpret compound-assignment-looking text inside full-line comments.
+        if body.lstrip().startswith("--"):
+            normalized.append(body + ending)
+            continue
+
         def expand(match: re.Match[str]) -> str:
             lhs = match.group("lhs")
             operator = match.group("operator")
