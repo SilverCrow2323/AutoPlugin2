@@ -192,5 +192,34 @@ class CatalogAuditTests(unittest.TestCase):
 
 
 
+    def test_long_bracket_comments_with_arbitrary_equals_are_removed(self):
+        source = '''plugins = {
+          --[=[
+          { name = "Disabled", id = "x.png", path = "disabled.skprx" }
+          ]=]
+          --[==[
+          { name = "Also disabled", id = "y.png", path = "also.skprx" }
+          ]==]
+          { name = "Enabled", id = "z.png", path = "enabled.skprx" }
+        }'''
+        self.assertEqual(len(extract_plugin_entries(source)), 1)
+
+    def test_long_bracket_comment_closes_only_on_matching_delimiter(self):
+        source = """--[=[ hidden ]==] still hidden ]=]
+visible = 1"""
+        clean = strip_lua_comments(source)
+        self.assertNotIn("still hidden", clean)
+        self.assertIn("visible = 1", clean)
+
+    def test_comment_markers_inside_lua_long_strings_are_preserved(self):
+        source = 'value = [=[ -- this is literal text, not a comment ]=]'
+        clean = strip_lua_comments(source)
+        self.assertIn("-- this is literal text", clean)
+
+    def test_unterminated_lua_long_comment_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unterminated Lua long comment"):
+            strip_lua_comments("--[=[ never closed")
+
+
 if __name__ == "__main__":
     unittest.main()
