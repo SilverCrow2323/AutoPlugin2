@@ -94,3 +94,11 @@ Acceptance: interrupted operations leave the prior configuration recoverable; no
 - [x] Record coldboot_reset as unverified: Brewology provides a digest, but the linked upstream GitHub source currently returns 404.
 - [x] Cross-check QuickMenuReborn, QuickLauncher, Quick Menu Plus and ftpeverywhere against the active Lua catalogue; avoid duplicate entries and keep Connect Everywhere unresolved until an exact source is supplied.
 - [ ] Promote no new payload until source/license, binary digest, config preview, localization and Vita/PSTV hardware gates are complete.
+
+
+## 2026-12-02 — plugin payload suffix enforcement
+
+- [x] Require every non-empty `path`, `path2` and `path3` catalogue field to identify a supported plugin payload type (`.skprx`, `.suprx`, `.prx` or `.vpk`).
+- [x] Add regression coverage for unsupported suffixes in primary, secondary and third taiHEN payload fields.
+- [x] Keep catalogue auditing discovery-only: this change validates metadata and does not promote or install any payload.
+- [ ] Review upstream licensing and checksums before promoting any discovery record into the installable catalogue; validate on a physical Vita before release.
