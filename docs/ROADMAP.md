@@ -110,3 +110,12 @@ Acceptance: interrupted operations leave the prior configuration recoverable; no
 - [x] Require an actual integer schema version; JSON booleans no longer pass as version 1.
 - [x] Add host unit tests for accepted HTTPS origins and rejected URL/schema edge cases.
 - [ ] Keep discovery records non-installable until each source, license, binary digest and Vita/PSTV compatibility is independently verified.
+
+
+## 2026-12-02 — Lua long-bracket comment handling
+
+- [x] Recognize Lua long-comment delimiters with arbitrary equals counts instead of treating long comments as line comments.
+- [x] Preserve comment-like text inside Lua long-bracket strings and quoted strings while stripping comments.
+- [x] Reject unterminated long comments/strings during the static audit rather than silently scanning their contents.
+- [x] Add regression cases for mixed delimiter levels, mismatched closing delimiters and comment-like string contents.
+- [ ] The audit remains a bounded catalogue reader, not a complete Lua parser; validate syntax and plugin behavior separately on the Vita/PSTV target.
