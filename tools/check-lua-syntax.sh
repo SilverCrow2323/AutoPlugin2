@@ -14,7 +14,7 @@ COUNT=0
 while IFS= read -r -d '' FILE; do
   # ONElua accepts != while stock Lua 5.1 expects ~=. Normalize only the
   # temporary parser input; never touch the original source or VPK contents.
-  sed 's/!=/~/=' "$FILE" > "$TMP_FILE"
+  sed 's/!=/~=/g' "$FILE" > "$TMP_FILE"
   if ! luac5.1 -p "$TMP_FILE"; then
     echo "Lua syntax check failed (ONElua operator normalized): $FILE" >&2
     exit 1
