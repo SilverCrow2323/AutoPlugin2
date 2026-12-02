@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-vpk:
@@ -78,10 +78,29 @@ jobs:
           print("Validated identity:", values)
           PY
 
-      - name: Upload AutoPlugin NX VPK
+      - name: Upload AutoPlugin NX VPK artifact
         uses: actions/upload-artifact@v4
         with:
           name: AutoPlugin-NX-VPK-${{ github.sha }}
           path: build/AutoPluginNX.vpk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish GitHub prerelease
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.20-nx-preview1
+          target_commitish: feature/definitive-plugin-hub
+          name: AutoPlugin NX 2.20 - Preview 1
+          body: |
+            First standalone AutoPlugin NX preview build.
+
+            - Compiled with VitaSDK
+            - Lua syntax validation passed for all bundled Lua sources
+            - VPK ZIP integrity and SFO identity validated
+            - Title ID: APNEXUS01
+
+            Experimental preview. Real PS Vita installation and runtime testing are still required.
+          files: build/AutoPluginNX.vpk
+          prerelease: true
+          fail_on_unmatched_files: true
