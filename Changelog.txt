@@ -272,3 +272,9 @@
 - Set a Custom Image (Custom Boot Splash is required)
 - Set a Custom Warning Message (Custom Warning is required)
 - Set Level Transparent (Transparent Impose is required)
+
+
+2026-12-02 — Discovery registry integrity
+- Reject duplicate JSON object keys and non-object registry roots.
+- Require a regular non-symlink UTF-8 registry file; enforce 1 MiB and 256-entry budgets.
+- Add host regressions for duplicate keys, malformed roots and input budgets.
