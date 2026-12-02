@@ -424,38 +424,28 @@ function plugins_installation(obj)
 				plugin_path = "udcd_uvc_lcd_off.skprx"
 			end
 		else
+			-- Respect explicit load order relative to an already installed plugin.
 			if obj.order_after and not tai.find(obj.section,plugin_path) then
- local after_index = tai.find(obj.section,obj.order_after)
- if after_index and tai.gameid[obj.section] and tai.gameid[obj.section].prx[after_index] then
-  local insert_line = tai.gameid[obj.section].prx[after_index].line + 1
-  table.insert(tai.raw,insert_line,pathline_in_config)
-  tai.parse()
- else
-  tai.put(obj.section,pathline_in_config)
- end
-elseif obj.order_before and not tai.find(obj.section,plugin_path) then
- local before_index = tai.find(obj.section,obj.order_before)
- if before_index and tai.gameid[obj.section] and tai.gameid[obj.section].prx[before_index] then
-  local insert_line = tai.gameid[obj.section].prx[before_index].line
-  table.insert(tai.raw,insert_line,pathline_in_config)
-  tai.parse()
- else
-  tai.put(obj.section,pathline_in_config)
- end
-else
- tai.put(obj.section,pathline_in_config)
-end
- local before_index = tai.find(obj.section,obj.order_before)
- if before_index and tai.gameid[obj.section] and tai.gameid[obj.section].prx[before_index] then
-  local insert_line = tai.gameid[obj.section].prx[before_index].line
-  table.insert(tai.raw,insert_line,pathline_in_config)
-  tai.parse()
- else
-  tai.put(obj.section,pathline_in_config)
- end
-else
- tai.put(obj.section,pathline_in_config)
-end
+				local after_index = tai.find(obj.section,obj.order_after)
+				if after_index and tai.gameid[obj.section] and tai.gameid[obj.section].prx[after_index] then
+					local insert_line = tai.gameid[obj.section].prx[after_index].line + 1
+					table.insert(tai.raw,insert_line,pathline_in_config)
+					tai.parse()
+				else
+					tai.put(obj.section,pathline_in_config)
+				end
+			elseif obj.order_before and not tai.find(obj.section,plugin_path) then
+				local before_index = tai.find(obj.section,obj.order_before)
+				if before_index and tai.gameid[obj.section] and tai.gameid[obj.section].prx[before_index] then
+					local insert_line = tai.gameid[obj.section].prx[before_index].line
+					table.insert(tai.raw,insert_line,pathline_in_config)
+					tai.parse()
+				else
+					tai.put(obj.section,pathline_in_config)
+				end
+			else
+				tai.put(obj.section,pathline_in_config)
+			end
 		end
 
 		--Copy plugin to tai folder
