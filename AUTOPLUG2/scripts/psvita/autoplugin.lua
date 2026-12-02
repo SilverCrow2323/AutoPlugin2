@@ -719,7 +719,6 @@ function autoplugin()
 			if tb_cop[scr.sel].catalogue_category then screen.print(950,457,"Category: "..tb_cop[scr.sel].catalogue_category,0.9,color.green,0x0,__ARIGHT) end
 			if tb_cop[scr.sel].catalogue_destination then screen.print(950,479,"Destination: "..tb_cop[scr.sel].catalogue_destination,0.78,color.yellow,0x0,__ARIGHT) end
 			if tb_cop[scr.sel].legacy == true then screen.print(950,500,"LEGACY - "..tostring(tb_cop[scr.sel].legacy_warning or "Obsolete; compatibility is not guaranteed."),0.78,color.orange,0x0,__ARIGHT) end
-			end
 		end
 
 		-- Search hint
