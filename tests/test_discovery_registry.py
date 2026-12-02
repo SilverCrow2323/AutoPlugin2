@@ -28,8 +28,8 @@ class DiscoveryRegistryUrlTests(unittest.TestCase):
             "https://user:secret@example.test/source",
             "https://example.test:99999/source",
             "https://bad host/source",
-            "https://example.test/source\\n",
-            "https://example.test/\\u202e",
+            "https://example.test/source\n",
+            "https://example.test/\u202e",
         ):
             with self.subTest(url=url):
                 errors = validate_registry(_document(url))
