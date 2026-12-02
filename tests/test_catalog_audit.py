@@ -119,6 +119,24 @@ class CatalogAuditTests(unittest.TestCase):
         self.assertTrue(any("unsafe path" in item for item in report["errors"]))
 
 
+    def test_all_plugin_payload_fields_require_a_supported_file_suffix(self):
+        malformed_sources = (
+            VALID.replace("first.skprx", "first.txt"),
+            VALID.replace(
+                'path = "first.skprx",',
+                'path = "first.skprx", path2 = "settings.txt", section2 = "main",'
+            ),
+            VALID.replace(
+                'path = "first.skprx",',
+                'path = "first.skprx", path3 = "settings.txt", section3 = "NPXS10015",'
+            ),
+        )
+        for source in malformed_sources:
+            with self.subTest(source=source[:120]), tempfile.TemporaryDirectory() as temp:
+                report = audit_catalog(source, Path(temp))
+            self.assertTrue(any("must name a supported plugin payload file" in item
+                                for item in report["errors"]))
+
     def test_path3_requires_a_third_taihen_section(self):
         malformed = VALID.replace(
             'path = "first.skprx",',
