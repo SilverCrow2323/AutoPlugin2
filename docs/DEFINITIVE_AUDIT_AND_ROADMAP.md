@@ -154,3 +154,10 @@ The former SD2Vita menu entry is replaced by HENkaku Control Center. It reports 
 - [ ] Correctly normalize ONElua's != operator to Lua 5.1 ~= in temporary parser input.
 - [ ] Trigger the VPK workflow when the syntax-check script itself changes.
 - [ ] Confirm every bundled Lua source parses before the VPK is built; this remains a syntax-only check, not an ONElua runtime or physical Vita test.
+
+
+## 2026-12-02 — ONElua parser normalization
+
+- [ ] Normalize ONElua != and compound-assignment operators only in temporary parser input.
+- [ ] Unit-test the normalization for member/index assignments and ensure comments remain unchanged.
+- [ ] Parse every bundled Lua file before VPK packaging; physical ONElua execution remains a separate Vita test.
