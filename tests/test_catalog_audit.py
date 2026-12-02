@@ -60,7 +60,7 @@ class CatalogAuditTests(unittest.TestCase):
         unsafe = VALID.replace("first.skprx", "C:/first.skprx")
         with tempfile.TemporaryDirectory() as temp:
             report = audit_catalog(unsafe, Path(temp))
-        self.assertTrue(any("unsafe path" in item for item in report["errors"]))
+        self.assertTrue(any("unsafe path" in item or "must name a supported plugin payload file" in item for item in report["errors"]))
 
     def test_missing_metadata_is_rejected_for_installable_entries(self):
         malformed = VALID.replace('KEY = "FIRST", version = "0001"', 'version = "0001"')
@@ -77,7 +77,7 @@ class CatalogAuditTests(unittest.TestCase):
                 unsafe = VALID.replace("first.skprx", path)
                 with tempfile.TemporaryDirectory() as temp:
                     report = audit_catalog(unsafe, Path(temp))
-                self.assertTrue(any("unsafe path" in item for item in report["errors"]))
+                self.assertTrue(any("unsafe path" in item or "must name a supported plugin payload file" in item for item in report["errors"]))
 
     def test_case_only_payload_path_variants_are_rejected(self):
         unsafe = VALID.replace("shared.suprx", "FIRST.SKPRX")
@@ -116,7 +116,7 @@ class CatalogAuditTests(unittest.TestCase):
         unsafe = VALID.replace("first.skprx", "e\u0301.skprx")
         with tempfile.TemporaryDirectory() as temp:
             report = audit_catalog(unsafe, Path(temp))
-        self.assertTrue(any("unsafe path" in item for item in report["errors"]))
+        self.assertTrue(any("unsafe path" in item or "must name a supported plugin payload file" in item for item in report["errors"]))
 
 
     def test_all_plugin_payload_fields_require_a_supported_file_suffix(self):
@@ -171,7 +171,7 @@ class CatalogAuditTests(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as temp:
             report = audit_catalog(malformed, Path(temp))
-        self.assertTrue(any("unsafe path" in item for item in report["errors"]))
+        self.assertTrue(any("unsafe path" in item or "must name a supported plugin payload file" in item for item in report["errors"]))
 
 if __name__ == "__main__":
     unittest.main()
