@@ -110,9 +110,37 @@ def extract_plugin_entries(source: str) -> list[str]:
     raise ValueError("unterminated active 'plugins' table")
 
 
+def _brace_depths(source: str) -> list[int]:
+    """Return Lua table depth at each character, ignoring braces inside strings."""
+    depths = [0] * len(source)
+    depth = 0
+    quote = ""
+    escaped = False
+    for index, char in enumerate(source):
+        depths[index] = depth
+        if quote:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = ""
+            continue
+        if char in ("'", '"'):
+            quote = char
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth = max(0, depth - 1)
+    return depths
+
+
 def parse_fields(entry: str) -> dict[str, str]:
     fields: dict[str, str] = {}
+    depths = _brace_depths(entry)
     for match in FIELD_RE.finditer(entry):
+        if depths[match.start()] != 1:
+            continue
         key, raw = match.group(1), match.group(2).strip()
         if key in fields:
             raise ValueError(f"duplicate Lua field: {key}")
