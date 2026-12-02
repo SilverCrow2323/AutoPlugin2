@@ -22,6 +22,8 @@ class DiscoveryRegistryUrlTests(unittest.TestCase):
         self.assertEqual(validate_registry(_document("https://example.test:8443/source")), [])
 
     def test_rejects_malformed_or_credential_bearing_source_urls(self):
+        control_url = "https://example.test/source" + chr(10)
+        format_url = "https://example.test/" + chr(0x202e)
         for url in (
             "https://",
             "https:///missing-host",
