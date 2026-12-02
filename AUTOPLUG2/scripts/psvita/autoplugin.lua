@@ -411,20 +411,22 @@ function plugins_installation(obj)
 		local plugin_name = obj.name
 		local plugin_path = obj.path
 
-		if obj.path:find("udcd_uvc_",1,true) then
+		local is_udcd_plugin = obj.path and obj.path:find("udcd_uvc_",1,true) ~= nil
+		if is_udcd_plugin then
 			if hw.model() == "Vita Fat" then
-				--os.message("Fat")
-				tai.put(obj.section,  path_tai.."udcd_uvc_oled_off.skprx")
+				tai.put(obj.section, path_tai.."udcd_uvc_oled_off.skprx")
 				plugin_name = "udcd_uvc_oled"
 				plugin_path = "udcd_uvc_oled_off.skprx"
 			else
-				--os.message("Slim")
-				tai.put(obj.section,  path_tai.."udcd_uvc_lcd_off.skprx")
+				tai.put(obj.section, path_tai.."udcd_uvc_lcd_off.skprx")
 				plugin_name = "udcd_uvc_lcd"
 				plugin_path = "udcd_uvc_lcd_off.skprx"
 			end
-		else
-			-- Respect explicit load order relative to an already installed plugin.
+		end
+
+		-- Keep the load-order branch separate from the model-specific UDCD branch.
+		-- This avoids a deeply nested outer if/else in the ONElua runtime parser.
+		if not is_udcd_plugin then
 			if obj.order_after and not tai.find(obj.section,plugin_path) then
 				local after_index = tai.find(obj.section,obj.order_after)
 				if after_index and tai.gameid[obj.section] and tai.gameid[obj.section].prx[after_index] then
@@ -448,6 +450,7 @@ function plugins_installation(obj)
 			end
 		end
 
+		
 		--Copy plugin to tai folder
 		files.copy(plugin_source(plugin_path), path_tai)
 
