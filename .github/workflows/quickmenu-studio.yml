@@ -1,4 +1,4 @@
-name: QuickMenu Studio Vita build
+name: QuickMenu Studio Vita build (VitaSDK)
 on:
   push:
     branches: [quickmenu-studio]
