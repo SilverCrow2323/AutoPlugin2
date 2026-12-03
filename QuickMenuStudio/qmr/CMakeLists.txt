@@ -7,7 +7,7 @@ project(quickmenu_studio_qmr C ASM)
 add_executable(quickmenu_studio_qmr main.c qmr_imports.S)
 target_include_directories(quickmenu_studio_qmr PRIVATE
   "$ENV{VITASDK}/arm-vita-eabi/include"
-  "\${CMAKE_CURRENT_SOURCE_DIR}/include"
+  "${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
 target_compile_options(quickmenu_studio_qmr PRIVATE -Wall -Wextra -Werror=implicit-function-declaration -O2)
 target_link_options(quickmenu_studio_qmr PRIVATE -nostdlib)
