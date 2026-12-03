@@ -1,0 +1,19 @@
+Module: QuickMenuStudioQMR major_version: 1 minor_version: 0
+sceModuleInfo_type: 6
+module_function: module_start localname: module_start
+module_function: module_stop localname: module_stop
+
+Library: QuickMenuReborn version: 1
+Library: QuickMenuReborn nidsuffix: ""
+Library: QuickMenuReborn attr: auto_export
+Library: QuickMenuReborn libnamenid: 0x6642F554
+Library: QuickMenuReborn function: QuickMenuRebornRegisterWidget nidvalue: 0x77BD7806
+Library: QuickMenuReborn function: QuickMenuRebornUnregisterWidget nidvalue: 0xAD586CDF
+Library: QuickMenuReborn function: QuickMenuRebornRegisterEventHanlder nidvalue: 0x0863AF23
+Library: QuickMenuReborn function: QuickMenuRebornSeparator nidvalue: 0x554D28CD
+Library: QuickMenuReborn function: QuickMenuRebornRemoveSeparator nidvalue: 0x7550C9BF
+Library: QuickMenuReborn function: QuickMenuRebornSetWidgetSize nidvalue: 0xB49B464C
+Library: QuickMenuReborn function: QuickMenuRebornSetWidgetPosition nidvalue: 0x979759AE
+Library: QuickMenuReborn function: QuickMenuRebornSetWidgetColor nidvalue: 0x72BF9D2A
+Library: QuickMenuReborn function: QuickMenuRebornSetWidgetLabel nidvalue: 0x2CD65CA6
+Library: QuickMenuReborn function: QuickMenuRebornAssignOnLoadHandler nidvalue: 0x3DF0A41F
