@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 jobs:
-  qmr-module:
+  vita-modules:
     runs-on: ubuntu-latest
     container: vitasdk/vitasdk:latest
     steps:
@@ -17,13 +17,21 @@ jobs:
       - name: Build QuickMenuReborn companion
         working-directory: QuickMenuStudio/qmr
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake" -DCMAKE_BUILD_TYPE=Release
           cmake --build build --parallel
           test -s build/quickmenu_studio_qmr.suprx
-      - name: Upload SUPRX
+      - name: Build Settings extension
+        working-directory: QuickMenuStudio/settings
+        run: |
+          cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake" -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+          test -s build/quickmenu_studio_settings.suprx
+      - name: Upload Vita modules
         uses: actions/upload-artifact@v4
         with:
-          name: QuickMenu-Studio-QMR-${{ github.sha }}
-          path: QuickMenuStudio/qmr/build/quickmenu_studio_qmr.suprx
+          name: QuickMenu-Studio-SUPRX-${{ github.sha }}
+          path: |
+            QuickMenuStudio/qmr/build/quickmenu_studio_qmr.suprx
+            QuickMenuStudio/settings/build/quickmenu_studio_settings.suprx
           if-no-files-found: error
           retention-days: 14
