@@ -97,7 +97,7 @@ static const char *list_close(const char *s, int len, const char *opening) {
         const char *o = find_bytes(p, (int)(end-p), "<setting_list");
         const char *c = find_bytes(p, (int)(end-p), "</setting_list>");
         if (!c) return 0;
-        if (o && o < c) { depth++; p = o + 12; }
+        if (o && o < c) { depth++; p = o + 13; }
         else { depth--; if (depth == 0) return c; p = c + 15; }
     }
     return 0;
