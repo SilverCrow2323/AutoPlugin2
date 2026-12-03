@@ -25,6 +25,7 @@ typedef void (*QmsButtonHandler)(const char *, SceInt32, SceInt32, void *);
 static char g_config[MAX_CONFIG_SIZE];
 static char g_status[0x400];
 static int g_registered;
+static int g_restore_armed;
 
 static int read_config(char *out, unsigned int cap, int *out_size)
 {
@@ -98,6 +99,7 @@ static int count_plugins(const char *data, int size)
 static void refresh_status(void)
 {
     SceIoStat st;
+    g_restore_armed = 0;
     int size = 0;
     int ret = read_config(g_config, sizeof(g_config), &size);
     int plugins = ret < 0 ? -1 : count_plugins(g_config, size);
@@ -175,6 +177,13 @@ static void on_restore(const char *id, SceInt32 hash, SceInt32 event, void *user
 {
     int ret;
     (void)id; (void)hash; (void)event; (void)user;
+    if (!g_restore_armed) {
+        g_restore_armed = 1;
+        QuickMenuRebornSetWidgetLabel(QMS_ID_RESTORE, "CONFIRM: restore backup (tap again)");
+        QuickMenuRebornSetWidgetLabel(QMS_ID_STATUS, "Restore is armed. Tap Restore again to confirm.");
+        return;
+    }
+    g_restore_armed = 0;
     ret = restore_backup();
     if (ret < 0) {
         sceClibSnprintf(g_status, sizeof(g_status), "Restore failed: 0x%08X", (unsigned int)ret);
@@ -185,6 +194,7 @@ static void on_restore(const char *id, SceInt32 hash, SceInt32 event, void *user
 static void on_refresh(const char *id, SceInt32 hash, SceInt32 event, void *user)
 {
     (void)id; (void)hash; (void)event; (void)user;
+    g_restore_armed = 0;
     refresh_status();
 }
 
