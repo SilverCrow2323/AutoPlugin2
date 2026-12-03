@@ -40,14 +40,12 @@ static int add_text(const char *id, const char *label, float y, float height)
     return 0;
 }
 
-int module_start(SceSize argc, const void *args)
+int module_start(void)
 {
-    (void)argc;
-    (void)args;
 
     QuickMenuRebornSeparator(ID_SEP, SCE_SEPARATOR_HEIGHT);
     if (add_text(ID_HEADER, "QUICKMENU STUDIO", 0.0f, 52.0f) < 0)
-        return SCE_KERNEL_START_FAILED;
+        return -1;
     if (add_text(ID_STATUS, "Quick Menu companion loaded", 0.0f, 44.0f) < 0)
         return SCE_KERNEL_START_FAILED;
     if (add_text(ID_PLUGIN, "Plugin changes: managed in Settings", 0.0f, 44.0f) < 0)
@@ -61,10 +59,8 @@ int module_start(SceSize argc, const void *args)
     return SCE_KERNEL_START_SUCCESS;
 }
 
-int module_stop(SceSize argc, const void *args)
+int module_stop(void)
 {
-    (void)argc;
-    (void)args;
     QuickMenuRebornUnregisterWidget(ID_GAME);
     QuickMenuRebornUnregisterWidget(ID_STORAGE);
     QuickMenuRebornUnregisterWidget(ID_PLUGIN);
