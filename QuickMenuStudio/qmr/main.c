@@ -14,6 +14,7 @@
 #define CONFIG_PATH       "ur0:tai/config.txt"
 #define DATA_DIR          "ur0:data/quickmenu-studio"
 #define BACKUP_PATH       DATA_DIR "/config.txt.bak"
+#define DISABLED_PATH     DATA_DIR "/disabled"
 #define PRE_RESTORE_PATH  DATA_DIR "/config.txt.pre-restore"
 #define TEMP_PATH         "ur0:tai/config.txt.qms-tmp"
 #define ROLLBACK_PATH     "ur0:tai/config.txt.qms-rollback"
@@ -23,6 +24,7 @@ typedef void (*QmsButtonHandler)(const char *, SceInt32, SceInt32, void *);
 
 static char g_config[MAX_CONFIG_SIZE];
 static char g_status[0x400];
+static int g_registered;
 
 static int read_config(char *out, unsigned int cap, int *out_size)
 {
@@ -208,7 +210,10 @@ static void register_button(const char *id, const char *label, float y, QmsButto
 int module_start(SceSize args, void *argp)
 {
     (void)args; (void)argp;
+    SceIoStat disabled_stat;
     sceIoMkdir(DATA_DIR, 0777);
+    if (sceIoGetstat(DISABLED_PATH, &disabled_stat) >= 0)
+        return SCE_KERNEL_START_SUCCESS;
     QuickMenuRebornSeparator(QMS_SEPARATOR, SCE_SEPARATOR_HEIGHT);
     register_text(QMS_ID_TITLE, "QUICK MENU STUDIO", 56, 0);
     register_text(QMS_ID_STATUS, "Reading taiHEN configuration...", 92, 0);
@@ -216,12 +221,14 @@ int module_start(SceSize args, void *argp)
     register_button(QMS_ID_RESTORE, "Restore previous config", 225, on_restore);
     register_button(QMS_ID_REFRESH, "Refresh status", 300, on_refresh);
     refresh_status();
+    g_registered = 1;
     return SCE_KERNEL_START_SUCCESS;
 }
 
 int module_stop(SceSize args, void *argp)
 {
     (void)args; (void)argp;
+    if (!g_registered) return SCE_KERNEL_STOP_SUCCESS;
     QuickMenuRebornUnregisterWidget(QMS_ID_TITLE);
     QuickMenuRebornUnregisterWidget(QMS_ID_STATUS);
     QuickMenuRebornUnregisterWidget(QMS_ID_BACKUP);
