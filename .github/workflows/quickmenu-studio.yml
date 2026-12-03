@@ -1,0 +1,29 @@
+name: QuickMenu Studio Vita build
+on:
+  push:
+    branches: [quickmenu-studio]
+    paths:
+      - "QuickMenuStudio/**"
+      - ".github/workflows/quickmenu-studio.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qmr-module:
+    runs-on: ubuntu-latest
+    container: vitasdk/vitasdk:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build QuickMenuReborn companion
+        working-directory: QuickMenuStudio/qmr
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+          test -s build/quickmenu_studio_qmr.suprx
+      - name: Upload SUPRX
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuickMenu-Studio-QMR-${{ github.sha }}
+          path: QuickMenuStudio/qmr/build/quickmenu_studio_qmr.suprx
+          if-no-files-found: error
+          retention-days: 14
