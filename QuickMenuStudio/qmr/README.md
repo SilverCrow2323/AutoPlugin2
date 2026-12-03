@@ -1,26 +1,27 @@
 # QuickMenu Studio — QuickMenuReborn companion
 
-This is the userland companion module for QuickMenuReborn. It is intentionally isolated from AutoPlugin II/NX.
+This is the userland companion module for QuickMenuReborn. It is isolated from AutoPlugin II/NX and uses VitaSDK plus the public QuickMenuReborn widget NIDs.
 
 ## Current implementation
 
-- Registers a QuickMenuReborn separator and five text widgets.
-- Registers an OnLoad callback and updates the panel when the menu opens.
+- Registers a QuickMenuReborn separator and the Quick Menu Studio panel.
+- Shows taiHEN plugin-path count and config size.
+- Creates a backup of `ur0:tai/config.txt`.
+- Restores the saved backup using a temporary file and rollback rename.
+- Shows a reboot notice after restoring the taiHEN config.
 - Unregisters all widgets and the separator on module unload.
-- Does not write taiHEN configuration, change plugin state, or modify other plugins.
 
-## Build requirements
+## Build
 
-The upstream QuickMenuReborn sample uses Vita Development Suite (VDS) and the SCE PSP2 SDK import library for QuickMenuReborn. Build this module with the same SDK/toolchain generation as the installed QuickMenuReborn release. Do not substitute the generic VitaSDK toolchain unless the matching QMR import stubs have been generated and verified.
+Use the VitaSDK toolchain:
 
-## Installation target
+```sh
+cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake" -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+```
 
-The resulting SUPRX belongs in:
+The generated module is `build/quickmenu_studio_qmr.suprx`.
 
-`ur0:tai/QuickMenuStudio/`
+## Important limitations
 
-The QuickMenuReborn plugin configuration must load it using the exact syntax/path supported by the installed QuickMenuReborn version.
-
-## Planned follow-up
-
-Dynamic storage/game information, staged taiHEN plugin changes, custom entries and the Settings extension are not implemented in this initial module. Those require separate tested service and Settings components.
+The current Quick Menu module does not yet toggle arbitrary plugins, enumerate game metadata or calculate partition free space. It currently provides configuration backup/restore and a plugin-path count. The Settings companion and the QuickMenuReborn module are separate SUPRX components; real-device validation is still required before installation on a daily-use Vita.
