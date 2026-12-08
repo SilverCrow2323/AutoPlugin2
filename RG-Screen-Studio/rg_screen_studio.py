@@ -342,7 +342,7 @@ class RGScreenStudio:
                 f"--video-bit-rate={bitrate}", f"--video-codec={codec}",
                 f"--window-title={title}"]
         try:
-            self.scrcpy_process = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+            self.scrcpy_process = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, text=True)
             self.status.set(f"Launching {codec.upper()} · {bitrate} · {w}×{h} crop.")
         except Exception as exc:
             messagebox.showerror("Could not start scrcpy", str(exc))
